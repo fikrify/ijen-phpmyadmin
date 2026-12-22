@@ -1012,7 +1012,7 @@ progress {
 }
 
 /* Checkboxes and radios: one 16px control everywhere, filled like the
-   fields and blue once on. Bootstrap's switches keep their track. */
+   fields and blue once on. Switches are drawn below. */
 input:is([type="checkbox"], [type="radio"]):not(.form-switch *) {
   @apply inline-grid size-4 shrink-0 cursor-pointer appearance-none border border-line-2 bg-field align-[-3px];
 
@@ -1034,6 +1034,104 @@ input:is([type="checkbox"], [type="radio"]):not(.form-switch *) {
 
   &:disabled {
     @apply cursor-not-allowed opacity-50;
+  }
+}
+
+/* Switches: a 32x18px pill, grey when off and blue once on, with a round
+   thumb that slides across. Bootstrap's is a checkbox; phpMyAdmin's own
+   (Event scheduler, Tracking) is a sliding picture its script lays out with
+   inline sizes, so the picture is hidden and the pill drawn in its place. */
+.form-switch .form-check-input,
+.toggleButton .toggle-container::before {
+  @apply h-[18px] w-8 shrink-0 cursor-pointer rounded-full border-0 bg-thumb;
+
+  background-image: radial-gradient(circle, var(--switch-thumb, var(--color-fg-2)) 0 6.5px, transparent 7px);
+  background-position: left center;
+  background-repeat: no-repeat;
+  background-size: 18px 18px;
+  transition: background-color 0.16s var(--ease-out), background-position 0.16s var(--ease-out);
+}
+
+.form-switch .form-check-input:checked,
+.toggleButton .toggle-container.on::before {
+  --switch-thumb: var(--color-on-accent);
+
+  @apply bg-blue;
+
+  background-position: right center;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .form-switch .form-check-input:not(:checked, :disabled):hover,
+  .toggleButton .toggle-container.off:hover::before {
+    --switch-thumb: var(--color-fg);
+  }
+}
+
+.form-switch {
+  @apply min-h-5;
+
+  padding-inline-start: 42px;
+
+  .form-check-input {
+    @apply mt-px;
+
+    margin-inline-start: -42px;
+
+    &:focus-visible {
+      box-shadow: var(--shadow-focus);
+    }
+
+    &:focus:not(:focus-visible) {
+      box-shadow: none;
+    }
+
+    &:disabled {
+      @apply cursor-not-allowed opacity-50;
+    }
+  }
+
+  .form-check-label {
+    @apply leading-5;
+  }
+}
+
+.toggleButton {
+  @apply text-ui;
+
+  width: auto !important;
+
+  .toggle-container {
+    @apply flex cursor-pointer items-center gap-2.5;
+
+    &::before {
+      content: "";
+    }
+
+    &.isActive {
+      @apply cursor-progress;
+    }
+
+    > img,
+    &.on td:not(.toggleOn),
+    &.off td:not(.toggleOff) {
+      @apply hidden;
+    }
+
+    td > div {
+      width: auto !important;
+    }
+  }
+}
+
+.card-body > .wrap > .wrapper {
+  @apply float-none m-0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .form-switch .form-check-input,
+  .toggleButton .toggle-container::before {
+    transition: none;
   }
 }
 
