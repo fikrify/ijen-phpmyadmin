@@ -3793,6 +3793,7 @@ form[action*="two-factor"] label.d-block:has(> input[type="radio"]) {
 
 #pma_navigation_tree_content {
   scrollbar-color: var(--color-line-2) transparent;
+  scrollbar-width: thin;
 }
 
 /* Login: one card centred on the canvas under the phpMyAdmin logo. Cards are

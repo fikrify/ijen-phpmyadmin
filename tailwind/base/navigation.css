@@ -213,6 +213,9 @@
   overflow-y: auto;
   position: absolute;
   height: 100%;
+  /* The row gutter sits inside the scroller, so the scrollbar runs along the
+     panel's edge. */
+  padding-inline-end: 8px;
 
   a.hover_show_full {
     position: relative;
@@ -222,13 +225,17 @@
 }
 
 #pma_navigation_tree {
-  margin: 0 8px;
+  margin-inline-start: 8px;
   overflow: hidden;
   color: var(--color-fg-2);
   height: 74%;
   position: relative;
   font-size: 13px;
   font-weight: 500;
+
+  > :not(#pma_navigation_tree_content) {
+    margin-inline-end: 8px;
+  }
 
   a {
     color: var(--color-fg-2);
