@@ -1558,6 +1558,14 @@ div.sqlvalidate {
   @apply min-h-0 overflow-y-auto px-4 py-3.5;
 }
 
+/* A modal still waiting for its content (e.g. Preview SQL) shows the
+   loading glyph instead of an empty strip. */
+.modal-body:empty {
+  @apply min-h-24;
+
+  background: var(--loading-glyph) center / 16px 16px no-repeat;
+}
+
 .modal-title {
   @apply text-body font-semibold text-fg;
 }
@@ -1704,6 +1712,56 @@ div.sqlvalidate {
 
 .dropdown-menu[data-popper-placement="top-end"] {
   transform-origin: bottom right;
+}
+
+/* Toasts take the colour of their purpose, as the page alerts do: blue
+   while loading or informing, green on success, yellow on warning, red on
+   error. The tint is mixed into the popover so the pill stays opaque over
+   the page. */
+#page_content .ajax_notification {
+  --toast: var(--color-blue);
+
+  border-color: color-mix(in srgb, var(--toast) 40%, transparent);
+  background-color: color-mix(in srgb, var(--toast) 14%, var(--color-popover));
+
+  &:has(> .alert-success) {
+    --toast: var(--color-green);
+  }
+
+  &:has(> .alert-warning) {
+    --toast: var(--color-yellow);
+  }
+
+  &:has(> .alert-danger) {
+    --toast: var(--color-red);
+  }
+}
+
+/* The alert inside a toast is reduced to text behind a status glyph. */
+#page_content .ajax_notification > .alert {
+  --bs-alert-bg: transparent;
+
+  @apply m-0 inline-flex items-center gap-2 border-0 p-0 text-ui font-medium text-fg;
+
+  &::before {
+    @apply size-4 shrink-0;
+
+    content: "";
+    background: var(--toast);
+    mask: url("../img/tabler/info-circle.svg") center / contain no-repeat;
+  }
+}
+
+#page_content .ajax_notification > .alert-success::before {
+  mask-image: url("../img/tabler/circle-check.svg");
+}
+
+#page_content .ajax_notification > .alert-warning::before {
+  mask-image: url("../img/tabler/alert-triangle.svg");
+}
+
+#page_content .ajax_notification > .alert-danger::before {
+  mask-image: url("../img/tabler/alert-circle.svg");
 }
 
 .ui-widget,
