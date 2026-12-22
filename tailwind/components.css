@@ -164,14 +164,21 @@ a:has(.icon) {
   }
 }
 
-/* `.row`s and their columns keep their gutter margins. */
-#page_content :is(.card-body, .pma-fieldset, .ui-dialog-content, .modal-body) > :first-child:not(.row, .row > *) {
+/* A card's padding is its inset: the first and last blocks drop their
+   margins, also through the plain wrapper divs and forms phpMyAdmin puts
+   around them (Structure's `.no_indexes_defined` around its alert), and
+   over the last block's `!important` `.mb-3` (Operations' Table options).
+   `.row`s and their columns keep their gutter margins. */
+#page_content :is(.card-body, .pma-fieldset, .ui-dialog-content, .modal-body) > :first-child:not(.row, .row > *),
+#page_content :is(.card-body, .pma-fieldset, .ui-dialog-content, .modal-body) > :first-child:not(.row) > :first-child:not(.row, .row > *),
+#page_content :is(.card-body, .pma-fieldset, .ui-dialog-content, .modal-body) > :first-child:not(.row) > :first-child:not(.row) > :first-child:not(.row, .row > *) {
   @apply mt-0;
 }
 
 #page_content :is(.card-body, .pma-fieldset, .ui-dialog-content, .modal-body) > :last-child,
-#page_content :is(.card-body, .pma-fieldset) > :last-child > .table:last-child {
-  @apply mb-0;
+#page_content :is(.card-body, .pma-fieldset, .ui-dialog-content, .modal-body) > :last-child > :last-child,
+#page_content :is(.card-body, .pma-fieldset, .ui-dialog-content, .modal-body) > :last-child > :last-child > :last-child {
+  margin-bottom: 0 !important;
 }
 
 /* Sub-navigation: standalone pills 16px from their neighbours, tabs 8px
