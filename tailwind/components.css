@@ -2224,10 +2224,18 @@ a.ui-button:active,
   }
 }
 
-.ui-tooltip {
-  @apply rounded-md bg-tooltip text-caption text-white shadow-pop;
+/* Tooltips: a small raised label. phpMyAdmin's jQuery UI tooltips also carry
+   Bootstrap's `.tooltip`, which holds them at opacity 0, and jQuery UI's
+   widget box, whose popover fill and 1em text this outranks. They follow
+   the cursor, so they only fade and settle in from their top-left corner. */
+.ui-tooltip.tooltip,
+#TooltipContainer {
+  @apply max-w-72 rounded-md border border-line-2 bg-tooltip px-2.5 py-1.5 text-caption/[1.45] font-medium text-fg shadow-pop;
 
-  border: 0 !important;
+  opacity: 1;
+  text-wrap: pretty;
+  transform-origin: top left;
+  animation: cx-pop 120ms var(--ease-out) backwards;
 }
 
 #pma_navigation_tree_content {
@@ -2307,7 +2315,13 @@ body#loginform {
 
 @media (prefers-reduced-motion: reduce) {
   .ui-dialog,
-  .modal.show .modal-dialog {
+  .modal.show .modal-dialog,
+  .dropdown-menu.show,
+  .pma_quick_warp .drop_list:hover ul,
+  .popupContent,
+  .cList,
+  .ui-tooltip.tooltip,
+  #TooltipContainer {
     animation-name: cx-fade;
   }
 
