@@ -942,6 +942,17 @@ div.sqlvalidate {
   @apply text-body font-semibold text-fg;
 }
 
+/* Export's rename dialog is marked extra large, which strands each row's
+   Add button far from its field. Its rows fit in 768px once the selects
+   stop growing to the longest table name. */
+#renameExportModal .modal-dialog {
+  --bs-modal-width: 48rem;
+}
+
+#renameExportModal select {
+  @apply max-w-48;
+}
+
 .modal-backdrop {
   --bs-backdrop-bg: var(--color-scrim);
   --bs-backdrop-opacity: 1;
