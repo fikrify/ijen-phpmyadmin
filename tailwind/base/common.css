@@ -570,13 +570,6 @@ caption a.top {
   float: right;
 }
 
-div#serverstatusquerieschart {
-  float: left;
-  width: 500px;
-  height: 350px;
-  margin-right: 50px;
-}
-
 div {
   &#serverstatus table {
     tbody td.descr a,
@@ -597,19 +590,6 @@ div#chartVariableSettings {
   border: 1px solid var(--color-line);
   background-color: var(--color-field-2);
   margin-left: 10px;
-}
-
-table#chartGrid {
-  td {
-    padding: 3px;
-    margin: 0;
-  }
-
-  div.monitorChart {
-    background: var(--color-field-2);
-    border: none;
-    min-width: 1px;
-  }
 }
 
 .popupContent {
@@ -2702,27 +2682,21 @@ body .ui-dialog {
     width: 98%;
   }
 
-  div#serverstatusquerieschart {
-    width: 100%;
-    height: 450px;
-  }
-
   .ui-dialog {
     margin: 1%;
     width: 95% !important;
   }
 }
 
+/* The monitor's tooltip body sits inside the themed jqPlot tooltip. */
 #tooltip_editor {
-  font-size: 12px;
-  background-color: var(--color-popover);
-  opacity: 0.95;
-  filter: alpha(opacity=95);
-  padding: 5px;
+  color: var(--color-fg-2);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.5;
 }
 
 #tooltip_font {
-  font-weight: bold;
+  font-weight: 600;
 }
 
 #selection_box {

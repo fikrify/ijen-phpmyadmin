@@ -2705,6 +2705,52 @@ div.sqlvalidate {
   @apply shadow-pop;
 }
 
+/* The Monitor's settings, a popover under its key: the two actions as menu
+   rows, a hairline, the refresh rate and column count as labelled fields
+   side by side, then the arrangement links under a divider. The empty
+   `.clearfloat` spacer is the first hairline. */
+.popupContent.settingsPopup {
+  @apply mt-1 w-72 rounded-lg border-line-2 p-1 text-ui;
+
+  > a {
+    @apply flex h-7 items-center gap-2 rounded-sm px-2 text-fg no-underline hover:bg-hover;
+
+    .icon {
+      @apply m-0;
+
+      background-color: var(--color-fg-3) !important;
+    }
+
+    &:hover .icon {
+      background-color: var(--color-fg) !important;
+    }
+  }
+
+  > .clearfloat:empty {
+    @apply mx-1 my-1 h-px bg-line p-0;
+  }
+
+  > .float-start {
+    @apply w-1/2 px-2 pt-1 pb-2 text-caption text-fg-2;
+
+    select {
+      @apply mt-1.5 w-full;
+    }
+  }
+
+  > .clearfloat:not(:empty) {
+    @apply border-t border-line px-2 pt-2.5 pb-1.5 text-caption leading-[1.7] text-fg-2;
+
+    strong {
+      @apply font-medium text-fg;
+    }
+
+    a {
+      @apply text-blue-text no-underline hover:underline;
+    }
+  }
+}
+
 /* Modals scale in from the centre (cx-enter below) instead of Bootstrap's
    50px slide, and never outgrow the window: the body scrolls between a
    fixed header and footer. */
