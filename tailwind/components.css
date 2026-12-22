@@ -531,6 +531,13 @@ input[type="number"]::-webkit-outer-spin-button {
   }
 }
 
+/* Column and row counts need a few digits, as the index card's own count
+   field. */
+#addColumns input[type="number"],
+#continueForm input[name="insert_rows"] {
+  @apply mx-1 w-18;
+}
+
 .form-control,
 .form-select {
   @apply text-fg;
