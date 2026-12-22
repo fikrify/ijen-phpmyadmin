@@ -1006,13 +1006,15 @@ select.invalid_value,
       box-sizing: border-box;
     }
 
-    div {
-      padding: 0.2em 0;
+    > div + div,
+    #advancedOptions > div + div {
+      margin-top: 12px;
     }
 
     .label {
       float: left;
       min-width: 12em;
+      margin-bottom: 4px;
     }
   }
 

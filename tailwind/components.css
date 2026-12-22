@@ -638,7 +638,7 @@ hr {
       }
 
       > input:is([type="radio"], [type="checkbox"]) {
-        @apply ms-1 me-2.5 align-[-3px];
+        @apply ms-1.5 me-2.5 align-[-3px];
       }
 
       &:has(> input[name^="criteriaColumnInsert"]) {
@@ -700,7 +700,7 @@ hr {
 /* The card's action bar, as the result grid's pending-changes bar */
 .pma-fieldset.tblFooters,
 div.tools {
-  @apply mt-0 mb-4 flex min-h-12 flex-wrap items-center justify-end gap-2.5 rounded-t-none rounded-b-xl border border-t-0 border-line bg-card px-4 py-2 text-fg;
+  @apply mt-0 mb-4 flex min-h-12 flex-wrap items-center justify-end gap-2.5 rounded-t-none rounded-b-xl border border-t-0 border-line bg-card px-4 py-2 text-ui text-fg;
 
   box-shadow: inset 0 1px 0 var(--color-line);
 }
@@ -962,12 +962,115 @@ input:is([type="checkbox"], [type="radio"]):not(.form-switch *) {
 }
 
 /* Bootstrap's `.form-check` floats its own control into the label's
-   indent; every other one sits in the text flow. */
+   indent, 8px before its text; every other one sits in the text flow and
+   keeps 6px to the label or words after it. A lone checkbox in a grid cell
+   has none; a flex bar spaces its items itself. */
+.form-check:not(.form-switch) {
+  padding-inline-start: 24px;
+
+  .form-check-input {
+    margin-inline-start: -24px;
+  }
+}
+
 input:is([type="checkbox"], [type="radio"]):not(.form-check-input, .form-switch *) {
   @apply m-0;
 
-  &:has(+ label) {
-    @apply mr-1;
+  &:not(:is(td, th) > :only-child, :is(.tblFooters, div.tools) > *) {
+    @apply me-1.5;
+  }
+}
+
+/* Fields and buttons in running text are split from the words and the
+   buttons beside them by a space only, which reads as touching next to a
+   filled 30px control. */
+:not(.btn-group, .input-group, .tblFooters, .tools, .modal-footer, .d-flex, .d-inline-flex, .btn-toolbar) > :is(.btn, input:is([type="submit"], [type="button"], [type="reset"])) + :is(.btn, input:is([type="submit"], [type="button"], [type="reset"])) {
+  @apply ms-1;
+}
+
+#page_content label.d-block:has(+ :is(input, select, textarea)) {
+  @apply mb-1.5;
+}
+
+/* Browse's row filter and the binary log's file picker */
+#page_content span + .filter_rows,
+#page_content .pma-fieldset > select[name="log"] {
+  @apply mx-1.5;
+}
+
+/* Structure's "Create an index on N columns Go" */
+#index_div .add_index {
+  @apply ms-1.5;
+}
+
+/* Database search: the next question starts clear of the table list. */
+#page_content .pma-fieldset:has(> #criteriaTables) {
+  @apply mb-4;
+}
+
+/* Central columns' "Add column" bar under its title: table, column, Add. */
+#add_column {
+  @apply mt-1.5;
+
+  > :is(select, .btn) + :is(select, .btn) {
+    @apply ms-2;
+  }
+}
+
+/* Tracking's "Create version": the data manipulation heading starts clear
+   of the definition statements' last line, as the groups above it are split
+   by a blank line. */
+#page_content .card-body:has(> input[name="create_index"]) > br + p {
+  @apply mt-4;
+}
+
+/* Relation view's "+ Add column" under a foreign key's column select */
+#structure_content .add_foreign_key_field {
+  @apply mt-1.5;
+}
+
+/* Relation view: each ON DELETE/ON UPDATE rule is a labelled row under the
+   constraint name, the selects lined up after a fixed label column. */
+#structure_content .formelement:has(> select[name^="on_"]) {
+  @apply mt-1.5 grid grid-cols-[5rem_auto] items-center gap-2 text-caption text-fg-2;
+
+  > select {
+    @apply m-0;
+  }
+}
+
+/* New user: the password strength reading after its field, and the
+   resource limit and SSL fields lined up after their names, one per row. */
+#fieldset_add_user_login div.item > input + span,
+#fieldset_add_user_login #password_strength_meter {
+  @apply ms-2;
+}
+
+#page_content div.item:has(> label:first-child > code):has(> input:not([type="checkbox"], [type="radio"])) {
+  @apply mb-1.5 flex items-center gap-3;
+
+  > label {
+    @apply w-52 shrink-0;
+  }
+}
+
+/* A choice per line, broken by `<br>` */
+input:is([type="checkbox"], [type="radio"]) + label:has(+ br) {
+  @apply leading-7;
+}
+
+/* Add chart: a line per field, 30px fields with 4px above and below */
+#tabGridVariables {
+  label {
+    @apply leading-7;
+  }
+
+  :is(select, input[type="text"]) {
+    @apply my-1;
+  }
+
+  > #chartVariableSettings {
+    @apply mt-1 rounded-lg px-3 py-2;
   }
 }
 
