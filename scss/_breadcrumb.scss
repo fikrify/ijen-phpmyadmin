@@ -1,0 +1,47 @@
+// Server breadcrumb as the design's eyebrow: mono type led by an orange key.
+.breadcrumb-navbar {
+  align-items: center;
+  padding: $breadcrumb-navbar-padding-y $breadcrumb-navbar-padding-x $breadcrumb-navbar-padding-y $breadcrumb-navbar-padding-start;
+  margin-bottom: $breadcrumb-navbar-margin-bottom;
+  background-color: var(--fs-bg);
+  font-family: $font-family-monospace;
+  font-size: 0.75rem;
+  font-weight: 500;
+
+  &::before {
+    content: "";
+    flex: none;
+    width: 8px;
+    height: 8px;
+    margin-right: 10px;
+    border-radius: 2px;
+    background: var(--fs-brand);
+  }
+
+  .breadcrumb-item {
+    display: inline-flex;
+    align-items: center;
+
+    a {
+      color: var(--fs-fg-subtle);
+
+      &:hover {
+        color: var(--fs-fg);
+        text-decoration: none;
+      }
+    }
+
+    &:last-of-type a {
+      color: var(--fs-fg);
+    }
+
+    + .breadcrumb-comment {
+      padding-left: $breadcrumb-item-padding-x;
+      color: var(--fs-fg-subtle);
+    }
+
+    .icon {
+      margin: 0 0.35em 0 0;
+    }
+  }
+}

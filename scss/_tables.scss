@@ -1,0 +1,53 @@
+// Tables: hairline rows, a quiet header and brand-tinted marked rows.
+.table {
+  --bs-table-bg: transparent;
+  --bs-table-border-color: var(--fs-line);
+
+  th,
+  td {
+    vertical-align: middle;
+
+    > span:empty::before {
+      content: "\200b";
+    }
+  }
+
+  > thead th,
+  > tr:first-child > th {
+    color: var(--fs-fg-muted);
+    font-weight: 500;
+    background-color: var(--fs-surface);
+    border-bottom-color: var(--fs-line-strong);
+    white-space: nowrap;
+
+    a {
+      color: var(--fs-fg);
+    }
+  }
+
+  > thead > tr > th:first-child {
+    border-top-left-radius: var(--fs-radius-sm);
+  }
+
+  > thead > tr > th:last-child {
+    border-top-right-radius: var(--fs-radius-sm);
+  }
+
+  caption {
+    color: var(--fs-fg-subtle);
+    font-family: $font-family-monospace;
+    font-size: 0.75rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  tr.marked > * {
+    --bs-table-color-state: var(--fs-fg);
+  }
+}
+
+@media only screen and (min-width: 768px) {
+  .table th.position-sticky {
+    top: 104px;
+  }
+}

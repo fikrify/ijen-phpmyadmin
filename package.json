@@ -1,0 +1,26 @@
+{
+  "name": "phpmyadmin-theme-feasibly",
+  "version": "1.0.0",
+  "description": "phpMyAdmin theme after the Feasible Studio design, with light and dark modes",
+  "private": true,
+  "license": "GPL-2.0",
+  "type": "module",
+  "scripts": {
+    "build": "npm run build:icons && npm run build:css",
+    "build:icons": "node tools/icons.mjs",
+    "build:css": "sass --load-path=node_modules --style=compressed --no-source-map scss/theme.scss css/theme.css && postcss css/theme.css --use autoprefixer --no-map --replace && rtlcss css/theme.css css/theme.rtl.css"
+  },
+  "browserslist": [
+    "defaults"
+  ],
+  "devDependencies": {
+    "@resvg/resvg-js": "^2.6.2",
+    "@tabler/icons": "3.61.0",
+    "autoprefixer": "^10.4.21",
+    "bootstrap": "5.3.8",
+    "postcss": "^8.5.6",
+    "postcss-cli": "^9.1.0",
+    "rtlcss": "^3.5.0",
+    "sass": "1.60.0"
+  }
+}

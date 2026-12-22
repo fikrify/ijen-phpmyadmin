@@ -1,0 +1,542 @@
+// Navigation panel: a borderless bone (light) or surface (dark) pane.
+#pma_navigation {
+  width: $navigation-width;
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 100vh;
+  background-color: var(--fs-surface);
+  color: var(--fs-fg);
+  z-index: 800;
+
+  ul {
+    margin: 0;
+  }
+
+  form {
+    margin: 0;
+    padding: 0;
+    display: inline;
+  }
+
+  select {
+    &#select_server,
+    &#lightm_db {
+      width: 100%;
+    }
+  }
+
+  div {
+    &.pageselector {
+      text-align: center;
+      margin: 0;
+      margin-left: 0.75em;
+      border-left: 1px solid var(--fs-line);
+    }
+  }
+
+  #pmalogo,
+  #serverChoice,
+  #navipanellinks,
+  #recentTableList,
+  #favoriteTableList,
+  #databaseList,
+  div.pageselector.dbselector {
+    text-align: center;
+    padding: 5px 12px 0;
+    border: 0;
+  }
+
+  // Logo lockup: the key-matrix mark beside a two-tone wordmark.
+  #pmalogo {
+    padding: 18px 16px 10px;
+    text-align: left;
+
+    a {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--fs-fg);
+      text-decoration: none;
+      font-family: "Bricolage Grotesque", $font-family-sans-serif;
+      font-size: 20px;
+      line-height: 1;
+      letter-spacing: -0.04em;
+
+      &::before {
+        content: "";
+        flex: none;
+        width: 29px;
+        height: 25px;
+        background: url("../img/feasibly_mark.svg") no-repeat center / contain;
+      }
+
+      // The wordmark stands in for the hidden logo image and names the link.
+      &::after {
+        content: "phpMyAdmin";
+        font-weight: 700;
+      }
+
+      > img {
+        display: none;
+      }
+    }
+
+    h1 {
+      margin: 0;
+      font-size: 20px;
+    }
+  }
+
+  #navipanellinks {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    padding: 8px 16px 12px;
+
+    a {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 28px;
+      height: 28px;
+      padding: 0 6px;
+      border: 1px solid var(--fs-line);
+      border-radius: 6px;
+      background: var(--fs-raised);
+      box-shadow: var(--fs-key-shadow-sm);
+
+      &:hover {
+        background: var(--fs-surface-2);
+      }
+
+      &:active {
+        box-shadow: none;
+        transform: translateY(1px);
+      }
+    }
+  }
+
+  #navipanellinks .icon {
+    margin: 0;
+  }
+
+  #recentTable,
+  #favoriteTable {
+    width: 200px;
+  }
+
+  #favoriteTableList select,
+  #serverChoice select {
+    width: 80%;
+  }
+}
+
+#pma_navigation_header {
+  overflow: hidden;
+}
+
+#pma_navigation_content {
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 0;
+
+  > img.throbber {
+    display: none;
+    margin: 0.3em auto 0;
+  }
+}
+
+#pma_navigation_select_database {
+  text-align: left;
+  padding: 0 0 0;
+  border: 0;
+  margin: 0;
+}
+
+#pma_navigation_db_select {
+  margin-top: 0.5em;
+  margin-left: 0.75em;
+
+  select {
+    background-color: var(--fs-input-bg);
+    border-radius: var(--fs-radius-sm);
+    border: 1px solid var(--fs-line);
+    color: var(--fs-fg);
+    padding: 4px 6px;
+    margin: 0 0 0;
+    width: 92%;
+  }
+}
+
+#pma_navigation_tree_content {
+  width: 100%;
+  overflow: hidden;
+  overflow-y: auto;
+  position: absolute;
+  height: 100%;
+
+  a.hover_show_full {
+    position: relative;
+    z-index: 100;
+    vertical-align: sub;
+  }
+}
+
+#pma_navigation_tree {
+  margin: 0;
+  margin-left: 8px;
+  overflow: hidden;
+  color: var(--fs-fg-muted);
+  height: 74%;
+  position: relative;
+  font-size: 13px;
+
+  a {
+    color: var(--fs-fg);
+    padding-left: 0;
+
+    &:hover {
+      color: var(--fs-brand);
+      text-decoration: none;
+    }
+  }
+
+  ul {
+    clear: both;
+    padding: 0;
+    list-style-type: none;
+    margin: 0;
+
+    ul {
+      position: relative;
+    }
+  }
+
+  li {
+    margin-bottom: 0;
+    border-radius: 6px;
+
+    &.activePointer {
+      color: var(--fs-fg);
+      background-color: var(--fs-surface-2);
+    }
+
+    // The open item reads as a raised Tag thumb.
+    &.selected {
+      color: var(--fs-fg);
+      background-color: var(--fs-raised);
+      box-shadow: var(--fs-thumb-shadow);
+
+      > a.hover_show_full,
+      > .fst-italic > a.hover_show_full {
+        font-weight: 500;
+      }
+    }
+
+    .dbItemControls {
+      padding-right: 4px;
+      float: right;
+    }
+
+    .navItemControls {
+      display: none;
+      padding-right: 4px;
+      float: right;
+    }
+
+    &.activePointer .navItemControls {
+      display: block;
+      opacity: 0.5;
+
+      &:hover {
+        opacity: 1;
+      }
+    }
+  }
+
+  li {
+    white-space: nowrap;
+    clear: both;
+    min-height: 16px;
+
+    &.fast_filter {
+      white-space: nowrap;
+      clear: both;
+      min-height: 16px;
+    }
+  }
+
+  img {
+    margin: 0;
+  }
+
+  i {
+    display: block;
+  }
+
+  div {
+    &.block {
+      position: relative;
+      width: 1.5em;
+      height: 1.5em;
+      min-width: 16px;
+      min-height: 16px;
+      float: left;
+
+      &.double {
+        width: 2.5em;
+      }
+
+      i,
+      b {
+        width: 1.5em;
+        height: 1.7em;
+        min-width: 16px;
+        min-height: 8px;
+        position: absolute;
+        bottom: 0.7em;
+        left: 0.75em;
+        z-index: 0;
+      }
+
+      // Top and right segments for the tree element connections
+      i {
+        display: block;
+        border-left: 1px solid var(--fs-line-strong);
+        border-bottom: 1px solid var(--fs-line-strong);
+        position: relative;
+        z-index: 0;
+
+        // Removes top segment
+        &.first {
+          border-left: 0;
+        }
+      }
+
+      // Bottom segment for the tree element connections
+      b {
+        display: block;
+        height: 0.75em;
+        bottom: -0.5rem;// Compensate for vertical-align: sub; of hover_show_full
+        left: 0.75em;
+        border-left: 1px solid var(--fs-line-strong);
+      }
+
+      a,
+      u {
+        position: absolute;
+        left: 50%;
+        top: 50%;
+        z-index: 10;
+      }
+
+      a + a {
+        left: 100%;
+      }
+
+      &.double {
+        a,
+        u {
+          left: 33%;
+        }
+
+        a + a {
+          left: 85%;
+        }
+      }
+
+      img {
+        position: relative;
+        top: -0.6em;
+        left: 0;
+        margin-left: -7px;
+      }
+    }
+
+    &.throbber img {
+      top: 2px;
+      left: 2px;
+    }
+  }
+
+  li {
+    &.last > ul {
+      background: none;
+    }
+
+    > {
+      a,
+      i {
+        line-height: 1.5em;
+        height: 1.5em;
+        padding-left: 0.3em;
+      }
+    }
+  }
+
+  .list_container {
+    border-left: 1px solid var(--fs-line-strong);
+    margin-left: 0.75em;
+    padding-left: 0.75em;
+
+    li.last.database {
+      // Revert the effect of the rule that is applied on all the tree
+      margin-bottom: 0 !important;
+    }
+  }
+
+  .last > .list_container {
+    border-left: 0 solid var(--fs-line-strong);
+  }
+}
+
+// Fast filter
+li.fast_filter {
+  padding-left: 0.75em;
+  margin-left: 0.75em;
+  padding-right: 35px;
+  border-left: 1px solid var(--fs-line-strong);
+  list-style: none;
+
+  input {
+    font-size: 0.85em;
+  }
+
+  .searchClauseClear {
+    font-weight: bold;
+    color: var(--bs-danger);
+    font-size: 0.7em;
+  }
+
+  &.db_fast_filter {
+    border: 0;
+    margin-left: 0;
+  }
+}
+
+#navigation_controls_outer {
+  min-height: 21px !important;
+
+  &.activePointer {
+    background-color: transparent !important;
+  }
+}
+
+#navigation_controls {
+  float: right;
+  padding-right: 23px;
+}
+
+// Resize handler
+#pma_navigation_resizer {
+  width: 1px !important;
+  height: 100%;
+  background-color: var(--fs-line);
+  cursor: col-resize;
+  position: fixed;
+  top: 0;
+  left: 240px;
+  z-index: 801;
+}
+
+#pma_navigation_collapser {
+  width: 22px;
+  height: 22px;
+  margin: 8px 0 0 6px;
+  line-height: 20px;
+  background: var(--fs-raised);
+  color: var(--fs-fg-muted);
+  font-family: $font-family-monospace;
+  font-size: 12px;
+  font-weight: 500;
+  position: fixed;
+  top: 0;
+  left: $navigation-width;
+  text-align: center;
+  cursor: pointer;
+  z-index: 800;
+  border: 1px solid var(--fs-line);
+  border-radius: 6px;
+  box-shadow: var(--fs-key-shadow-sm);
+}
+
+// Quick warp links
+.pma_quick_warp {
+  margin-top: 5px;
+  margin-left: 2px;
+  position: relative;
+
+  .drop_list {
+    float: left;
+    margin-left: 3px;
+    padding: 2px 0;
+
+    &:hover {
+      .drop_button {
+        background: var(--fs-surface-2);
+      }
+
+      ul {
+        display: block;
+      }
+    }
+
+    ul {
+      position: absolute;
+      margin: 0;
+      padding: 4px;
+      overflow: hidden;
+      overflow-y: auto;
+      list-style: none;
+      background: var(--fs-raised);
+      border: 1px solid var(--fs-line);
+      border-radius: var(--fs-radius-key);
+      box-shadow: var(--fs-pop-shadow);
+      top: 100%;
+      left: 3px;
+      right: 0;
+      display: none;
+      z-index: 802;
+    }
+
+    li {
+      white-space: nowrap;
+      padding: 0;
+      border-radius: 6px;
+
+      img {
+        vertical-align: sub;
+      }
+
+      &:hover {
+        background: var(--fs-surface-2);
+      }
+    }
+
+    a {
+      display: block;
+      padding: 0.25em 0.4em;
+
+      &.favorite_table_anchor {
+        clear: left;
+        float: left;
+        padding: 0.1em 0.3em 0;
+      }
+    }
+  }
+
+  .drop_button {
+    padding: 0.25em 0.6em;
+    border: 1px solid var(--fs-line);
+    border-radius: 6px;
+    background: var(--fs-raised);
+    box-shadow: var(--fs-key-shadow-sm);
+    font-size: 12px;
+    font-weight: 500;
+    cursor: pointer;
+  }
+}
