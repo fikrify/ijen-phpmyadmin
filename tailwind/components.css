@@ -75,6 +75,14 @@ a:has(.icon) {
   @apply my-4;
 }
 
+/* Separate change notices from the edit grid or the SQL card they introduce. */
+#page_content:has(> #insertForm) {
+  > :is(.alert, .result_query:has(> .alert)):has(~ #insertForm),
+  .alert:has(+ :is(.card, .sqlOuter)) {
+    @apply mb-6;
+  }
+}
+
 /* Cards stacked in Home's and Operations' columns carry `.mt-4`/`.mb-2`
    utilities. Flex columns do not collapse margins, so each card keeps only
    its top 16px. */
