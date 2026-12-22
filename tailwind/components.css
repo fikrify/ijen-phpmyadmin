@@ -1820,6 +1820,40 @@ button.mult_submit[value="copy"] .icon.ic_b_insrow {
   @apply mx-1.5;
 }
 
+/* Binary log: the grid's first header row holds the page arrows and the
+   full/truncated queries toggle, split by raw " - " text that
+   `font-size: 0` drops. Each is a 28px key on one centre line. The toggle's
+   image is a 50x19 raster with the glyph in its middle; its own pixels are
+   pushed out of the box and the Tabler glyph drawn as a mask in their
+   place, so the alt text stays. */
+#binlogTable > thead > tr:first-child > td {
+  @apply py-1.5;
+
+  font-size: 0;
+
+  > a {
+    @apply mx-0.5 inline-flex h-7 min-w-7 items-center justify-center rounded-md px-1.5 align-middle text-ui text-fg-2 no-underline;
+
+    transition: background-color 0.14s var(--ease-out), color 0.14s var(--ease-out);
+
+    &:hover {
+      @apply bg-hover text-fg;
+    }
+  }
+
+  img {
+    @apply size-4;
+
+    object-position: 100px 0;
+    background: currentColor;
+    mask: url("../img/tabler/arrow-autofit-width.svg") center / contain no-repeat;
+  }
+
+  img[src$="s_partialtext.png"] {
+    mask-image: url("../img/tabler/arrow-autofit-content.svg");
+  }
+}
+
 /* Help marks trail the name they explain. */
 .table .icon.ic_b_help {
   @apply mr-0 ml-1;
