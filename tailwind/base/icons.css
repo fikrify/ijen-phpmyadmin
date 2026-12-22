@@ -26,11 +26,6 @@ button:hover > .icon,
   height: 19px;
 }
 
-.ic_ajax_clock_small {
-  background: url("../img/ajax_clock_small.gif") no-repeat center;
-  mask: none;
-}
-
 .ic_asc_order {
   mask-image: url("../img/tabler/caret-up.svg");
 }

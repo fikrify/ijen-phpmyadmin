@@ -30,6 +30,7 @@
 @import "./base/breadcrumb.css";
 @import "./base/print.css";
 @import "./components.css";
+@import "./base/loading.css";
 
 /* ClientX's dark theme (krakatoa/*), the only one Feasibly ships. */
 @theme static {

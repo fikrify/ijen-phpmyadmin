@@ -502,11 +502,6 @@ button:hover > .icon,
   width: 50px;
   height: 19px;
 }
-
-.ic_ajax_clock_small {
-  background: url("../img/ajax_clock_small.gif") no-repeat center;
-  mask: none;
-}
 `;
 for (const [cls, [name, tone, state]] of Object.entries(classes)) {
   const size = sizes[cls];
