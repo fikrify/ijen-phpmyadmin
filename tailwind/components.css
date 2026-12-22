@@ -118,6 +118,52 @@ a:has(.icon) {
   }
 }
 
+/* A grid in a scrolling wrapper scrolls inside its card instead of running
+   past the content column: the wrapper takes the table's box, hugs a narrow
+   grid as the table did, and scrolls at every width (Bootstrap's `-md`…
+   wrappers only scroll below that breakpoint). */
+#page_content :is(.table-responsive, [class*="table-responsive-"]):is(:has(> .table), :has(.table_results)) {
+  @apply w-fit max-w-full overflow-x-auto rounded-xl border border-line bg-card;
+
+  scrollbar-color: var(--color-line-2) transparent;
+  scrollbar-width: thin;
+
+  > .table {
+    @apply rounded-none border-0;
+  }
+
+  /* A row's menu (Structure's "More") is placed against an ancestor outside
+     the card, so the scrolling card does not clip it. */
+  :is(.dropdown, .dropup, .dropend, .dropstart, .btn-group) {
+    position: static;
+  }
+
+  > .table::after {
+    @apply rounded-none border-0;
+  }
+}
+
+/* Browse scrolls both ways inside its card, at most a window tall under the
+   toolbar: a scrolling box captures sticky cells, so the header pins to the
+   card's top instead of the page's. makegrid.js moves the grid into `.data`. */
+#page_content :is(.table-responsive, [class*="table-responsive-"]):has(.table_results) {
+  @apply overflow-auto;
+
+  max-height: calc(100dvh - 128px);
+
+  .table_results {
+    @apply mb-0 rounded-none border-0;
+
+    > thead th.position-sticky {
+      top: 0;
+    }
+  }
+
+  .table_results::after {
+    @apply rounded-none border-0;
+  }
+}
+
 /* `.row`s and their columns keep their gutter margins. */
 #page_content :is(.card-body, .pma-fieldset, .ui-dialog-content, .modal-body) > :first-child:not(.row, .row > *) {
   @apply mt-0;
