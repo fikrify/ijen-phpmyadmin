@@ -1981,6 +1981,470 @@ button.mult_submit[value="copy"] .icon.ic_b_insrow {
   }
 }
 
+/* Server variables: names and values read left to right as pairs. Fixed
+   columns hold still when a row swaps Edit for Cancel and Save. */
+#page_content .table-responsive:has(> #serverVariables) {
+  width: 100%;
+  container-type: inline-size;
+}
+
+#page_content #serverVariables {
+  table-layout: fixed;
+
+  th:first-child {
+    width: 10.5rem;
+  }
+
+  th:nth-child(2) {
+    width: 24rem;
+  }
+
+  td {
+    vertical-align: baseline;
+  }
+
+  :is(th, td).text-end {
+    text-align: start !important;
+  }
+
+  .editLink,
+  .read_only_var {
+    @apply px-1.5;
+
+    margin-inline-start: -0.375rem;
+  }
+
+  .read_only_var {
+    @apply text-fg-3;
+
+    cursor: not-allowed;
+  }
+
+  .edit > div {
+    @apply -ms-1.5;
+
+    .saveLink {
+      @apply text-blue-text;
+
+      .icon {
+        background-color: currentColor !important;
+      }
+    }
+  }
+
+  .var-name {
+    overflow-wrap: anywhere;
+
+    /* The name links to its manual page: plain text with a quiet help mark. */
+    a {
+      @apply m-0 bg-transparent p-0 text-fg;
+
+      &:hover {
+        @apply text-blue-text;
+      }
+
+      .icon {
+        flex: none;
+        margin-inline: 6px 0;
+      }
+    }
+  }
+
+  .var-value {
+    @apply text-caption/5 tabular-nums;
+
+    overflow-wrap: anywhere;
+  }
+
+  /* A session value belongs to the global value above it. */
+  tr:has(+ tr > td:first-child:empty) > td {
+    border-bottom-color: transparent;
+  }
+
+  tr:has(> td:first-child:empty) > td {
+    @apply text-fg-2;
+
+    padding-block-start: 0;
+  }
+
+  tr:has(> td:first-child:empty) > .var-name {
+    padding-inline-start: 1.25rem;
+  }
+
+  /* Too narrow for three columns: name and actions share a line, the value
+     goes under them, and editing never scrolls Save out of reach. */
+  @container (width < 46rem) {
+    &,
+    > tbody {
+      display: block;
+    }
+
+    > thead {
+      display: none;
+    }
+
+    > tbody > tr {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      align-items: baseline;
+
+      > td {
+        padding-inline: 12px;
+      }
+
+      > td:first-child {
+        grid-area: 1 / 2;
+        border-bottom: 0;
+      }
+
+      > .var-name {
+        grid-area: 1 / 1;
+        border-bottom: 0;
+      }
+
+      > .var-value {
+        grid-area: 2 / 1 / auto / -1;
+        padding-block-start: 0;
+      }
+
+      &:has(> td:first-child:empty) > .var-name {
+        padding-inline-start: 12px;
+      }
+    }
+  }
+}
+
+/* Status variables: fixed columns, so one long value (the server's RSA key)
+   wraps instead of pushing the descriptions off the page. */
+#page_content .responsivetable:has(> #serverStatusVariables) {
+  container-type: inline-size;
+}
+
+#page_content #serverStatusVariables {
+  table-layout: fixed;
+
+  thead th:first-child {
+    width: 30%;
+  }
+
+  thead th:nth-child(2) {
+    width: 24%;
+  }
+
+  tbody > tr > :is(th, td) {
+    vertical-align: baseline;
+    overflow-wrap: anywhere;
+  }
+
+  .name .icon {
+    margin-inline: 2px 0;
+  }
+
+  .value {
+    @apply text-caption/5 tabular-nums;
+
+    text-align: start !important;
+  }
+
+  .value + td {
+    @apply text-fg-2;
+
+    text-wrap: pretty;
+  }
+
+  /* Too narrow for three columns: name, value and description stack. */
+  @container (width < 46rem) {
+    &,
+    > tbody {
+      display: block;
+    }
+
+    > thead {
+      display: none;
+    }
+
+    > tbody > tr {
+      display: block;
+      padding: 8px 12px;
+
+      &:not(:last-child) {
+        border-bottom: 1px solid var(--color-line);
+      }
+
+      > :is(th, td) {
+        display: block;
+        width: auto !important;
+        padding: 0;
+        border: 0;
+      }
+
+      > .value {
+        padding-block: 2px;
+      }
+    }
+  }
+}
+
+/* Links related to the filtered category. phpMyAdmin clears its inline
+   `display: none` to show them, but leaves the `.hide` class on. The second
+   selector covers a filter that is already set when the page loads. */
+#linkSuggestions[style]:not([style*="none"]),
+#tableFilter:has(#filterCategory > option:checked:not([value=""]), #filterText:not([value=""])) + #linkSuggestions:not([style*="none"]) {
+  display: block;
+}
+
+#page_content #linkSuggestions > .alert {
+  @apply flex flex-wrap items-center gap-x-3 gap-y-1;
+
+  /* Spacing separates the links; `font-size: 0` drops the raw "|"s. */
+  > span {
+    font-size: 0;
+  }
+
+  a {
+    @apply me-4 text-ui font-medium;
+  }
+
+  .icon {
+    @apply m-0;
+  }
+}
+
+/* Processes: queries wrap in the last column instead of widening the page. */
+#page_content .responsivetable:has(> #tableprocesslist) {
+  container-type: inline-size;
+}
+
+#page_content #tableprocesslist {
+  width: 100% !important;
+
+  > * > tr > :is(th, td) {
+    vertical-align: baseline;
+  }
+
+  > thead th {
+    white-space: nowrap;
+
+    a {
+      @apply inline-flex items-center gap-1;
+
+      vertical-align: middle;
+    }
+
+    .icon {
+      @apply m-0;
+    }
+
+    .icon_fulltext {
+      width: 16px;
+      height: 16px;
+    }
+  }
+
+  .kill_process {
+    @apply -mx-2 -my-0.5 inline-flex rounded-sm px-2 py-0.5 text-fg-2 no-underline;
+
+    transition: background-color 0.12s ease, color 0.12s ease;
+
+    &:hover {
+      @apply bg-red-soft text-red;
+    }
+  }
+
+  td {
+    &.font-monospace {
+      @apply text-caption/5 tabular-nums;
+    }
+
+    &:nth-child(4) {
+      min-width: 9rem;
+      overflow-wrap: anywhere;
+    }
+
+    &:nth-child(8) {
+      @apply text-fg-2;
+    }
+
+    /* Idle: no query to show. */
+    &:last-child:not(:has(code)) {
+      @apply text-fg-3;
+    }
+  }
+
+  code.sql,
+  code.sql :is(pre, .sql-highlight) {
+    @apply m-0 border-0 bg-transparent p-0 text-caption/5;
+
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+
+  code.sql,
+  .sql-highlight {
+    display: block;
+  }
+
+  /* A very long query scrolls in place, with its scrollbar showing. */
+  code.sql {
+    max-height: 20rem;
+    overflow: auto;
+    text-align: start;
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-line-2) transparent;
+  }
+
+  .sql-highlight {
+    max-height: none;
+    overflow: visible;
+  }
+
+  @container (width >= 70rem) {
+    > thead th:is(:nth-child(2), :nth-child(7)) {
+      text-align: end;
+    }
+
+    > thead th:nth-child(8) {
+      min-width: 11rem;
+    }
+
+    > thead th:last-child {
+      width: 30%;
+    }
+  }
+
+  /* Narrower: one line of facts per process with its query under them. The
+     headings stay, as a row of sort keys. */
+  @container (width < 70rem) {
+    &,
+    > tbody {
+      display: block;
+    }
+
+    > :is(thead, tbody) > tr {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 4px 14px;
+      padding: 10px 14px;
+
+      > :is(th, td) {
+        padding: 0;
+        border: 0;
+      }
+    }
+
+    > thead {
+      display: block;
+      border-bottom: 1px solid var(--color-line);
+    }
+
+    > thead > tr > th:first-child {
+      display: none;
+    }
+
+    > tbody > tr {
+      position: relative;
+      padding-inline-end: 64px;
+
+      &:not(:last-child) {
+        border-bottom: 1px solid var(--color-line);
+      }
+
+      > td:first-child {
+        position: absolute;
+        inset-block-start: 10px;
+        inset-inline-end: 14px;
+      }
+
+      > td:nth-child(2)::before {
+        content: "#";
+        color: var(--color-fg-3);
+      }
+
+      > td:nth-child(7)::after {
+        content: "s";
+        color: var(--color-fg-3);
+      }
+
+      > td:last-child {
+        flex: 1 0 100%;
+        min-width: 0;
+
+        &:not(:has(code)) {
+          display: none;
+        }
+      }
+    }
+  }
+}
+
+/* A lone notice in a Bootstrap row keeps to the page gutter. */
+#page_content .row:has(> .alert:only-child) {
+  @apply mx-0;
+}
+
+/* Sizes and counts read "128 MiB" in RTL pages too. */
+#page_content :is(#serverVariables, #serverStatusVariables) :is(abbr, .formatted) {
+  unicode-bidi: plaintext;
+  text-decoration-color: var(--color-fg-3);
+  text-underline-offset: 3px;
+}
+
+/* The filters are labelled fields, so the card needs no heading. */
+#page_content #tableFilter:is(:has(+ .table-responsive > #serverVariables), :has(#filterAlert, #showExecuting)) {
+  > .card-header {
+    display: none;
+  }
+
+  #filterText {
+    width: 100%;
+  }
+}
+
+#page_content #tableFilter:has(+ .table-responsive > #serverVariables) #filterText {
+  width: 20rem;
+  max-width: 100%;
+}
+
+/* Processes has one checkbox: it shares the row with Refresh at any width. */
+#page_content #tableFilter:has(#showExecuting) form > * {
+  flex: none;
+  width: auto;
+
+  &:last-child {
+    margin-inline-start: auto;
+  }
+}
+
+#page_content #tableFilter:has(#filterAlert, #showExecuting) {
+  .form-check {
+    @apply m-0 flex min-h-0 items-center gap-2 p-0;
+
+    .form-check-input {
+      float: none;
+      margin: 0;
+    }
+  }
+
+  /* One wrapping row; the text field takes the slack. */
+  @media (width >= 576px) {
+    form > * {
+      flex: none;
+      width: auto;
+    }
+
+    form > :has(> #filterText) {
+      flex: 1 1 11rem;
+      max-width: 21rem;
+    }
+
+    /* Refresh reloads the values; it is not another filter. */
+    form > :last-child {
+      margin-inline-start: auto;
+    }
+  }
+}
+
 /* The check-all / "With selected" bar under a grid: one row, 8px under the
    grid it acts on. User accounts floats it, which strands the next card
    against it. */
