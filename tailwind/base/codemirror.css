@@ -7,18 +7,20 @@
   font-family: var(--font-mono);
   font-size: 13px;
   line-height: 21px;
+  text-align: start;
 
   .CodeMirror-cursor {
     border-left-color: var(--color-blue);
   }
 
   .CodeMirror-gutters {
-    border-right: 0;
+    border: 0;
     background: transparent;
   }
 
   .CodeMirror-linenumber {
-    padding-right: 1rem;
+    min-width: 12px;
+    padding-inline: 4px;
     color: var(--color-gutter);
   }
 
@@ -152,12 +154,89 @@ span {
   z-index: 1999;
 }
 
+/* Lint: the theme's status glyphs instead of CodeMirror's bitmap icons, in
+   a gutter wide enough that the glyph clears the editor's rounded corner,
+   and a wavy underline under the faulty token. */
+.CodeMirror-lint-markers {
+  width: 24px;
+}
+
+.CodeMirror-lint-marker {
+  width: 14px;
+  height: 14px;
+  margin-inline: 5px;
+  background: var(--color-red);
+  mask: url("../img/tabler/alert-circle.svg") center / contain no-repeat;
+}
+
+.CodeMirror-lint-marker-warning {
+  background: var(--color-yellow);
+  mask-image: url("../img/tabler/alert-triangle.svg");
+}
+
+/* The glyph already stands for every message on its line; the overlay
+   stays, invisible, as it carries the tooltip's hover listener. */
+.CodeMirror-lint-marker-multiple {
+  background: none;
+}
+
+.CodeMirror-lint-mark {
+  background: none;
+  text-decoration: underline wavy var(--color-red);
+  text-decoration-skip-ink: none;
+  text-underline-offset: 3px;
+}
+
+.CodeMirror-lint-mark-warning {
+  text-decoration-color: var(--color-yellow);
+}
+
+.CodeMirror-lint-line-error {
+  background: color-mix(in srgb, var(--color-red) 8%, transparent);
+}
+
+.CodeMirror-lint-line-warning {
+  background: color-mix(in srgb, var(--color-yellow) 8%, transparent);
+}
+
 .CodeMirror-lint-tooltip {
   z-index: 2000;
+  max-width: 480px;
+  padding: 6px 10px;
+  border: 1px solid var(--color-line-2);
+  border-radius: var(--radius-md);
+  background: var(--color-tooltip);
+  box-shadow: var(--shadow-pop);
+  color: var(--color-fg);
   font-family: inherit;
+  font-size: var(--text-caption);
+  font-weight: 500;
+  line-height: 1.45;
 
   code {
     font-family: var(--font-mono);
-    font-weight: bold;
+    font-weight: 600;
   }
+}
+
+.CodeMirror-lint-message {
+  position: relative;
+  padding-left: 22px;
+  background: none;
+
+  &::before {
+    content: "";
+    position: absolute;
+    top: 2px;
+    left: 0;
+    width: 14px;
+    height: 14px;
+    background: var(--color-red);
+    mask: url("../img/tabler/alert-circle.svg") center / contain no-repeat;
+  }
+}
+
+.CodeMirror-lint-message-warning::before {
+  background: var(--color-yellow);
+  mask-image: url("../img/tabler/alert-triangle.svg");
 }
