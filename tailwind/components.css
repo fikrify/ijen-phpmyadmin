@@ -747,11 +747,15 @@ div.tools {
   }
 }
 
-/* The primary action: a blue key split into a lit top half and a deeper
-   lower half, with a hairline highlight. */
+/* The primary action, after Feasible Studio's Button Primary in the
+   selection blue, without its hairline edge: a flat key with a lit inner
+   top edge and a soft drop. Hover washes it lighter, press sinks it under
+   an inner shadow. Several modals mark their confirming button as
+   secondary; it is the primary action all the same. */
 .btn-primary,
 .btn-danger,
-.btn-success {
+.btn-success,
+:is(#createViewModalGoButton, #enumEditorGoButton, #designerModalGoButton, #designerModalYesButton, #buildQuerySubmitButton, #previewSQLConfirmOkButton, #addChartButton) {
   --bs-btn-color: var(--color-on-accent);
   --bs-btn-hover-color: var(--color-on-accent);
   --bs-btn-active-color: var(--color-on-accent);
@@ -760,22 +764,30 @@ div.tools {
   --bs-btn-hover-border-color: transparent;
   --bs-btn-active-border-color: transparent;
   --bs-btn-disabled-border-color: transparent;
-  --cx-btn-top: var(--color-blue);
-  --cx-btn-lower: var(--color-blue-lower);
+  --bs-btn-bg: var(--cx-btn);
+  --bs-btn-hover-bg: var(--cx-btn);
+  --bs-btn-active-bg: var(--cx-btn);
+  --bs-btn-disabled-bg: var(--cx-btn);
+  --cx-btn: var(--color-blue);
+  --cx-btn-lit: inset 0 1px 0 color-mix(in srgb, #fff 20%, transparent);
+  --cx-btn-drop: 0 0 1px color-mix(in srgb, #000 3%, transparent), 0 1px 2px color-mix(in srgb, #000 6%, transparent);
 
-  @apply font-semibold shadow-button;
+  @apply rounded-[10px] font-medium tracking-[-0.1px];
 
-  background-image: linear-gradient(180deg, var(--cx-btn-top) 0 49%, var(--cx-btn-lower) 50% 100%);
+  box-shadow: var(--cx-btn-lit), var(--cx-btn-drop);
+  transition: box-shadow 0.14s var(--ease-out), scale 0.14s var(--ease-out);
 
   &:hover {
-    --cx-btn-top: var(--color-blue-hover);
-    --cx-btn-lower: var(--color-blue-hover);
+    box-shadow: var(--cx-btn-lit), inset 0 0 0 999px color-mix(in srgb, #fff 10%, transparent), var(--cx-btn-drop);
   }
 
   &:active,
   &.active {
-    --cx-btn-top: var(--color-blue-pressed);
-    --cx-btn-lower: var(--color-blue-pressed);
+    box-shadow: inset 0 2px 2px color-mix(in srgb, #000 16%, transparent);
+  }
+
+  &:focus-visible {
+    box-shadow: var(--cx-btn-lit), var(--shadow-focus);
   }
 
   .icon {
@@ -784,26 +796,11 @@ div.tools {
 }
 
 .btn-danger {
-  --cx-btn-top: var(--color-red);
-  --cx-btn-lower: #c4202f;
-
-  &:hover,
-  &:active,
-  &.active {
-    --cx-btn-top: #c4202f;
-    --cx-btn-lower: #c4202f;
-  }
+  --cx-btn: var(--color-red);
 }
 
 .btn-success {
-  --cx-btn-top: var(--color-green);
-  --cx-btn-lower: var(--color-green);
-
-  &:hover,
-  &:active,
-  &.active {
-    filter: brightness(0.94);
-  }
+  --cx-btn: var(--color-green);
 }
 
 /* Every other button is a filled field key, as Discard and Agent. */
