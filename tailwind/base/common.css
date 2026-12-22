@@ -1061,10 +1061,6 @@ table#index_columns {
       font-size: small;
     }
 
-    .doc {
-      margin-left: 1em;
-    }
-
     .disabled-notice {
       margin-left: 1em;
       font-size: 80%;
@@ -1072,53 +1068,10 @@ table#index_columns {
       color: var(--bs-danger-text-emphasis);
       cursor: help;
     }
-
-    th {
-      padding: 0.3em 0.3em 0.3em;
-      padding-left: 0.5em;
-      text-align: left;
-      vertical-align: top;
-      background: transparent;
-      filter: none;
-      border-top: 1px var(--color-line) solid;
-      border-right: none;
-
-      small {
-        display: block;
-        font-weight: normal;
-        font-family: var(--font-sans);
-        font-size: x-small;
-        color: var(--color-fg);
-      }
-    }
-
-    td {
-      padding-top: 0.3em;
-      padding-bottom: 0.3em;
-      vertical-align: top;
-      border-top: 1px var(--color-line) solid;
-      border-right: none;
-    }
   }
 
   legend {
     display: none;
-  }
-
-  span.checkbox {
-    padding: 2px;
-    display: inline-block;
-
-    &.custom {
-      padding: 1px;
-      border: 1px var(--bs-warning-border-subtle) solid;
-      background: var(--bs-warning-bg-subtle);
-    }
-  }
-
-  /* customized field */
-  .custom {
-    background: var(--bs-warning-bg-subtle);
   }
 
   .field-error {
@@ -1146,7 +1099,7 @@ table#index_columns {
 
     &:focus {
       border: 1px var(--color-blue) solid;
-      background: var(--color-popover);
+      background-color: var(--color-popover);
     }
   }
 
@@ -1173,55 +1126,8 @@ table#index_columns {
   }
 }
 
-fieldset {
-  .group-header {
-    th {
-      background: var(--color-hover);
-    }
-
-    + tr th {
-      padding-top: 0.6em;
-    }
-  }
-
-  .group-field-1 th,
-  .group-header-2 th {
-    padding-left: 1.5em;
-  }
-
-  .group-field-2 th,
-  .group-header-3 th {
-    padding-left: 3em;
-  }
-
-  .group-field-3 th {
-    padding-left: 4.5em;
-  }
-
-  .disabled-field {
-    th {
-      color: var(--color-fg-2);
-      background-color: var(--color-hover);
-
-      small {
-        color: var(--color-fg-2);
-        background-color: var(--color-hover);
-      }
-    }
-
-    td {
-      color: var(--color-fg-2);
-      background-color: var(--color-hover);
-    }
-  }
-}
-
 .click-hide-message {
   cursor: pointer;
-}
-
-.prefsmanage_opts {
-  margin-left: 2em;
 }
 
 #prefs_autoload {

@@ -1177,6 +1177,25 @@ input:is([type="checkbox"], [type="radio"]):not(.form-check-input, .form-switch 
   @apply ms-1.5;
 }
 
+/* Settings import and export: a choice's options line up under its label
+   and stand clear of the next choice, the file picker clear of its label. */
+.prefs-form > label,
+.prefs-form > div > label {
+  @apply leading-7;
+}
+
+.prefsmanage_opts {
+  @apply ms-[26px] mb-2 text-ui text-fg-2;
+
+  > label + input[type="file"] {
+    @apply ms-1.5;
+  }
+
+  .alert {
+    margin-block: 8px 0 !important;
+  }
+}
+
 /* Database search: the next question starts clear of the table list. */
 #page_content .pma-fieldset:has(> #criteriaTables) {
   @apply mb-4;
@@ -3391,6 +3410,239 @@ a.ui-button:active,
     button {
       @apply m-0;
     }
+  }
+}
+
+/* Page-related and navigation panel settings: keep the title and actions in
+   view while fields scroll. */
+.ui-dialog:has(> :is(#page_settings_modal, #pma_navigation_settings)) {
+  display: flex;
+  flex-direction: column;
+  max-inline-size: calc(100vw - 2rem);
+  max-block-size: calc(100dvh - 1.5rem);
+  margin: 0;
+  overflow: hidden;
+  border-color: var(--color-line-2);
+
+  > :is(.ui-dialog-titlebar, .ui-dialog-buttonpane) {
+    @apply bg-panel px-5;
+
+    flex: none;
+  }
+
+  /* These dialogs' header is darker than other modals': their tabs follow. */
+  .nav-tabs {
+    @apply bg-panel;
+  }
+
+  > .ui-dialog-titlebar {
+    @apply py-3.5;
+
+    .ui-dialog-title {
+      @apply m-0 block font-display text-base font-semibold tracking-tight;
+
+      float: none;
+      width: calc(100% - 2rem);
+    }
+
+    .ui-dialog-titlebar-close {
+      inset-inline: auto 1rem;
+    }
+  }
+
+  > :is(#page_settings_modal, #pma_navigation_settings) {
+    @apply px-5 py-3;
+
+    flex: 1 1 auto;
+    min-block-size: 0 !important;
+    overflow: auto;
+    overscroll-behavior: contain;
+    scrollbar-color: var(--color-line-2) transparent;
+
+    /* Keep autofocus legible without ringing the whole row. */
+    :is(input:not([type="checkbox"], [type="radio"]), select, textarea):focus {
+      border-color: var(--color-blue-text);
+      box-shadow: none;
+    }
+  }
+
+  > .ui-dialog-buttonpane button {
+    @apply h-8;
+  }
+}
+
+/* Settings, on the Settings pages and in the settings dialogs: a row per
+   option, its name and description at the start, its control at the end. */
+.config-form {
+  .card-subtitle {
+    @apply text-ui font-normal;
+
+    color: var(--color-fg-2) !important;
+  }
+
+  .optbox > .table {
+    @apply m-0 block w-full rounded-none border-0 bg-transparent;
+
+    > tbody {
+      @apply block;
+    }
+
+    > tbody > tr {
+      @apply grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-6 gap-y-2 py-2.5;
+
+      + tr {
+        @apply border-t border-line;
+      }
+
+      > :is(th, td) {
+        @apply block border-0 bg-transparent p-0;
+      }
+
+      > th {
+        @apply text-start text-ui font-medium;
+
+        overflow-wrap: anywhere;
+
+        small {
+          @apply mt-0.5 block text-caption/[1.45] font-normal text-fg-2;
+        }
+
+        .doc .icon {
+          @apply m-0 ms-1;
+        }
+      }
+
+      /* The control comes first in the markup; reversed, it keeps the end
+         edge and the restore key sits before it. */
+      > td {
+        @apply flex flex-row-reverse flex-wrap items-center gap-2;
+
+        /* One width for every field, over the markup's `.w-75` */
+        > :is(input, select, textarea) {
+          @apply m-0 max-w-full;
+
+          width: 16rem !important;
+        }
+
+        > select {
+          min-width: 16rem;
+          width: auto !important;
+        }
+
+        > .checkbox > input {
+          @apply m-0;
+        }
+
+        /* A value changed from the default */
+        .custom,
+        .custom > input:not(:checked) {
+          border-color: var(--color-approval-line);
+        }
+
+        /* config.js fades these inline. */
+        > :is(.restore-default, .set-value) {
+          opacity: 1 !important;
+
+          .icon {
+            @apply m-0;
+          }
+        }
+
+        .inline_errors {
+          @apply m-0 basis-full text-start;
+        }
+      }
+
+      &:is(.group-field-1, .group-header-2) > th {
+        @apply ps-4;
+      }
+
+      &:is(.group-field-2, .group-header-3) > th {
+        @apply ps-8;
+      }
+
+      &.group-field-3 > th {
+        @apply ps-12;
+      }
+
+      &.group-header {
+        @apply pt-5 pb-1.5;
+
+        > th {
+          @apply col-span-full text-caption text-fg-3;
+        }
+      }
+
+      &.disabled-field {
+        @apply text-fg-3;
+      }
+
+      /* Phones: a field takes the row under its name; a checkbox stays */
+      @media (width < 40rem) {
+        &:not(:has(> td > .checkbox)) {
+          @apply grid-cols-1;
+
+          > td > :is(input, select, textarea) {
+            width: 100% !important;
+          }
+        }
+      }
+    }
+  }
+
+  /* The card's action bar, the confirming action rightmost as in dialogs */
+  .card-footer {
+    @apply flex flex-row-reverse gap-2;
+
+    > .btn {
+      @apply m-0;
+    }
+  }
+}
+
+/* The two Settings tabs phpMyAdmin leaves without an icon */
+#user_prefs_tabs .nav-item:nth-child(-n + 2) > .nav-link::before {
+  @apply size-3.5 shrink-0 bg-fg-3;
+
+  content: "";
+  mask: url("../img/tabler/adjustments.svg") center / contain no-repeat;
+}
+
+#user_prefs_tabs .nav-item:nth-child(2) > .nav-link::before {
+  mask-image: url("../img/tabler/circle-key.svg");
+}
+
+#user_prefs_tabs .nav-item > .nav-link:is(.active, :hover)::before {
+  @apply bg-fg;
+}
+
+/* A notice over a row of cards: flex columns do not collapse margins. */
+#page_content .container-fluid:has(> .row > #user_prefs_tabs) > .alert:has(~ .row .card) {
+  margin-bottom: 0 !important;
+}
+
+/* Two-factor methods: a row each, the description under the name */
+form[action*="two-factor"] label.d-block:has(> input[type="radio"]) {
+  @apply m-0 grid! grid-cols-[16px_1fr] items-center gap-x-2.5 gap-y-0.5 border-t border-line py-3;
+
+  &:first-of-type {
+    @apply border-0 pt-0;
+  }
+
+  > input {
+    @apply m-0;
+  }
+
+  > strong {
+    @apply font-medium;
+  }
+
+  > p {
+    @apply col-start-2 m-0 text-ui text-fg-2;
+  }
+
+  ~ .btn {
+    @apply mt-1;
   }
 }
 
