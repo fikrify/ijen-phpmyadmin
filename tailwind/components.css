@@ -3413,9 +3413,9 @@ a.ui-button:active,
   }
 }
 
-/* Page-related and navigation panel settings: keep the title and actions in
-   view while fields scroll. */
-.ui-dialog:has(> :is(#page_settings_modal, #pma_navigation_settings)) {
+/* Page-related and navigation panel settings, and the trigger, routine and
+   event editors: keep the title and actions in view while fields scroll. */
+.ui-dialog:has(> :is(#page_settings_modal, #pma_navigation_settings, #rteDialog)) {
   display: flex;
   flex-direction: column;
   max-inline-size: calc(100vw - 2rem);
@@ -3450,7 +3450,7 @@ a.ui-button:active,
     }
   }
 
-  > :is(#page_settings_modal, #pma_navigation_settings) {
+  > :is(#page_settings_modal, #pma_navigation_settings, #rteDialog) {
     @apply px-5 py-3;
 
     flex: 1 1 auto;
@@ -3468,6 +3468,61 @@ a.ui-button:active,
 
   > .ui-dialog-buttonpane button {
     @apply h-8;
+  }
+}
+
+/* Trigger, routine and event editors: labels in a fixed column, level with
+   the first line of their field, and one width for every short field. */
+.rte_table.table-borderless {
+  @apply m-0 w-full table-fixed rounded-none border-0 bg-transparent;
+
+  > tbody > tr > td {
+    @apply bg-transparent px-0 py-1.5 align-top;
+
+    &:first-child {
+      @apply w-44 pe-4 leading-[30px] text-fg-2;
+    }
+
+    &:has(> input[type="checkbox"]) {
+      @apply leading-[30px];
+    }
+
+    > :is(input[type="text"], select) {
+      @apply max-w-full;
+
+      width: 20rem !important;
+    }
+
+    /* Execute every: a number and its unit share that width. */
+    > .w-50:is(input[type="text"], select) {
+      width: calc(10rem - 4px) !important;
+
+      + .w-50 {
+        @apply ms-1;
+      }
+    }
+
+    > :is(textarea, .CodeMirror) {
+      @apply w-full;
+    }
+  }
+
+  /* A routine's parameters scroll in their own box, not with the dialog. */
+  .routine_params_table {
+    @apply m-0 block w-full overflow-x-auto;
+
+    scrollbar-color: var(--color-line-2) transparent;
+    scrollbar-width: thin;
+  }
+}
+
+/* The dialog's title names the form; "Details" stays only as the label of
+   its help link. */
+#rteDialog .card-header {
+  @apply min-h-0 border-0 bg-transparent px-0 pt-0 pb-1 text-caption font-medium text-fg-3;
+
+  &:not(:has(a)) {
+    @apply hidden;
   }
 }
 
