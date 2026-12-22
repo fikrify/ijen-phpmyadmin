@@ -538,6 +538,10 @@ input[type="number"]::-webkit-outer-spin-button {
   @apply mx-1 w-18;
 }
 
+#text_skip_queries {
+  @apply w-18;
+}
+
 .form-control,
 .form-select {
   @apply text-fg;
