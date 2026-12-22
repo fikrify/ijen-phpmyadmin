@@ -543,6 +543,12 @@ input[type="number"]::-webkit-outer-spin-button {
   @apply w-18;
 }
 
+/* Row counts and offsets run to millions, so they get a few more digits. */
+#limit_to,
+#limit_from {
+  @apply w-28;
+}
+
 /* Import and Export's selects fit their longest option, not the card's
    width. Scoped to both forms: the designer's schema export reuses
    `#plugins`. */
