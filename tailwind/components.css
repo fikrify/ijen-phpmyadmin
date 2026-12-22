@@ -1688,6 +1688,126 @@ dfn {
   }
 }
 
+/* Column definitions (Structure's Change, Add columns, Create table): a
+   wide form grid. Its wrapper is the card and scrolls sideways; the first
+   row of `th` heads it like a `thead`. Each cell holds one 30px control,
+   or two stacked 4px apart (Default's kind and value, Virtuality's kind and
+   expression), left-aligned under its label. */
+#page_content .responsivetable:has(> #table_columns) {
+  @apply mb-4 max-w-full overflow-x-auto rounded-xl border border-line bg-card;
+
+  scrollbar-color: var(--color-line-2) transparent;
+  scrollbar-width: thin;
+
+  /* The action bar under it closes the card. */
+  &:has(+ .tblFooters) {
+    @apply mb-0 rounded-b-none border-b-0;
+  }
+}
+
+#table_columns {
+  @apply mb-0 w-full rounded-none border-0;
+
+  /* The title stays in view while the grid scrolls sideways under it. */
+  > caption {
+    @apply sticky start-0 w-max bg-transparent px-3 pt-3 pb-1 text-left;
+  }
+
+  > tbody > tr > :is(th, td) {
+    @apply px-1.5;
+
+    &:first-child {
+      @apply ps-3;
+    }
+
+    &:last-child {
+      @apply pe-3;
+    }
+  }
+
+  > tbody > tr:first-child > th {
+    @apply py-2.5 text-left align-bottom text-caption font-medium whitespace-nowrap text-fg-3;
+
+    abbr {
+      @apply no-underline;
+    }
+  }
+
+  /* Bootstrap's `.text-center` is `!important`. */
+  > tbody > tr > td {
+    @apply py-2 align-top;
+
+    text-align: start !important;
+  }
+
+  td > :is(input:not([type="checkbox"], [type="radio"]), select, textarea) {
+    @apply block w-32;
+  }
+
+  td > :is(input[name^="field_name"], textarea[name^="field_comments"]) {
+    @apply w-40;
+  }
+
+  td > input[name^="field_length"] {
+    @apply w-24;
+  }
+
+  td > :is(select[name^="field_collation"], [name^="field_default"]) {
+    @apply w-40;
+  }
+
+  td > textarea {
+    @apply h-[30px] min-h-[30px] resize-y;
+  }
+
+  td > * + :not(.hide, [hidden]) {
+    @apply mt-1;
+  }
+
+  td > p {
+    @apply mb-0 text-caption whitespace-nowrap;
+  }
+
+  /* A checkbox sits on the centre line of the 30px fields beside it. */
+  td > input:is([type="checkbox"], [type="radio"]) {
+    @apply my-[7px];
+  }
+}
+
+/* Create table: the name and column count bar is a card above the grid,
+   and the table options under the grid join its action bar. */
+#table_name_col_no {
+  @apply my-4 w-full;
+
+  > tbody > tr > td {
+    @apply whitespace-nowrap;
+  }
+
+  input[name="table"] {
+    @apply ms-1.5 w-72;
+  }
+
+  #added_fields {
+    @apply mx-1.5 w-18;
+  }
+
+  input[name="submit_num_fields"] {
+    @apply ms-1.5;
+  }
+}
+
+.create_table_form > .responsivetable:has(+ .tblFooters) {
+  @apply rounded-t-xl border border-b-0 border-line bg-card;
+
+  > .table {
+    @apply mb-0 rounded-none border-0;
+  }
+}
+
+#partition_table input[name="partition_expr"] {
+  @apply mx-1.5;
+}
+
 /* Help marks trail the name they explain. */
 .table .icon.ic_b_help {
   @apply mr-0 ml-1;

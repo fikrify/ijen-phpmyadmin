@@ -1333,36 +1333,6 @@ input#auto_increment_opt {
   }
 }
 
-#table_name_col_no_outer {
-  margin-top: 45px;
-}
-
-#table_name_col_no {
-  position: fixed;
-  top: 100px !important;
-  width: 100%;
-  background: var(--color-popover);
-}
-
-#table_columns {
-  display: block;
-  overflow: auto;
-
-  input {
-    &[type=text],
-    &[type=password],
-    &[type=number] {
-      width: 10em;
-      box-sizing: border-box;
-    }
-  }
-
-  select {
-    width: 10em;
-    box-sizing: border-box;
-  }
-}
-
 #openlayersmap {
   width: 450px;
   height: 300px;
@@ -2720,20 +2690,12 @@ body .ui-dialog {
     display: none;
   }
 
-  #table_name_col_no {
-    top: 62px;
-  }
-
   .tdblock tr td {
     display: block;
   }
 
-  #table_columns {
-    margin-top: 60px;
-
-    .tablesorter {
-      min-width: 100%;
-    }
+  #table_columns .tablesorter {
+    min-width: 100%;
   }
 
   .doubleFieldset .pma-fieldset {
