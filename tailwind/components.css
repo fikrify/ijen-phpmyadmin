@@ -908,33 +908,92 @@ textarea.sql {
   color: var(--color-yellow) !important;
 }
 
-/* Pagination: field keys, the current page in blue */
+/* Pagination: 28px ghost keys, the current page in the selection blue, as
+   the result grid's page keys. */
+
+:root {
+  --cx-chevron-first: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M11 7l-5 5l5 5M17 7l-5 5l5 5'/></svg>");
+  --cx-chevron-previous: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M15 6l-6 6l6 6'/></svg>");
+  --cx-chevron-next: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M9 6l6 6l-6 6'/></svg>");
+  --cx-chevron-last: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M7 7l5 5l-5 5M13 7l5 5l-5 5'/></svg>");
+}
 
 .pagination {
-  --bs-pagination-padding-x: 0.625rem;
-  --bs-pagination-padding-y: 0.375rem;
+  --bs-pagination-padding-x: 0.5rem;
+  --bs-pagination-padding-y: 0;
   --bs-pagination-font-size: var(--text-ui);
-  --bs-pagination-color: var(--color-fg);
-  --bs-pagination-bg: var(--color-field);
+  --bs-pagination-color: var(--color-fg-2);
+  --bs-pagination-bg: transparent;
   --bs-pagination-border-width: 0;
   --bs-pagination-border-radius: var(--radius-md);
   --bs-pagination-hover-color: var(--color-fg);
-  --bs-pagination-hover-bg: var(--color-field-hover);
+  --bs-pagination-hover-bg: var(--color-hover);
+  --bs-pagination-focus-color: var(--color-fg);
+  --bs-pagination-focus-bg: var(--color-hover);
   --bs-pagination-focus-box-shadow: var(--shadow-focus);
-  --bs-pagination-active-color: var(--color-on-accent);
-  --bs-pagination-active-bg: var(--color-blue);
-  --bs-pagination-disabled-color: var(--color-fg-3);
-  --bs-pagination-disabled-bg: var(--color-field-2);
+  --bs-pagination-active-color: var(--color-blue-text);
+  --bs-pagination-active-bg: var(--color-blue-soft);
+  --bs-pagination-disabled-color: var(--color-fg-4);
+  --bs-pagination-disabled-bg: transparent;
 
-  @apply gap-1;
+  @apply flex-wrap gap-0.5;
 
   .page-link {
-    @apply rounded-md font-mono;
+    @apply flex h-7 min-w-7 items-center justify-center rounded-md font-medium tabular-nums;
+
+    transition: background-color 0.14s var(--ease-out), color 0.14s var(--ease-out), scale 0.14s var(--ease-out);
+
+    &:active {
+      scale: 0.97;
+    }
   }
 }
 
-/* Tables: the result grid. A table on the canvas is a bordered card; inside
-   a card it keeps only its rows. */
+/* The list navigator (databases, tables and the navigation panel past
+   their page size): "<<", "<", ">" and ">>" links drawn as chevron keys. */
+div.pageselector {
+  @apply flex flex-wrap items-center gap-1 text-ui text-fg-2;
+
+  > a {
+    @apply inline-flex size-7 items-center justify-center rounded-md text-[0px] text-fg-2 no-underline;
+
+    transition: background-color 0.14s var(--ease-out), color 0.14s var(--ease-out), scale 0.14s var(--ease-out);
+
+    &::before {
+      @apply size-3.5 bg-current;
+
+      content: "";
+      mask: var(--cx-chevron-next) center / contain no-repeat;
+    }
+
+    &:hover {
+      @apply bg-hover text-fg;
+    }
+
+    &:active {
+      scale: 0.97;
+    }
+  }
+
+  > a:has(+ a + form)::before {
+    mask-image: var(--cx-chevron-first);
+  }
+
+  > a:has(+ form)::before {
+    mask-image: var(--cx-chevron-previous);
+  }
+
+  > form + a + a::before {
+    mask-image: var(--cx-chevron-last);
+  }
+}
+
+#pma_navigation div.pageselector {
+  @apply justify-center;
+}
+
+/* Tables: the result grid, always a bordered, rounded box, on the canvas,
+   in cards, in overlays and nested in another table's cell alike. */
 
 .table {
   --bs-table-bg: transparent;
@@ -1046,8 +1105,33 @@ dfn {
   @apply font-mono text-micro text-fg-3;
 }
 
+/* Help marks trail the name they explain. */
+.table .icon.ic_b_help {
+  @apply mr-0 ml-1;
+}
+
+/* Insert and Edit: names and types read left to right, level with the
+   first line of their field rather than the middle of a tall textarea. */
+.insertRowTable > tbody > tr > td {
+  @apply align-top;
+
+  &.text-center {
+    @apply leading-[30px];
+
+    text-align: left !important;
+  }
+}
+
 /* Row actions are quiet until hovered; destructive ones turn red. The icon
    rules need `!important` to beat the generated `.icon.ic_*.ic_*` tints. */
+#page_content .table td .dropdown-toggle {
+  --bs-btn-color: var(--color-fg-2);
+  --bs-btn-hover-color: var(--color-fg);
+  --bs-btn-active-color: var(--color-fg);
+
+  @apply text-fg-2 no-underline hover:text-fg;
+}
+
 #page_content .table td a:has(.icon) {
   @apply text-fg-2;
 }
@@ -1072,7 +1156,29 @@ dfn {
   }
 }
 
-/* The check-all / "With selected" bar under a grid */
+/* The check-all / "With selected" bar under a grid: one row, 8px under the
+   grid it acts on. User accounts floats it, which strands the next card
+   against it. */
+#page_content div:not(.row > *, .form-check):has(> .checkall_box),
+#page_content .row:has(> * > .checkall_box) {
+  float: none !important;
+  margin-block: -8px 8px;
+}
+
+/* Databases puts its check-all key in a toolbar over the grid. */
+#page_content .d-flex:has(.checkall_box) {
+  margin-bottom: 8px !important;
+}
+
+#page_content div:not(.form-check):has(> .checkall_box) {
+  @apply flex flex-wrap items-center gap-1;
+
+  /* Database Structure's "With selected:" menu carries a 3em inline margin. */
+  > select {
+    margin: 0 0 0 1rem !important;
+  }
+}
+
 .checkall_box + label {
   @apply cursor-pointer text-ui text-fg-2 hover:text-fg;
 }
@@ -1091,17 +1197,41 @@ button.mult_submit .icon {
   @apply m-0;
 }
 
+/* Bulk actions are row actions too: grey until hovered, Drop then red. */
+#page_content button.mult_submit .icon {
+  background-color: var(--color-fg-3) !important;
+}
+
+#page_content button.mult_submit:hover .icon {
+  background-color: var(--color-fg) !important;
+}
+
+#page_content button.mult_submit:has(.ic_b_drop):hover {
+  @apply text-red;
+
+  .icon {
+    background-color: var(--color-red) !important;
+  }
+}
+
 /* Browse controls above and below a result grid, as its header bar */
 .navigation {
-  @apply my-3 border-separate rounded-xl border border-line bg-card text-ui;
+  @apply my-2 border-separate rounded-xl border border-line bg-card text-ui;
 
   td {
     @apply px-1 py-1.5;
   }
 
+  td > form {
+    @apply relative flex items-center gap-2;
+  }
+
   input[type="submit"]:not(.btn),
+  input[type="submit"][name="navig"],
   .btn-link {
     @apply h-7 rounded-md border-0 bg-transparent px-2 py-0 text-ui font-medium text-fg-2 shadow-none;
+
+    transition: background-color 0.14s var(--ease-out), color 0.14s var(--ease-out), scale 0.14s var(--ease-out);
 
     &:hover {
       @apply bg-hover text-fg;
@@ -1112,13 +1242,104 @@ button.mult_submit .icon {
     @apply bg-blue-soft text-blue-text;
   }
 
+  /* Page keys: phpMyAdmin's "<<", "<", "&nbsp;>" and "&nbsp;>>" values hide
+     under the form's chevron. Text-mode captions keep their words. */
+  input[name="navig"]:is([value="<<"], [value="<"], [value="\a0>"], [value="\a0>>"]) {
+    @apply w-7 px-0;
+
+    &,
+    &:hover {
+      color: transparent;
+    }
+  }
+
+  form:has(> input[name="navig"]:is([value="<<"], [value="<"], [value="\a0>"], [value="\a0>>"]))::after {
+    @apply pointer-events-none absolute inset-0 m-auto size-3.5 bg-fg-2;
+
+    content: "";
+    mask: var(--cx-chevron-next) center / contain no-repeat;
+    transition: background-color 0.14s var(--ease-out);
+  }
+
+  form:has(> input[name="navig"]:is([value="<<"], [value="<"], [value="\a0>"], [value="\a0>>"]):hover)::after {
+    @apply bg-fg;
+  }
+
+  form:has(> input[name="navig"][value="<<"])::after {
+    mask-image: var(--cx-chevron-first);
+  }
+
+  form:has(> input[name="navig"][value="<"])::after {
+    mask-image: var(--cx-chevron-previous);
+  }
+
+  form:has(> input[name="navig"][value="\a0>>"])::after {
+    mask-image: var(--cx-chevron-last);
+  }
+
   select {
-    @apply mx-2;
+    @apply mx-0;
+  }
+
+  td.navigation_separator {
+    @apply w-1 p-0;
+  }
+
+  div.navigation_separator {
+    @apply mx-1 block h-4 w-px bg-line text-[0px];
   }
 }
 
 .navigation_separator {
   @apply text-fg-4;
+}
+
+/* Extra options belongs to the grid under it. */
+form[name="displayOptionsForm"] > .mb-3:has(> [data-bs-toggle="collapse"]) {
+  margin-bottom: 8px !important;
+}
+
+/* Table and database Structure: the Print / Move columns / Normalize /
+   Data dictionary links under the grid as a ghost toolbar, and the
+   Add-columns row as a field row. */
+#structure-action-links,
+#page_content p:has(> .jsPrintButton) {
+  @apply mb-2 flex flex-wrap items-center gap-1;
+
+  > :is(a, button) {
+    @apply inline-flex h-7 items-center rounded-md text-ui font-medium text-fg-2 no-underline;
+
+    padding: 0 8px !important;
+    transition: background-color 0.14s var(--ease-out), color 0.14s var(--ease-out), scale 0.14s var(--ease-out);
+
+    &:hover {
+      @apply bg-hover text-fg;
+    }
+
+    &:active {
+      scale: 0.97;
+    }
+
+    .text-nowrap {
+      @apply inline-flex items-center gap-1.5;
+    }
+
+    .icon {
+      @apply m-0;
+
+      background-color: var(--color-fg-3) !important;
+    }
+  }
+}
+
+#addColumns {
+  @apply mb-4 flex flex-wrap items-center gap-2 text-ui;
+
+  > .icon {
+    @apply m-0;
+
+    background-color: var(--color-fg-3) !important;
+  }
 }
 
 /* The executed query, as the query card's editor */
@@ -1132,7 +1353,7 @@ div.sqlvalidate {
    "[ ", " ]" and `&nbsp;` text nodes around them. */
 .result_query .tools,
 .result_query div.tools {
-  @apply mt-1.5 mb-3 flex min-h-0 flex-wrap items-center justify-start gap-1 rounded-none border-0 bg-transparent p-0 shadow-none;
+  @apply mt-1.5 mb-0 flex min-h-0 flex-wrap items-center justify-start gap-1 rounded-none border-0 bg-transparent p-0 shadow-none;
 
   font-size: 0;
 
