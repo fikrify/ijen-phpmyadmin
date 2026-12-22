@@ -892,6 +892,17 @@ div.tools {
   @apply text-fg-3;
 }
 
+/* Bare file pickers: the browser's button as a small filled key */
+input[type="file"]:not(.form-control)::file-selector-button {
+  @apply me-2.5 h-7 cursor-pointer rounded-md border-0 bg-field px-3 text-ui font-medium text-fg;
+
+  transition: background-color 0.14s var(--ease-out);
+}
+
+input[type="file"]:not(.form-control)::file-selector-button:hover {
+  @apply bg-field-hover;
+}
+
 /* Bare selects take the chevron `.form-select` draws; `size="1"` is still a
    dropdown, not a list box. */
 :where(select:not([multiple], [size]:not([size="1"]), .form-select)) {
@@ -1861,6 +1872,60 @@ button.mult_submit[value="copy"] .icon.ic_b_insrow {
 
 /* Insert and Edit: names and types read left to right, level with the
    first line of their field rather than the middle of a tall textarea. */
+.insertRowTable {
+  @apply w-full!;
+
+  margin: 0 !important;
+
+  > tfoot > tr > th {
+    @apply border-t border-line;
+  }
+
+  td > input[type="file"] {
+    @apply mt-1.5;
+  }
+}
+
+/* Insert's blocks sit 16px apart without the markup's `<br>`s; a further
+   row's Ignore choice sits 8px over the grid it belongs to. */
+#insertForm {
+  > br,
+  ~ br {
+    @apply hidden;
+  }
+
+  > label + br + .table-responsive-lg,
+  > label + .table-responsive-lg {
+    margin-top: 4px !important;
+  }
+}
+
+/* As wide as the actions card under it, not hugging its columns */
+#page_content #insertForm > .table-responsive-lg {
+  @apply w-full;
+}
+
+/* What to do with the rows: one line in its card, the actions at the end */
+#actions_panel > .table {
+  @apply m-0 block w-full border-0 bg-transparent;
+
+  > tbody {
+    @apply flex flex-wrap items-center gap-2.5;
+  }
+
+  > tbody > tr {
+    @apply contents;
+  }
+
+  > tbody > tr > td {
+    @apply w-auto border-0 p-0;
+
+    &:last-child[colspan] {
+      @apply ms-auto;
+    }
+  }
+}
+
 .insertRowTable > tbody > tr > td {
   @apply align-top;
 
