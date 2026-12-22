@@ -501,6 +501,71 @@ hr {
   }
 }
 
+/* Accordions (the Advisor's fired rules): one card, rows split by
+   hairlines. A row's header is a 40px key whose chevron turns as it opens;
+   the open body is a definition list of labels beside their values. */
+.accordion {
+  --bs-accordion-color: var(--color-fg);
+  --bs-accordion-bg: var(--color-card);
+  --bs-accordion-border-color: var(--color-line);
+  --bs-accordion-border-radius: var(--radius-xl);
+  --bs-accordion-inner-border-radius: calc(var(--radius-xl) - 1px);
+  --bs-accordion-btn-padding-x: 16px;
+  --bs-accordion-btn-padding-y: 10px;
+  --bs-accordion-btn-color: var(--color-fg);
+  --bs-accordion-btn-bg: transparent;
+  --bs-accordion-active-color: var(--color-fg);
+  --bs-accordion-active-bg: transparent;
+  --bs-accordion-btn-icon-width: 14px;
+  --bs-accordion-btn-icon-transform: rotate(-180deg);
+  --bs-accordion-btn-icon-transition: transform 0.2s var(--ease-out);
+  --bs-accordion-btn-focus-box-shadow: inset var(--shadow-focus);
+  --bs-accordion-body-padding-x: 16px;
+  --bs-accordion-body-padding-y: 16px;
+}
+
+.accordion-button {
+  @apply min-h-10 gap-3 text-ui font-medium;
+
+  &:hover {
+    @apply bg-hover;
+  }
+
+  /* Open, the header and its body read as one block. */
+  &:not(.collapsed) {
+    box-shadow: none;
+  }
+
+  &::after,
+  &:not(.collapsed)::after {
+    background: var(--color-fg-3);
+    mask: url("../img/tabler/chevron-down.svg") center / contain no-repeat;
+  }
+}
+
+.accordion-body {
+  @apply pt-1;
+
+  dl {
+    @apply m-0 grid gap-x-6 gap-y-2.5 text-ui;
+
+    grid-template-columns: max-content minmax(0, 1fr);
+  }
+
+  dt {
+    @apply font-normal text-fg-3;
+  }
+
+  dd {
+    @apply m-0 text-fg;
+  }
+
+  /* Advisor: the formula and its test are expressions. */
+  dd:nth-of-type(n + 4) {
+    @apply font-mono text-caption leading-[18px];
+  }
+}
+
 /* Multi-table query: the columns are tiles in a wrapping grid, each with
    its remove key in its own top row, and an "Add column" ghost tile after
    them. The tile's grid lines the aliases up under the selects they name. */
@@ -927,7 +992,7 @@ select[multiple]:not(:disabled) option:checked:not(:disabled) {
   color: var(--color-blue-text);
 }
 
-:where(input[type="submit"], input[type="button"], input[type="reset"], button):not(.btn, [class*="ui-"], .navbar-toggler, .btn-close, .mult_submit) {
+:where(input[type="submit"], input[type="button"], input[type="reset"], button):not(.btn, [class*="ui-"], .navbar-toggler, .btn-close, .mult_submit, .accordion-button) {
   @apply inline-block h-7 cursor-pointer rounded-md border-0 bg-field px-2.5 text-ui font-medium text-fg;
 
   transition: background-color 0.14s var(--ease-out), scale 0.14s var(--ease-out);
