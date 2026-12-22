@@ -1248,6 +1248,65 @@ input:is([type="checkbox"], [type="radio"]) + label:has(+ br) {
   }
 }
 
+/* Change password, as a dialog and on a user's page: the form's own table
+   only lays it out, so it drops the grid's box and phpMyAdmin's `.m-3`.
+   Fields sit 8px apart. */
+#change_password_form .table {
+  @apply w-full border-0 bg-transparent;
+
+  margin: 0 !important;
+
+  td {
+    @apply px-0 py-1;
+  }
+
+  td:first-child:not([colspan]) {
+    @apply w-40 pe-4 whitespace-nowrap;
+  }
+
+  /* Enter and Re-type as two rows of label and field, the strength reading
+     after the first. The labels are bare text, which a grid makes items. */
+  td:has(> #text_pma_change_pw) {
+    @apply grid grid-cols-[max-content_minmax(0,12rem)_max-content_4rem_1fr] items-center gap-2;
+
+    > br {
+      @apply hidden;
+    }
+
+    > :is(input, meter) {
+      @apply w-full;
+    }
+  }
+
+  td:has(> #generated_pw) {
+    @apply flex items-center gap-2;
+
+    > #generated_pw {
+      @apply m-0 max-w-72 min-w-0 flex-1;
+    }
+  }
+
+  /* Phones: labels over fields, the reading under the first field */
+  @media (width < 40rem) {
+    td,
+    td:first-child:not([colspan]) {
+      @apply block w-full pe-0;
+    }
+
+    td:has(> #text_pma_change_pw) {
+      @apply grid-cols-[max-content_max-content_4rem_1fr];
+
+      > input {
+        grid-column: 2 / -1;
+      }
+
+      > input + span {
+        grid-column: 2;
+      }
+    }
+  }
+}
+
 input[type="checkbox"]:not(.form-switch *) {
   @apply rounded-2xs;
 }
