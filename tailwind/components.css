@@ -542,9 +542,10 @@ input[type="number"]::-webkit-outer-spin-button {
   @apply w-18;
 }
 
-/* Import's selects fit their longest option, not the card's width. Export
-   reuses the format and compatibility ids, so they are scoped to Import. */
-#import_file_form :is(#charset_of_file, #plugins, #select_sql_compatibility) {
+/* Import and Export's selects fit their longest option, not the card's
+   width. Scoped to both forms: the designer's schema export reuses
+   `#plugins`. */
+:is(#import_file_form, form[name="dump"]) :is(#charset_of_file, #plugins, #select_sql_compatibility) {
   @apply w-auto;
 }
 
