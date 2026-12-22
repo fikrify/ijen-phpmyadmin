@@ -1,11 +1,12 @@
-// Generates the Feasibly icon set from Tabler's filled icons, the set the
-// ClientX design draws with.
+// Generates the Feasibly icon set from Tabler, preferring filled glyphs.
 //
 // - tailwind/base/icons.css: every phpMyAdmin `.ic_*` icon class as a CSS mask, so
 //   icons take their colour from the theme tokens in light and dark mode.
 // - img/tabler/*.svg: the Tabler sources those masks use.
 // - img/**: the image files phpMyAdmin references by path are rewritten with
-//   the same Tabler glyphs (SVG, or PNG at the original pixel size).
+//   the same Tabler glyphs (SVG, or PNG at the original pixel size). The
+//   designer's PNGs also get SVG twins that icons.css swaps in, so they stay
+//   sharp on high-density screens.
 //
 // Run with `pnpm run build:icons`.
 import fs from "node:fs";
@@ -14,8 +15,10 @@ import { fileURLToPath } from "node:url";
 import { Resvg } from "@resvg/resvg-js";
 
 const root = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
-const tablerDir = path.join(root, "node_modules/@tabler/icons/icons/filled");
+const tablerDir = path.join(root, "node_modules/@tabler/icons/icons");
 const imgDir = path.join(root, "img");
+const outlineIcons = new Set(["refresh", "logout"]);
+const tablerPath = (name) => path.join(tablerDir, outlineIcons.has(name) ? "outline" : "filled", `${name}.svg`);
 
 // Tones map to theme tokens for masks and to the same fixed colours for image
 // files, which cannot read CSS variables. [mask colour, file colour]
@@ -159,14 +162,14 @@ const classes = {
   s_lang: ["message-language", "muted"],
   s_link: ["link", "muted"],
   s_lock: ["lock", "muted"],
-  s_loggoff: ["square-rounded-arrow-right", "muted"],
+  s_loggoff: ["logout", "muted"],
   s_notice: ["info-square-rounded", "warning"],
   s_okay: ["circle-check", "success"],
   s_partialtext: ["arrow-autofit-content", "muted"],
   s_passwd: ["lock-square-rounded", "muted"],
   s_process: ["settings-automation", "muted"],
   s_really: ["alert-octagon", "danger"],
-  s_reload: ["exchange", "muted"],
+  s_reload: ["refresh", "muted"],
   s_replication: ["copy", "muted"],
   s_rights: ["shield-check", "muted"],
   s_sortable: ["caret-up-down", "muted"],
@@ -251,21 +254,17 @@ const files = {
   "designer/toggle_lines.png": ["layout-rows", "muted"],
   "designer/FieldKey_small.png": ["key", "warning"],
   "designer/Field_small.png": ["point", "subtle"],
-  "designer/Field_small_char.png": ["letter-case", "subtle"],
+  "designer/Field_small_char.png": ["square-letter-a", "subtle"],
   "designer/Field_small_date.png": ["calendar", "subtle"],
-  "designer/Field_small_int.png": ["hash", "subtle"],
+  "designer/Field_small_int.png": ["square-number-1", "subtle"],
 };
 
 const tabler = (name) => {
-  const file = path.join(tablerDir, `${name}.svg`);
-  if (!fs.existsSync(file)) throw new Error(`Tabler filled icon not found: ${name}`);
+  const file = tablerPath(name);
+  if (!fs.existsSync(file)) throw new Error(`Tabler icon not found: ${name}`);
   return fs.readFileSync(file, "utf8").replace(/<path stroke="none" d="M0 0h24v24H0z" fill="none" \/>\s*/, "");
 };
 const paths = (name) => [...tabler(name).matchAll(/<path d="([^"]+)"/g)].map((m) => m[1]);
-
-// Fall back to a related glyph when a name has no filled variant.
-const fallbacks = { "letter-case": "typeface", hash: "square-key" };
-const resolve = (name) => (fs.existsSync(path.join(tablerDir, `${name}.svg`)) ? name : fallbacks[name] ?? name);
 
 // The files the original icon classes pointed at keep their names, redrawn
 // with their class's glyph, so direct references to them match too.
@@ -434,7 +433,9 @@ const classFiles = {
 for (const [file, cls] of Object.entries(classFiles)) files[file] = classes[cls].slice(0, 2);
 
 function svgFile(name, tone) {
-  const d = paths(resolve(name)).map((p) => `<path d="${p}"/>`).join("");
+  if (outlineIcons.has(name)) return tabler(name).replace('stroke="currentColor"', `stroke="${tones[tone][1]}"`);
+
+  const d = paths(name).map((p) => `<path d="${p}"/>`).join("");
   return `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24">`
     + `<g fill="${tones[tone][1]}">${d}</g></svg>\n`;
 }
@@ -443,10 +444,10 @@ function pngFile(name, tone, width, height) {
   const colour = tones[tone][1];
   const size = Math.min(width, height, 16);
   const scale = size / 24;
-  const d = paths(resolve(name)).map((p) => `<path d="${p}"/>`).join("");
+  const d = paths(name).map((p) => `<path d="${p}"/>`).join("");
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}">`
     + `<g fill="${colour}" transform="translate(${(width - size) / 2} ${(height - size) / 2}) scale(${scale})">${d}</g></svg>`;
-  return new Resvg(svg, { fitTo: { mode: "original" } }).render().asPng();
+  return new Resvg(svg, { fitTo: { mode: "original" }, font: { loadSystemFonts: false } }).render().asPng();
 }
 
 function pngSize(file) {
@@ -454,20 +455,28 @@ function pngSize(file) {
   return [buf.readUInt32BE(16), buf.readUInt32BE(20)];
 }
 
-// 1. Image files referenced by path.
+// 1. Image files referenced by path. The designer's <img> PNGs are swapped
+// for their SVG twins at the glyph size the PNG drew.
+let designerCss = "";
 for (const [file, [name, tone]] of Object.entries(files)) {
   const target = path.join(imgDir, file);
   if (file.endsWith(".svg")) {
     fs.writeFileSync(target, svgFile(name, tone));
-  } else {
-    const [w, h] = pngSize(target);
-    fs.writeFileSync(target, pngFile(name, tone, w, h));
+    continue;
+  }
+  const [w, h] = pngSize(target);
+  fs.writeFileSync(target, pngFile(name, tone, w, h));
+  if (file.startsWith("designer/")) {
+    const twin = file.replace(/\.png$/, ".svg");
+    const size = Math.min(w, h, 16);
+    fs.writeFileSync(path.join(imgDir, twin), svgFile(name, tone));
+    designerCss += `\nimg[src$="/${file}"] {\n  content: url("../img/${twin}");\n  width: ${size}px;\n  height: ${size}px;\n}\n`;
   }
 }
 
 // 2. Mask sources.
-// jQuery UI glyphs in tailwind/components.css also mask with these.
-const used = new Set([...Object.values(classes).map(([name]) => resolve(name)), "x", "check"]);
+// jQuery UI, the designer's card toggle, and the sidebar toggle also use masks.
+const used = new Set([...Object.values(classes).map(([name]) => name), "x", "check", "chevron-down", "layout-sidebar"]);
 const maskDir = path.join(imgDir, "tabler");
 fs.rmSync(maskDir, { recursive: true, force: true });
 fs.mkdirSync(maskDir);
@@ -475,7 +484,7 @@ for (const name of [...used].sort()) fs.writeFileSync(path.join(maskDir, `${name
 
 // 3. Icon classes.
 const byTone = {};
-let css = `/* Generated by tools/icons.mjs from Tabler filled icons: do not edit. */
+let css = `/* Generated by tools/icons.mjs from Tabler icons: do not edit. */
 
 .icon {
   display: inline-block;
@@ -505,7 +514,7 @@ button:hover > .icon,
 `;
 for (const [cls, [name, tone, state]] of Object.entries(classes)) {
   const size = sizes[cls];
-  css += `\n.ic_${cls} {\n  mask-image: url("../img/tabler/${resolve(name)}.svg");\n`;
+  css += `\n.ic_${cls} {\n  mask-image: url("../img/tabler/${name}.svg");\n`;
   if (size) css += `  width: ${size[0]}px;\n  height: ${size[1]}px;\n  mask-size: contain;\n`;
   if (state === "disabled") css += "  opacity: 0.35;\n";
   css += "}\n";
@@ -516,6 +525,7 @@ for (const [cls, [name, tone, state]] of Object.entries(classes)) {
 for (const [tone, list] of Object.entries(byTone)) {
   css += `\n${list.map((cls) => `.icon.ic_${cls}.ic_${cls}`).join(",\n")} {\n  background-color: ${tones[tone][0]};\n}\n`;
 }
+css += `\n/* Designer images: SVG twins of the PNGs phpMyAdmin references. */\n${designerCss}`;
 fs.writeFileSync(path.join(root, "tailwind/base/icons.css"), css);
 
 console.log(`${Object.keys(classes).length} classes, ${used.size} masks, ${Object.keys(files).length} files`);
