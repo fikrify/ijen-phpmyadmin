@@ -759,7 +759,7 @@ input[type="number"]::-webkit-outer-spin-button {
 
 /* The field fill is tuned for cards and vanishes on the canvas, so fields
    placed straight on the canvas sit one step up, as the open tab does. */
-#page_content :where(input:not([type="hidden"], [type="checkbox"], [type="radio"], [type="submit"], [type="button"], [type="reset"], [type="file"], [type="image"], [type="range"], [type="color"]), select, textarea):not(:disabled):not(:where(.pma-fieldset, .card, .navigation, .table, .modal, .ui-dialog, .tools, .tblFooters, .CodeMirror) *) {
+#page_content :where(input:not([type="hidden"], [type="checkbox"], [type="radio"], [type="submit"], [type="button"], [type="reset"], [type="file"], [type="image"], [type="range"], [type="color"]), select, textarea):not(:disabled):not(:where(.pma-fieldset, .card, .navigation, .table, .modal, .ui-dialog, .tools, .tblFooters, .CodeMirror, .input-group) *) {
   @apply bg-tab;
 
   &:hover:not(:focus) {
@@ -829,6 +829,110 @@ label {
 
 .input-group-text {
   @apply border-transparent bg-field-2 text-ui text-fg-2;
+}
+
+/* Input groups on the canvas: one filled 30px control, as the canvas fields.
+   The search icon sits inside its field; a check-all key and its bulk
+   action share one bar split by a hairline. */
+#page_content .input-group:not(:where(.card, .pma-fieldset, .modal, .ui-dialog, .table) *) {
+  @apply h-[30px] w-auto flex-nowrap items-stretch overflow-hidden rounded-md bg-field-2;
+
+  box-shadow: inset 0 0 0 1px var(--color-line);
+  transition: background-color 0.14s var(--ease-out), box-shadow 0.14s var(--ease-out);
+
+  > * {
+    @apply m-0 h-full rounded-none border-0 bg-transparent;
+  }
+
+  > * + * {
+    box-shadow: inset 1px 0 0 var(--color-line);
+  }
+
+  > .input-group-text {
+    @apply gap-2 px-2.5 text-ui text-fg-2;
+
+    .icon {
+      @apply m-0;
+
+      background-color: var(--color-fg-3) !important;
+    }
+  }
+
+  .form-check {
+    @apply m-0 flex min-h-0 items-center gap-2 p-0;
+  }
+
+  .form-check .form-check-input {
+    float: none;
+    margin: 0;
+  }
+
+  .form-check-label {
+    @apply cursor-pointer text-fg-2 hover:text-fg;
+  }
+
+  > .btn {
+    --bs-btn-bg: transparent;
+    --bs-btn-hover-bg: var(--color-hover);
+    --bs-btn-active-bg: var(--color-line-2);
+    --bs-btn-color: var(--color-fg-2);
+    --bs-btn-hover-color: var(--color-fg);
+    --bs-btn-active-color: var(--color-fg);
+
+    @apply px-2.5 py-0 text-ui font-medium;
+
+    /* A segment shrinking inside the clipped bar would open gaps; the
+       pressed fill is its feedback. */
+    &:active {
+      scale: none;
+    }
+
+    &:focus-visible {
+      box-shadow: inset 0 0 0 2px var(--color-focus);
+    }
+
+    .icon {
+      background-color: var(--color-fg-3) !important;
+    }
+
+    &:hover .icon {
+      background-color: var(--color-fg) !important;
+    }
+  }
+
+  > .btn:has(:is(.ic_db_drop, .ic_b_drop)):hover {
+    --bs-btn-hover-color: var(--color-red);
+
+    .icon {
+      background-color: var(--color-red) !important;
+    }
+  }
+
+  /* A search group is one field: no divider after the icon, the fill and
+     focus ring on the whole group. */
+  > .input-group-text:has(+ .form-control) {
+    @apply pr-0;
+  }
+
+  > .input-group-text + .form-control {
+    box-shadow: none;
+  }
+
+  > .form-control {
+    @apply w-52 px-2 shadow-none;
+
+    &:focus {
+      @apply border-0 bg-transparent shadow-none;
+    }
+  }
+
+  &:has(> .form-control):hover:not(:focus-within) {
+    @apply bg-field;
+  }
+
+  &:has(> .form-control:focus) {
+    box-shadow: inset 0 0 0 1px var(--color-blue), var(--shadow-focus);
+  }
 }
 
 textarea#sqlquery,
