@@ -1218,42 +1218,8 @@ a.ui-button:active,
   border: 0 !important;
 }
 
-.btn-close {
-  @apply opacity-60;
-}
-
-#pma_navigation_tree_content,
-#pma_console .content {
+#pma_navigation_tree_content {
   scrollbar-color: var(--color-line-2) transparent;
-}
-
-/* Console: a panel docked under the canvas */
-
-#pma_console {
-  .toolbar {
-    @apply border-t border-line bg-panel text-ui text-fg;
-  }
-
-  .content {
-    @apply bg-card font-mono text-ui;
-  }
-
-  .message,
-  .query_input {
-    @apply font-mono;
-  }
-
-  .message .bookmark_label {
-    @apply rounded-xs bg-blue-soft text-blue-text;
-
-    &.shared {
-      @apply bg-purple-soft text-purple;
-    }
-  }
-
-  .card {
-    @apply bg-popover;
-  }
 }
 
 /* Login: one card centred on the canvas under the phpMyAdmin logo. Cards are

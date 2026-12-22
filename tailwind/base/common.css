@@ -1827,14 +1827,17 @@ table.show_create {
 
 /* Console styles */
 #pma_console_container {
-  width: 100%;
   position: fixed;
-  bottom: 0;
-  left: 0;
+  inset: auto 0 0;
+  margin-inline-start: -1px;
   z-index: 100;
+  pointer-events: none;
 }
 
 #pma_console {
+  --console-toolbar-height: 36px;
+  --console-sql-direction: ltr;
+
   position: relative;
   margin-left: 264px;
 
@@ -1846,24 +1849,50 @@ table.show_create {
     vertical-align: middle;
   }
 
-  .toolbar {
-    position: relative;
-    background: var(--color-hover);
-    border-top: solid 1px var(--color-line);
-    cursor: n-resize;
+  > .toolbar,
+  > .content,
+  .mid_layer,
+  .card {
+    pointer-events: auto;
+  }
 
-    span {
-      vertical-align: middle;
+  .toolbar {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    height: var(--console-toolbar-height);
+    padding-inline: 6px;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-line-2) transparent;
+    background: var(--color-panel);
+    color: var(--color-fg-2);
+    font: 500 var(--text-ui) / 1.3 var(--font-sans);
+    white-space: nowrap;
+
+    > * {
+      flex: none;
     }
 
-    &.collapsed {
-      cursor: default;
+    .text {
+      padding-inline: 4px;
+      font-size: var(--text-caption);
+    }
+  }
 
-      &:not(:hover) {
-        display: inline-block;
-        border-top-right-radius: 3px;
-        border-right: solid 1px var(--color-line);
-      }
+  > .toolbar {
+    border: 1px solid var(--color-line-2);
+    border-block-end: 0;
+    border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+    cursor: ns-resize;
+
+    &.collapsed {
+      display: inline-flex;
+      max-width: 100%;
+      vertical-align: bottom;
+      cursor: default;
+      box-shadow: var(--shadow-pop);
 
       > .button {
         display: none;
@@ -1871,24 +1900,55 @@ table.show_create {
     }
   }
 
-  .message span {
-    &.text,
-    &.action {
-      padding: 0 3px;
-      display: inline-block;
-    }
-  }
-
-  .toolbar {
-    .button,
-    .text {
-      padding: 0 3px;
-      display: inline-block;
-    }
-  }
-
   .switch_button {
-    padding: 0 3px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 26px;
+    padding-inline: 8px;
+    margin-inline-end: auto;
+    border-radius: var(--radius-sm);
+    color: var(--color-fg);
+
+    > .icon {
+      margin: 0;
+    }
+  }
+
+  .console_switch::after,
+  .card > .toolbar > .switch_button::before {
+    content: "";
+    width: 12px;
+    height: 12px;
+    background: var(--color-fg-2);
+  }
+
+  .console_switch::after {
+    mask: url("../img/tabler/caret-down.svg") center / contain no-repeat;
+  }
+
+  .toolbar.collapsed .console_switch::after {
+    transform: rotate(180deg);
+  }
+
+  .card > .toolbar > .switch_button::before {
+    mask: url("../img/tabler/caret-left.svg") center / contain no-repeat;
+  }
+
+  &:dir(rtl) .card > .toolbar > .switch_button::before {
+    transform: scaleX(-1);
+  }
+
+  .toolbar .button,
+  .message span.action {
+    padding: 4px 8px;
+    border-radius: var(--radius-sm);
+    color: var(--color-fg-2);
+    font: 500 var(--text-caption) / 1.3 var(--font-sans);
+  }
+
+  /* Bootstrap also uses .collapse for its disclosure widget. This is a control. */
+  .message span.action {
     display: inline-block;
   }
 
@@ -1896,65 +1956,39 @@ table.show_create {
   .toolbar .button,
   .switch_button {
     cursor: pointer;
-  }
 
-  .message span.action:hover,
-  .toolbar .button:hover,
-  .switch_button:hover {
-    background: var(--color-hover);
-  }
-
-  .toolbar {
-    .button.active {
+    &:hover {
       background: var(--color-hover);
+      color: var(--color-fg);
     }
+  }
 
-    .text {
-      font-weight: bold;
-    }
-
-    .button,
-    .text {
-      margin-right: 0.4em;
-    }
-
-    .button,
-    .text {
-      float: right;
-    }
+  .toolbar .button.active {
+    background: var(--color-blue-soft);
+    color: var(--color-blue-text);
   }
 
   .content {
     overflow-x: hidden;
     overflow-y: auto;
+    scrollbar-color: var(--color-line-2) transparent;
+    padding: 10px 12px;
+    background: var(--color-card);
+    color: var(--color-fg);
+    font: var(--text-ui) / 1.6 var(--font-mono);
+  }
+
+  > .content {
+    max-height: calc(100dvh - var(--console-toolbar-height));
     margin-bottom: -65px;
-    border-top: solid 1px var(--color-line);
-    background: var(--color-popover);
-    padding-top: 0.4em;
+    border-top: 1px solid var(--color-line);
+    border-inline: 1px solid var(--color-line-2);
 
     &.console_dark_theme {
-      background: #000;
-      color: #fff;
+      background: var(--color-bg);
 
-      .CodeMirror-wrap {
-        background: #000;
-        color: #fff;
-      }
-
-      .action_content {
-        color: var(--color-fg);
-      }
-
-      .message {
-        border-color: var(--color-line);
-      }
-
-      .CodeMirror-cursor {
-        border-color: var(--color-line);
-      }
-
-      .cm-keyword {
-        color: #de935f;
+      .message:not(.welcome) {
+        background: var(--color-card);
       }
     }
   }
@@ -1962,66 +1996,71 @@ table.show_create {
   .message,
   .query_input {
     position: relative;
-    font-family: Monaco, Consolas, monospace;
+    padding-block: 6px;
+    padding-inline: 29px 10px;
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius-md);
     cursor: text;
-    margin: 0 10px 0.2em 1.4em;
-  }
 
-  .message {
-    border-bottom: solid 1px var(--color-line);
-    padding-bottom: 0.2em;
-
-    &.expanded > .action_content {
-      position: relative;
+    /* Keep the prompt and its gutter on the SQL text's left. */
+    &:dir(rtl) {
+      padding-inline: 10px 29px;
     }
 
     &::before {
-      left: -0.7em;
-      position: absolute;
       content: ">";
-    }
-  }
-
-  .query_input {
-    &::before {
-      left: -0.7em;
       position: absolute;
-      content: ">";
-      top: -2px;
-    }
-
-    textarea {
-      width: 100%;
-      height: 4em;
-      resize: vertical;
+      inset-block-start: 6px;
+      inset-inline-start: 10px;
+      color: var(--color-blue-text);
+      font: inherit;
+      direction: var(--console-sql-direction);
     }
   }
 
   .message {
-    &:hover::before {
-      color: #7cf;
-      font-weight: bold;
+    margin-block-end: 4px;
+    background: var(--color-card-inset);
+
+    &:not(.welcome):hover {
+      border-color: var(--color-line-2);
     }
 
-    &.expanded::before {
-      content: "]";
+    &.welcome {
+      padding: 2px 0 6px;
+      border: 0;
+      background: transparent;
+      color: var(--color-fg-2);
+      font: var(--text-caption) / 1.5 var(--font-sans);
+
+      &::before {
+        display: none;
+      }
     }
 
-    &.welcome::before {
-      display: none;
-    }
+    &.failed,
+    &.failed:hover {
+      border-color: var(--color-red-tint);
 
-    &.failed {
-      &::before,
-      &.expanded::before,
-      &:hover::before {
-        content: "=";
-        color: #944;
+      &::before {
+        content: "!";
+        color: var(--color-red);
       }
     }
 
     &.pending::before {
-      opacity: 0.3;
+      content: "";
+      width: 16px;
+      height: 16px;
+      inset-block-start: 8px;
+      inset-inline-start: 6px;
+      background: var(--loading-glyph) center / contain no-repeat;
+    }
+
+    > .query {
+      display: block;
+      direction: var(--console-sql-direction);
+      text-align: start;
     }
 
     &.collapsed > .query {
@@ -2031,9 +2070,8 @@ table.show_create {
     }
 
     &.expanded > .query {
-      display: block;
-      white-space: pre;
-      word-wrap: break-word;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
     }
 
     .text.targetdb,
@@ -2085,16 +2123,19 @@ table.show_create {
     }
 
     .action_content {
-      position: absolute;
-      bottom: 100%;
-      background: var(--color-hover);
-      border: solid 1px var(--color-line);
-      border-top-left-radius: 3px;
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 2px 4px;
+      overflow-wrap: anywhere;
+    }
+
+    &.expanded > .action_content {
+      margin-block-end: 4px;
     }
 
     &.bookmark .text.targetdb,
     .text.query_time {
-      margin: 0;
       display: inline-block;
     }
 
@@ -2105,42 +2146,81 @@ table.show_create {
 
     &.failed .text.failed {
       display: inline-block;
+      color: var(--color-red);
     }
 
     .text {
-      background: var(--color-popover);
+      padding-inline: 4px;
+      color: var(--color-fg-2);
+      font: var(--text-caption) / 1.5 var(--font-sans);
     }
 
     &.collapsed {
       > .action_content {
         display: none;
+        position: absolute;
+        inset-block-end: 100%;
+        inset-inline-start: 0;
+        width: max-content;
+        max-width: 100%;
+        padding: 4px;
+        border: 1px solid var(--color-line-2);
+        border-radius: var(--radius-md);
+        background: var(--color-popover);
+        box-shadow: var(--shadow-pop);
+        z-index: 1;
       }
 
       &:hover > .action_content {
-        display: block;
+        display: flex;
       }
     }
 
     .bookmark_label {
-      padding: 0 4px;
-      top: 0;
-      background: #369;
-      color: #fff;
-      border-radius: 3px;
+      display: inline-block;
+      padding-inline: 5px;
+      margin-block-end: 4px;
+      border-radius: var(--radius-xs);
+      background: var(--color-blue-soft);
+      color: var(--color-blue-text);
 
       &.shared {
-        background: #396;
+        background: var(--color-purple-soft);
+        color: var(--color-purple);
       }
-    }
-
-    &.expanded .bookmark_label {
-      border-top-left-radius: 0;
-      border-top-right-radius: 0;
     }
   }
 
   .query_input {
-    position: relative;
+    margin-block-start: 8px;
+    background: var(--color-field-2);
+
+    &:focus-within {
+      border-color: var(--color-blue-lower);
+    }
+
+    .CodeMirror,
+    :is(.console_query_input, .bookmark_add_input) > textarea {
+      border: 0;
+      border-radius: 0;
+      box-shadow: none;
+      background: transparent;
+      color: inherit;
+      font: inherit;
+    }
+
+    :is(.console_query_input, .bookmark_add_input) > textarea {
+      direction: var(--console-sql-direction);
+      display: block;
+      width: 100%;
+      min-height: 4em;
+      padding: 0;
+      resize: vertical;
+
+      &:focus {
+        outline: 0;
+      }
+    }
   }
 
   .mid_layer {
@@ -2148,7 +2228,7 @@ table.show_create {
     width: 100%;
     position: absolute;
     top: 0;
-    background: #666;
+    background: var(--color-bg);
     display: none;
     cursor: pointer;
     z-index: 200;
@@ -2159,15 +2239,30 @@ table.show_create {
     width: 94%;
     height: 100%;
     min-height: 48px;
-    left: 100%;
+    inset-inline-start: 6%;
     top: 0;
-    border-left: solid 1px var(--color-line);
+    border: 1px solid var(--color-line-2);
+    border-radius: var(--radius-lg) 0 0 0;
+    overflow: hidden;
+    background: var(--color-popover);
+    box-shadow: var(--shadow-pop);
+    visibility: hidden;
     z-index: 300;
-    transition: left 0.2s;
 
     &.show {
-      left: 6%;
-      box-shadow: none;
+      visibility: visible;
+    }
+
+    > .toolbar {
+      flex: none;
+      border-block-end: 1px solid var(--color-line);
+      cursor: ns-resize;
+    }
+
+    > .content {
+      flex: auto;
+      min-height: 0;
+      background: var(--color-popover);
     }
   }
 
@@ -2177,31 +2272,59 @@ table.show_create {
   }
 }
 
-#pma_bookmarks .content.add_bookmark,
-#pma_console_options .content {
-  padding: 4px 6px;
+#pma_console_options > .content {
+  font-family: var(--font-sans);
+
+  > br {
+    display: none;
+  }
+
+  > label {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    padding: 6px 8px;
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+
+    &:hover {
+      background: var(--color-hover);
+    }
+  }
 }
 
 #pma_bookmarks .content.add_bookmark {
   .options {
-    margin-left: 1.4em;
-    padding-bottom: 0.4em;
-    margin-bottom: 0.4em;
-    border-bottom: solid 1px var(--color-line);
-
-    button {
-      margin: 0 7px;
-      vertical-align: bottom;
-    }
+    display: flex;
+    align-items: end;
+    flex-wrap: wrap;
+    gap: 8px 12px;
+    padding-block-end: 10px;
+    border-block-end: 1px solid var(--color-line);
+    font-family: var(--font-sans);
   }
 
   input[type=text] {
+    max-width: 100%;
     margin: 0;
-    padding: 2px 4px;
+    padding: 4px 8px;
+  }
+
+  input[type=checkbox] {
+    margin-inline-end: 6px;
   }
 }
 
 #debug_console {
+  > .toolbar {
+    /* Put each sort label ahead of its controls in the scrollable toolbar. */
+    > .text:has(+ .switch_button) { order: 1; }
+    > .order { order: 2; }
+    > .text:has(+ .group_queries) { order: 3; }
+    > .order_by { order: 4; }
+    > :is(.group_queries, .ungroup_queries) { order: 5; }
+  }
+
   &.grouped .ungroup_queries {
     display: inline-block;
   }
@@ -2511,7 +2634,7 @@ th {
 /* styles for jQuery-ui to support rtl languages */
 body .ui-dialog {
   .ui-dialog-titlebar-close {
-    right: 0.3em;
+    right: 11px;
     left: initial;
   }
 
