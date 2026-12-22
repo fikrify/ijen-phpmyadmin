@@ -47,7 +47,7 @@
   --bs-warning-border-subtle: #99741f;
   --bs-danger-border-subtle: #99313b;
   --bs-font-sans-serif: "Inter", ui-sans-serif, system-ui, sans-serif;
-  --bs-font-monospace: "Fragment Mono", ui-monospace, monospace;
+  --bs-font-monospace: var(--font-mono);
   --bs-body-font-size: 0.875rem;
   --bs-body-line-height: 1.4;
   --bs-body-color: #fff;

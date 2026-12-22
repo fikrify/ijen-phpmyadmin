@@ -469,7 +469,7 @@ div#tablestatistics table {
 #textSQLDUMP {
   width: 95%;
   height: 95%;
-  font-family: Consolas, "Courier New", Courier, monospace;
+  font-family: var(--font-mono);
   font-size: 110%;
 }
 
@@ -2280,10 +2280,10 @@ table.show_create {
 /* Code mirror console style */
 .cm-s-pma {
   .CodeMirror-code {
-    font-family: Monaco, Consolas, monospace;
+    font-family: var(--font-mono);
 
     pre {
-      font-family: Monaco, Consolas, monospace;
+      font-family: var(--font-mono);
     }
   }
 
