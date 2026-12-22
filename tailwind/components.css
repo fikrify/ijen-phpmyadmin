@@ -631,7 +631,7 @@ div.tools {
   }
 }
 
-:where(input, select, textarea):focus {
+:where(input:not([type="checkbox"], [type="radio"]), select, textarea):focus {
   @apply border-blue bg-field outline-0;
 
   box-shadow: var(--shadow-focus);
@@ -650,6 +650,15 @@ div.tools {
   background-size: 12px 12px;
 }
 
+select[multiple] option:checked {
+  border-radius: var(--radius-sm);
+}
+
+select[multiple]:not(:disabled) option:checked:not(:disabled) {
+  background-color: var(--color-blue-soft);
+  color: var(--color-blue-text);
+}
+
 :where(input[type="submit"], input[type="button"], input[type="reset"], button):not(.btn, [class*="ui-"], .navbar-toggler, .btn-close, .mult_submit) {
   @apply inline-block h-7 cursor-pointer rounded-md border-0 bg-field px-2.5 text-ui font-medium text-fg;
 
@@ -664,11 +673,70 @@ div.tools {
   }
 }
 
-input[type="checkbox"],
-input[type="radio"],
 input[type="range"],
 progress {
   accent-color: var(--color-blue);
+}
+
+/* Checkboxes and radios: one 16px control everywhere, filled like the
+   fields and blue once on. Bootstrap's switches keep their track. */
+input:is([type="checkbox"], [type="radio"]):not(.form-switch *) {
+  @apply inline-grid size-4 shrink-0 cursor-pointer appearance-none border border-line-2 bg-field align-[-3px];
+
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: 12px;
+  print-color-adjust: exact;
+  transition: background-color 0.14s var(--ease-out), border-color 0.14s var(--ease-out);
+
+  &:hover:not(:disabled, :checked, :indeterminate) {
+    @apply border-fg-4 bg-field-hover;
+  }
+
+  &:focus-visible {
+    @apply outline-0;
+
+    box-shadow: var(--shadow-focus);
+  }
+
+  &:disabled {
+    @apply cursor-not-allowed opacity-50;
+  }
+}
+
+/* Bootstrap's `.form-check` floats its own control into the label's
+   indent; every other one sits in the text flow. */
+input:is([type="checkbox"], [type="radio"]):not(.form-check-input, .form-switch *) {
+  @apply m-0;
+
+  &:has(+ label) {
+    @apply mr-1;
+  }
+}
+
+input[type="checkbox"]:not(.form-switch *) {
+  @apply rounded-2xs;
+}
+
+input[type="radio"]:not(.form-switch *) {
+  @apply rounded-full;
+}
+
+input:is([type="checkbox"]:is(:checked, :indeterminate), [type="radio"]:checked):not(.form-switch *) {
+  @apply border-blue bg-blue;
+}
+
+input[type="checkbox"]:checked:not(.form-switch *) {
+  background-image: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M4 8.5l2.5 2.5l5.5-6'/></svg>");
+}
+
+input[type="checkbox"]:indeterminate:not(.form-switch *) {
+  background-image: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='white' stroke-width='2' stroke-linecap='round'><path d='M4.5 8h7'/></svg>");
+}
+
+input[type="radio"]:checked:not(.form-switch *) {
+  background-image: radial-gradient(circle, var(--color-on-accent) 0 3px, transparent 3.5px);
+  background-size: auto;
 }
 
 /* ClientX fields have no steppers. */
@@ -693,7 +761,10 @@ input[type="number"]::-webkit-outer-spin-button {
 
 /* Column and row counts need a few digits, as the index card's own count
    field. */
-#addColumns input[type="number"],
+#addColumns input[type="number"] {
+  @apply w-18;
+}
+
 #continueForm input[name="insert_rows"] {
   @apply mx-1 w-18;
 }
