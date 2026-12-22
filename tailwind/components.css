@@ -561,6 +561,11 @@ input[type="number"]::-webkit-outer-spin-button {
   @apply w-auto max-w-96 min-w-32 field-sizing-content;
 }
 
+/* So does the SQL header comment, from a sentence's width up to the card's. */
+#text_sql_header_comment {
+  @apply w-auto max-w-full min-w-80 field-sizing-content;
+}
+
 .form-control,
 .form-select {
   @apply text-fg;
