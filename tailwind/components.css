@@ -3829,10 +3829,11 @@ body#loginform {
   background: url("../img/logo.svg") no-repeat 0 0 / contain;
 }
 
-/* Motion: only occasional surfaces move. Dialogs scale up from 0.96 at the
+/* Motion: only occasional surfaces move. Modals scale up from 0.96 at the
    centre, menus and popovers from 0.97 at their trigger's edge; page
-   content, alerts and row hovers appear instantly. Reduced motion keeps
-   only the fades. */
+   content, alerts and row hovers appear instantly. jQuery UI dialogs only
+   fade: jQuery UI measures them as they open, and a scale would place them
+   off centre. Reduced motion keeps only the fades. */
 
 @keyframes cx-fade {
   from {
@@ -3854,9 +3855,12 @@ body#loginform {
   }
 }
 
-.ui-dialog,
 .modal.show .modal-dialog {
   animation: cx-enter 200ms var(--ease-out) backwards;
+}
+
+.ui-dialog {
+  animation: cx-fade 200ms var(--ease-out) backwards;
 }
 
 .dropdown-menu.show,
@@ -3867,7 +3871,6 @@ body#loginform {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .ui-dialog,
   .modal.show .modal-dialog,
   .dropdown-menu.show,
   .pma_quick_warp .drop_list:hover ul,
