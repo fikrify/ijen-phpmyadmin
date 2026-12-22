@@ -845,8 +845,9 @@ div.tools {
   @apply text-fg-3;
 }
 
-/* Bare selects take the chevron `.form-select` draws. */
-:where(select:not([multiple], [size], .form-select)) {
+/* Bare selects take the chevron `.form-select` draws; `size="1"` is still a
+   dropdown, not a list box. */
+:where(select:not([multiple], [size]:not([size="1"]), .form-select)) {
   @apply appearance-none bg-no-repeat pr-7;
 
   background-image: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path fill='%23737373' d='M18 9c.852 0 1.297.986.783 1.623l-.076.084-6 6a1 1 0 0 1-1.32.083l-.094-.083-6-6-.083-.094A1 1 0 0 1 6 9z'/></svg>");
@@ -858,8 +859,13 @@ select[multiple] option:checked {
   border-radius: var(--radius-sm);
 }
 
+/* List boxes paint their own grey for selected options and ignore an
+   option's background colour, but not a background image. The tint is
+   mixed opaque so that grey does not show through. */
 select[multiple]:not(:disabled) option:checked:not(:disabled) {
-  background-color: var(--color-blue-soft);
+  --cx-option-selected: color-mix(in srgb, var(--color-blue) 16%, var(--color-field));
+
+  background-image: linear-gradient(var(--cx-option-selected), var(--cx-option-selected));
   color: var(--color-blue-text);
 }
 
