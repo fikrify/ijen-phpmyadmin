@@ -6,7 +6,8 @@
   "license": "GPL-2.0",
   "type": "module",
   "scripts": {
-    "build": "npm run build:icons && npm run build:css",
+    "build": "npm run build:fonts && npm run build:icons && npm run build:css",
+    "build:fonts": "node tools/fonts.mjs",
     "build:icons": "node tools/icons.mjs",
     "build:css": "sass --load-path=node_modules --style=compressed --no-source-map scss/theme.scss css/theme.css && postcss css/theme.css --use autoprefixer --no-map --replace && rtlcss css/theme.css css/theme.rtl.css"
   },
@@ -14,6 +15,9 @@
     "defaults"
   ],
   "devDependencies": {
+    "@fontsource-variable/bricolage-grotesque": "^5.3.2",
+    "@fontsource-variable/inter": "^5.3.2",
+    "@fontsource-variable/jetbrains-mono": "^5.3.1",
     "@resvg/resvg-js": "^2.6.2",
     "@tabler/icons": "3.61.0",
     "autoprefixer": "^10.4.21",

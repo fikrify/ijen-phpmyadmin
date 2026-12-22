@@ -1,5 +1,5 @@
-// Feasible Studio component layer on phpMyAdmin markup: keycap buttons,
-// borderless panes, a segmented tab track and eyebrow labels.
+// Fikrify component layer on phpMyAdmin markup: keycap buttons, borderless
+// panes, plain text navigation, mono overlines and the site's motion.
 
 // Page
 
@@ -16,7 +16,31 @@ h3,
 .h1,
 .h2,
 .h3 {
-  letter-spacing: -0.02em;
+  letter-spacing: -0.03em;
+}
+
+:focus-visible {
+  outline: 2px solid var(--fs-cobalt);
+  outline-offset: 2px;
+}
+
+// Inline links read as the site's "Visit site": ink, underlined, softening
+// on hover. Navigation-like links below opt out of the underline.
+a {
+  text-underline-offset: 2px;
+  transition: color 0.15s var(--fs-ease-out);
+}
+
+.nav-link,
+.dropdown-item,
+.list-group-item-action,
+#topmenu a,
+#page_nav_icons a,
+.pagination a,
+.breadcrumb a,
+.navigation a,
+a:has(.icon) {
+  text-decoration: none;
 }
 
 #page_content {
@@ -58,10 +82,32 @@ kbd {
   color: var(--fs-fg) !important;
 }
 
-// Floating header: breadcrumb above the tab track, flush with the page.
+// Floating header: breadcrumb above the menu, flush with the page. Once the
+// page scrolls under it, it frosts and a hairline settles along its foot, as
+// the site's header does.
 
 #floating_menubar {
-  background: var(--fs-bg);
+  background: color-mix(in srgb, var(--fs-bg) 80%, transparent);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+}
+
+@supports (animation-timeline: scroll()) {
+  #floating_menubar {
+    animation: fs-header-scrolled linear both;
+    animation-timeline: scroll(root);
+    animation-range: 0 24px;
+  }
+}
+
+@keyframes fs-header-scrolled {
+  from {
+    box-shadow: inset 0 -1px 0 transparent;
+  }
+
+  to {
+    box-shadow: inset 0 -1px 0 var(--fs-line);
+  }
 }
 
 #topmenucontainer {
@@ -72,35 +118,36 @@ kbd {
     background: transparent !important;
   }
 
+  // Bootstrap hides the toggler on wide screens, so it keeps its own display.
   .navbar-toggler {
-    border: 1px solid var(--fs-line);
+    @include fs-keycap(var(--fs-key-shadow), null);
+
     border-radius: var(--fs-radius-key);
-    background: var(--fs-raised);
-    box-shadow: var(--fs-key-shadow);
   }
 }
 
-// Tab track: the design's option group. Bare text segments, the current
-// one a raised thumb with a hairline ring.
+// Menu as the site's navigation: plain 15px ink links that soften on hover,
+// the current page standing out as a small secondary key.
 #topmenu {
-  gap: 2px;
-  padding: 3px;
-  border-radius: var(--fs-radius-key);
-  background: var(--fs-surface);
+  gap: 0.25rem 1.25rem;
+  align-items: center;
 
   .nav-link {
     display: flex;
     align-items: center;
     gap: 0.4rem;
-    padding: 0.375rem 0.75rem;
-    border-radius: var(--fs-radius-sm);
-    color: var(--fs-fg-muted);
+    height: 36px;
+    padding: 0 0.125rem;
+    border: 1px solid transparent;
+    border-radius: var(--fs-radius-key);
+    color: var(--fs-fg);
+    font-size: 0.9375rem;
     font-weight: 500;
     white-space: nowrap;
+    transition: color 0.15s var(--fs-ease-out);
 
     &:hover {
-      color: var(--fs-fg);
-      text-decoration: none;
+      color: var(--fs-fg-muted);
     }
 
     .icon {
@@ -109,9 +156,9 @@ kbd {
   }
 
   .nav-item.active > .nav-link {
-    background: var(--fs-raised);
-    color: var(--fs-fg);
-    box-shadow: var(--fs-thumb-shadow);
+    @include fs-keycap(var(--fs-key-shadow));
+
+    padding: 0 0.875rem;
   }
 
   .dropdown-menu {
@@ -148,37 +195,20 @@ kbd {
   }
 }
 
-// Eyebrows: mono uppercase labels led by a small orange key.
+// Overlines: the site's mono labels ("PROJECT INDEX").
 
 .pma-fieldset > legend,
 .card-header,
 .modal-title,
 .ui-dialog .ui-dialog-title {
-  font-family: $font-family-monospace;
-  font-size: 0.75rem;
-  font-weight: 500;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--fs-fg-subtle);
-}
-
-.pma-fieldset > legend::before,
-.card-header::before {
-  content: "";
-  display: inline-block;
-  width: 8px;
-  height: 8px;
-  margin-right: 10px;
-  border-radius: 2px;
-  background: var(--fs-brand);
-  vertical-align: 0.05em;
+  @include fs-eyebrow;
 }
 
 // Panes
 
 .pma-fieldset {
   margin-top: 1.25rem;
-  padding: 1.25rem;
+  padding: 1.5rem 1.75rem;
   border: 0;
   border-radius: var(--fs-radius-pane);
   background: var(--fs-surface);
@@ -199,11 +229,26 @@ kbd {
     }
   }
 
+  // Groups inside a pane, as the toolkit's: a hairline above, a display
+  // heading, and a brand line drawn over the hairline on hover.
   .pma-fieldset {
-    margin: 0.75rem 0;
-    border: 1px solid var(--fs-line);
-    border-radius: var(--fs-radius-key);
-    background: var(--fs-raised);
+    @include fs-hover-line;
+
+    margin: 1rem 0 0;
+    padding: 1rem 0 0;
+    border: 0;
+    border-top: 1px solid var(--fs-line);
+    border-radius: 0;
+    background: transparent;
+
+    > legend {
+      font-family: $fs-font-display;
+      font-size: 1.125rem;
+      font-weight: 500;
+      letter-spacing: -0.01em;
+      text-transform: none;
+      color: var(--fs-fg);
+    }
   }
 
   &:has(+ .tblFooters) {
@@ -230,9 +275,10 @@ div.tools {
 }
 
 .card {
-  --bs-card-cap-padding-y: 0.875rem;
-  --bs-card-cap-padding-x: 1.25rem;
-  --bs-card-spacer-x: 1.25rem;
+  --bs-card-cap-padding-y: 1.25rem;
+  --bs-card-cap-padding-x: 1.75rem;
+  --bs-card-spacer-x: 1.75rem;
+  --bs-card-spacer-y: 1.25rem;
 
   color: var(--fs-fg);
 }
@@ -252,16 +298,23 @@ div.tools {
 }
 
 .card .list-group-item {
+  @include fs-hover-line;
+
   background: transparent;
 }
 
 // Keycap buttons
 
 .btn {
-  letter-spacing: -0.006em;
+  letter-spacing: -0.1px;
 
   .icon {
     margin: 0 0.35em 0 0;
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--fs-cobalt);
+    outline-offset: 2px;
   }
 }
 
@@ -283,6 +336,7 @@ div.tools {
 
   &:active,
   &.active {
+    translate: 0 1px;
     box-shadow: inset 0 0 0 1px var(--fs-brand-edge), inset 0 2px 2px rgba(13, 14, 17, 0.16);
   }
 
@@ -300,11 +354,11 @@ div.tools {
   --bs-btn-bg: var(--fs-raised);
   --bs-btn-border-color: var(--fs-line);
   --bs-btn-hover-color: var(--fs-fg);
-  --bs-btn-hover-bg: var(--fs-surface-2);
-  --bs-btn-hover-border-color: var(--fs-line-strong);
+  --bs-btn-hover-bg: var(--fs-raised);
+  --bs-btn-hover-border-color: var(--fs-key-hover-border);
   --bs-btn-active-color: var(--fs-fg);
-  --bs-btn-active-bg: var(--fs-surface-2);
-  --bs-btn-active-border-color: var(--fs-line-strong);
+  --bs-btn-active-bg: var(--fs-raised);
+  --bs-btn-active-border-color: var(--fs-key-hover-border);
   --bs-btn-disabled-color: var(--fs-fg-subtle);
   --bs-btn-disabled-bg: var(--fs-raised);
   --bs-btn-disabled-border-color: var(--fs-line);
@@ -313,7 +367,8 @@ div.tools {
 
   &:active,
   &.active {
-    box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.12);
+    translate: 0 1px;
+    box-shadow: var(--fs-key-shadow-pressed);
   }
 }
 
@@ -324,12 +379,8 @@ div.tools {
 }
 
 .btn-link {
-  --bs-btn-color: var(--fs-link);
-  --bs-btn-hover-color: var(--fs-brand);
-}
-
-.btn:focus-visible {
-  box-shadow: var(--fs-focus-ring);
+  --bs-btn-color: var(--fs-fg);
+  --bs-btn-hover-color: var(--fs-fg-muted);
 }
 
 // Fields: phpMyAdmin renders many bare inputs. `:where` keeps this at zero
@@ -357,23 +408,23 @@ div.tools {
   color: var(--fs-fg);
   font: inherit;
   line-height: 1.4;
+  transition: border-color 0.2s var(--fs-ease-out), box-shadow 0.2s var(--fs-ease-out);
 }
 
 :where(input, select, textarea):focus {
-  border-color: var(--fs-brand);
+  border-color: var(--fs-cobalt);
   outline: 0;
   box-shadow: var(--fs-focus-ring);
 }
 
 :where(input[type="submit"], input[type="button"], input[type="reset"], button):not(.btn):not([class*="ui-"]):not(.navbar-toggler):not(.btn-close) {
-  padding: 0.3125rem 0.875rem;
-  border: 1px solid var(--fs-line);
+  @include fs-keycap(var(--fs-key-shadow));
+
+  display: inline-block;
+  padding: 0.5rem 0.875rem;
   border-radius: var(--fs-radius-key);
-  background: var(--fs-raised);
-  color: var(--fs-fg);
   font: inherit;
   font-weight: 500;
-  box-shadow: var(--fs-key-shadow);
   cursor: pointer;
 }
 
@@ -831,15 +882,11 @@ body#loginform {
   padding: 0.5rem 1.25rem;
 
   > :not(:empty) {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
+    @include fs-keycap;
+
     min-width: 28px;
     height: 28px;
-    border: 1px solid var(--fs-line);
     border-radius: 6px;
-    background: var(--fs-raised);
-    box-shadow: var(--fs-key-shadow-sm);
   }
 
   .icon {
@@ -857,4 +904,93 @@ body#loginform {
 hr {
   border-color: var(--fs-line);
   opacity: 1;
+}
+
+// Motion, after the site's vocabulary: content rises into place as it
+// arrives, small marks pop in with a springy settle, and full page loads
+// crossfade. Reduced motion keeps the fades and drops the travel.
+
+@keyframes fs-rise {
+  from {
+    opacity: 0;
+    translate: 0 16px;
+  }
+}
+
+@keyframes fs-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes fs-pop {
+  from {
+    opacity: 0;
+    scale: 0.8;
+  }
+}
+
+// phpMyAdmin swaps #page_content on every navigation, so each page's blocks
+// enter 60ms apart. `backwards` drops the transform once they land, so fixed
+// descendants keep the viewport as their containing block.
+#page_content > * {
+  animation: fs-rise 600ms var(--fs-ease-reveal) backwards;
+
+  @for $i from 2 through 8 {
+    &:nth-child(#{$i}) {
+      animation-delay: #{($i - 1) * 60}ms;
+    }
+  }
+}
+
+.alert,
+.ui-dialog,
+.modal.show .modal-dialog {
+  animation: fs-rise 200ms var(--fs-ease-out) backwards;
+}
+
+.dropdown-menu.show,
+.pma_quick_warp .drop_list:hover ul,
+.popupContent {
+  animation: fs-fade 150ms var(--fs-ease-out) backwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #page_content > *,
+  .alert,
+  .ui-dialog,
+  .modal.show .modal-dialog {
+    animation-name: fs-fade;
+  }
+
+  #pma_navigation #pmalogo a::before {
+    animation-name: fs-fade;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+
+  ::view-transition-old(root) {
+    animation: fs-page-out 120ms var(--fs-ease-out) both;
+  }
+
+  ::view-transition-new(root) {
+    animation: fs-page-in 200ms var(--fs-ease-out) both;
+  }
+}
+
+@keyframes fs-page-out {
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes fs-page-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
 }

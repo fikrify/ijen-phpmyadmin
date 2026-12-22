@@ -1,7 +1,19 @@
-// Tables: hairline rows, a quiet header and brand-tinted marked rows.
+// Tables after the site's project index: a semibold ink header over one
+// hairline, airy rows in muted ink split by hairlines, and a surface backdrop
+// that fades in behind the hovered row.
 .table {
   --bs-table-bg: transparent;
+  --bs-table-color: var(--fs-fg-muted);
   --bs-table-border-color: var(--fs-line);
+  --bs-table-hover-bg: var(--fs-surface);
+  --bs-table-hover-color: var(--fs-fg);
+  --bs-table-striped-color: var(--fs-fg-muted);
+
+  > :not(caption) > * > * {
+    padding-top: 0.75rem;
+    padding-bottom: 0.75rem;
+    transition: box-shadow 0.15s var(--fs-ease-out), color 0.15s var(--fs-ease-out);
+  }
 
   th,
   td {
@@ -14,36 +26,34 @@
 
   > thead th,
   > tr:first-child > th {
-    color: var(--fs-fg-muted);
-    font-weight: 500;
-    background-color: var(--fs-surface);
-    border-bottom-color: var(--fs-line-strong);
+    color: var(--fs-fg);
+    font-weight: 600;
+    background-color: transparent;
+    border-bottom-color: var(--fs-line);
     white-space: nowrap;
 
     a {
       color: var(--fs-fg);
+      text-decoration: none;
     }
   }
 
-  > thead > tr > th:first-child {
-    border-top-left-radius: var(--fs-radius-sm);
-  }
-
-  > thead > tr > th:last-child {
-    border-top-right-radius: var(--fs-radius-sm);
-  }
-
   caption {
-    color: var(--fs-fg-subtle);
-    font-family: $font-family-monospace;
-    font-size: 0.75rem;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
+    @include fs-eyebrow;
   }
 
   tr.marked > * {
     --bs-table-color-state: var(--fs-fg);
   }
+}
+
+.table-sm > :not(caption) > * > * {
+  padding-top: 0.4375rem;
+  padding-bottom: 0.4375rem;
+}
+
+.table-borderless > :not(caption) > * > * {
+  border-bottom-width: 0;
 }
 
 @media only screen and (min-width: 768px) {

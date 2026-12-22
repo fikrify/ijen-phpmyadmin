@@ -47,28 +47,33 @@
     border: 0;
   }
 
-  // Logo lockup: the key-matrix mark beside a two-tone wordmark.
+  a {
+    text-decoration: none;
+  }
+
+  // Logo lockup as on fikrify: the staggered key cluster beside a bold
+  // display wordmark. The keys pop in with the keys' springy settle.
   #pmalogo {
-    padding: 18px 16px 10px;
+    padding: 20px 16px 12px;
     text-align: left;
 
     a {
       display: inline-flex;
       align-items: center;
-      gap: 10px;
+      gap: 12px;
       color: var(--fs-fg);
-      text-decoration: none;
-      font-family: "Bricolage Grotesque", $font-family-sans-serif;
-      font-size: 20px;
+      font-family: $fs-font-display;
+      font-size: 22px;
       line-height: 1;
-      letter-spacing: -0.04em;
+      letter-spacing: -0.9px;
 
       &::before {
         content: "";
         flex: none;
-        width: 29px;
-        height: 25px;
+        width: 28px;
+        height: 24px;
         background: url("../img/feasibly_mark.svg") no-repeat center / contain;
+        animation: fs-pop 500ms var(--fs-ease-spring) 100ms backwards;
       }
 
       // The wordmark stands in for the hidden logo image and names the link.
@@ -95,25 +100,12 @@
     padding: 8px 16px 12px;
 
     a {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
+      @include fs-keycap;
+
       min-width: 28px;
       height: 28px;
       padding: 0 6px;
-      border: 1px solid var(--fs-line);
       border-radius: 6px;
-      background: var(--fs-raised);
-      box-shadow: var(--fs-key-shadow-sm);
-
-      &:hover {
-        background: var(--fs-surface-2);
-      }
-
-      &:active {
-        box-shadow: none;
-        transform: translateY(1px);
-      }
     }
   }
 
@@ -198,10 +190,10 @@
   a {
     color: var(--fs-fg);
     padding-left: 0;
+    transition: color 0.15s var(--fs-ease-out);
 
     &:hover {
-      color: var(--fs-brand);
-      text-decoration: none;
+      color: var(--fs-fg-muted);
     }
   }
 
@@ -444,11 +436,12 @@ li.fast_filter {
 }
 
 #pma_navigation_collapser {
+  @include fs-keycap;
+
   width: 22px;
   height: 22px;
   margin: 8px 0 0 6px;
   line-height: 20px;
-  background: var(--fs-raised);
   color: var(--fs-fg-muted);
   font-family: $font-family-monospace;
   font-size: 12px;
@@ -459,9 +452,7 @@ li.fast_filter {
   text-align: center;
   cursor: pointer;
   z-index: 800;
-  border: 1px solid var(--fs-line);
   border-radius: 6px;
-  box-shadow: var(--fs-key-shadow-sm);
 }
 
 // Quick warp links
@@ -530,11 +521,10 @@ li.fast_filter {
   }
 
   .drop_button {
+    @include fs-keycap;
+
     padding: 0.25em 0.6em;
-    border: 1px solid var(--fs-line);
     border-radius: 6px;
-    background: var(--fs-raised);
-    box-shadow: var(--fs-key-shadow-sm);
     font-size: 12px;
     font-weight: 500;
     cursor: pointer;

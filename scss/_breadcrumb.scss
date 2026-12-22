@@ -1,33 +1,25 @@
-// Server breadcrumb as the design's eyebrow: mono type led by an orange key.
+// Server breadcrumb in the site's mono overline type: quiet crumbs, the
+// current one in full ink.
 .breadcrumb-navbar {
   align-items: center;
   padding: $breadcrumb-navbar-padding-y $breadcrumb-navbar-padding-x $breadcrumb-navbar-padding-y $breadcrumb-navbar-padding-start;
   margin-bottom: $breadcrumb-navbar-margin-bottom;
-  background-color: var(--fs-bg);
+  background-color: transparent;
   font-family: $font-family-monospace;
   font-size: 0.75rem;
   font-weight: 500;
-
-  &::before {
-    content: "";
-    flex: none;
-    width: 8px;
-    height: 8px;
-    margin-right: 10px;
-    border-radius: 2px;
-    background: var(--fs-brand);
-  }
 
   .breadcrumb-item {
     display: inline-flex;
     align-items: center;
 
     a {
-      color: var(--fs-fg-subtle);
+      color: var(--fs-fg-muted);
+      text-decoration: none;
+      transition: color 0.15s var(--fs-ease-out);
 
       &:hover {
         color: var(--fs-fg);
-        text-decoration: none;
       }
     }
 
