@@ -542,8 +542,9 @@ input[type="number"]::-webkit-outer-spin-button {
   @apply w-18;
 }
 
-/* The file's character set fits its longest name, not the card's width. */
-#charset_of_file {
+/* Import's selects fit their longest option, not the card's width. Export
+   reuses the format and compatibility ids, so they are scoped to Import. */
+#import_file_form :is(#charset_of_file, #plugins, #select_sql_compatibility) {
   @apply w-auto;
 }
 
