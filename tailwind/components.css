@@ -1534,12 +1534,23 @@ dfn {
   @apply text-fg-2 no-underline hover:text-fg;
 }
 
+/* Each action is its own small key with a hover fill, so Edit, Copy and
+   Delete read as three targets rather than one run of text. The negative
+   margin keeps the row height. */
 #page_content .table td a:has(.icon) {
-  @apply text-fg-2;
+  @apply -my-1 inline-flex items-center rounded-md px-1.5 py-1 text-fg-2;
+
+  transition: background-color 0.14s var(--ease-out), color 0.14s var(--ease-out);
 }
 
 #page_content .table td a:has(.icon):hover {
-  @apply text-fg no-underline;
+  @apply bg-hover text-fg no-underline;
+}
+
+/* Browse's action cells hold one key each: half the cell padding sets the
+   keys 8px apart, label to next icon 20px, icon to its label 8px. */
+#page_content .table_results td.d-print-none:has(a .icon) {
+  @apply px-1;
 }
 
 #page_content .table td :is(a, button) .icon {
