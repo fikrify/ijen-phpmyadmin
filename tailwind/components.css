@@ -549,6 +549,11 @@ input[type="number"]::-webkit-outer-spin-button {
   @apply w-auto;
 }
 
+/* The file name template fits its text and grows as it is typed. */
+#filename_template {
+  @apply w-auto max-w-96 min-w-32 field-sizing-content;
+}
+
 .form-control,
 .form-select {
   @apply text-fg;
