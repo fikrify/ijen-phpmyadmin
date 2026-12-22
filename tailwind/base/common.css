@@ -1505,20 +1505,13 @@ input#auto_increment_opt {
   position: absolute;
 }
 
+/* components.css draws the tooltip box (`.ui-tooltip`). */
 .tooltip {
-  background: #333 !important;
-  opacity: 0.8 !important;
   z-index: 9999;
-  border: 1px solid var(--color-fg) !important;
-  border-radius: 0.3em !important;
-  text-shadow: none !important;
-  font-size: 0.8em !important;
-  font-weight: bold !important;
-  padding: 1px 3px !important;
 
   * {
     background: none !important;
-    color: #fff !important;
+    color: inherit !important;
   }
 }
 
