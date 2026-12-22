@@ -1854,9 +1854,10 @@ body#loginform {
   background: url("../img/logo.svg") no-repeat 0 0 / contain;
 }
 
-/* Motion: only occasional surfaces move. Dialogs scale up from 0.96, menus
-   fade; page content, alerts and row hovers appear instantly. Reduced motion
-   keeps only the fades. */
+/* Motion: only occasional surfaces move. Dialogs scale up from 0.96 at the
+   centre, menus and popovers from 0.97 at their trigger's edge; page
+   content, alerts and row hovers appear instantly. Reduced motion keeps
+   only the fades. */
 
 @keyframes cx-fade {
   from {
@@ -1871,6 +1872,13 @@ body#loginform {
   }
 }
 
+@keyframes cx-pop {
+  from {
+    opacity: 0;
+    scale: 0.97;
+  }
+}
+
 .ui-dialog,
 .modal.show .modal-dialog {
   animation: cx-enter 200ms var(--ease-out) backwards;
@@ -1878,8 +1886,9 @@ body#loginform {
 
 .dropdown-menu.show,
 .pma_quick_warp .drop_list:hover ul,
-.popupContent {
-  animation: cx-fade 150ms var(--ease-out) backwards;
+.popupContent,
+.cList {
+  animation: cx-pop 150ms var(--ease-out) backwards;
 }
 
 @media (prefers-reduced-motion: reduce) {
