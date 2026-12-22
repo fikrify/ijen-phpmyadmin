@@ -1,12 +1,14 @@
-/* Designer */
+/* Designer: a dotted dark board with the tables as raised cards, a floating
+   tool rail and popover panels, after ClientX's canvas views. */
 .input_tab {
-  background-color: #a6c7e1;
-  color: #000;
+  background: transparent;
+  color: var(--color-fg);
 }
 
 .content_fullscreen {
   position: relative;
   overflow: auto;
+  background: var(--color-panel);
 }
 
 #canvas_outer {
@@ -15,86 +17,141 @@
   display: block;
 }
 
+/* The board's dots sit under the transparent canvas the relation lines are
+   drawn on. */
+#osn_tab {
+  position: absolute;
+  background-color: var(--color-panel);
+  background-image: radial-gradient(var(--color-line-2) 1px, transparent 1px);
+  background-size: 20px 20px;
+  color: var(--color-fg);
+}
+
 #canvas {
-  background-color: #fff;
-  color: #000;
+  background: transparent;
+  color: var(--color-fg);
 }
 
 canvas.designer {
   display: inline-block;
   overflow: hidden;
   text-align: left;
-
-  * {
-    behavior: url(#default#VML);
-  }
 }
 
-.designer_tab {
-  background-color: #fff;
-  color: #000;
-  border-collapse: collapse;
-  border: 1px solid #aaa;
+/* Tables: cards with the table name as a drag handle over compact rows. */
+.table.designer_tab {
+  --bs-table-hover-bg: var(--color-hover);
+
+  border-color: var(--color-line-2);
+  border-radius: var(--radius-lg);
+  background: var(--color-popover);
+  box-shadow: 0 8px 24px -8px var(--color-shadow-lg);
+  font-size: var(--text-caption);
   z-index: 1;
   user-select: none;
 
-  .header {
-    background: linear-gradient(#b8e6fa, #b8e6fa 6%, #cdf5fd 10%, #dbffff 10%, #9bd2f6 50%, #9bd2f6 100%);
+  > :not(caption) > * > * {
+    padding: 4px 8px;
+    border-bottom: 0;
+    background: transparent;
+    color: var(--color-fg-2);
+  }
+
+  > thead > tr > * {
+    padding-block: 7px;
+    border-bottom: 1px solid var(--color-line);
+    background: transparent;
+    color: var(--color-fg);
+    font-size: var(--text-caption);
+  }
+
+  > tbody > tr:first-child > * {
+    padding-top: 6px;
+  }
+
+  > tbody > tr:last-child > * {
+    padding-bottom: 6px;
+  }
+
+  > :first-child > :first-child > :first-child {
+    border-top-left-radius: var(--radius-lg);
+  }
+
+  > :first-child > :first-child > :last-child {
+    border-top-right-radius: var(--radius-lg);
+  }
+
+  > :last-child > :last-child > :first-child {
+    border-bottom-left-radius: var(--radius-lg);
+  }
+
+  > :last-child > :last-child > :last-child {
+    border-bottom-right-radius: var(--radius-lg);
+  }
+
+  img {
+    vertical-align: -2px;
+  }
+
+  td > div {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+
+    > img {
+      width: 12px;
+      height: 12px;
+    }
   }
 }
 
-.tab_zag {
-  text-align: center;
-  cursor: move;
-  padding: 1px;
-  font-weight: bold;
-}
-
+.tab_zag,
 .tab_zag_2 {
-  background: linear-gradient(#fffa96 0%, #fffa96 39%, #ffe796 40%, #ffe796 100%);
-  text-align: center;
+  text-align: left;
   cursor: move;
-  padding: 1px;
-  font-weight: bold;
+  font-weight: 600;
 }
 
-.tab_field {
-  background: #fff;
-  color: #000;
+/* A table picked for the query */
+.table.designer_tab > thead > tr > .tab_zag_2 {
+  background: var(--color-blue-soft);
+  color: var(--color-blue-text);
+}
+
+.table.designer_tab > tbody > tr:is(.tab_field, .tab_field_3) {
   cursor: default;
 
-  &:hover {
-    background-color: #cfc;
-    color: #000;
-    background-repeat: repeat-x;
-    cursor: default;
+  &:hover > * {
+    background: var(--color-hover);
+    color: var(--color-fg);
   }
 }
 
-.tab_field_3 {
-  background-color: #ffe6e6;
-  color: #000;
-  cursor: default;
-
-  &:hover {
-    background-color: #cfc;
-    color: #000;
-    background-repeat: repeat-x;
-    cursor: default;
-  }
+/* The display field */
+.table.designer_tab > tbody > tr.tab_field_3 > * {
+  background: var(--color-yellow-soft);
+  color: var(--color-fg);
 }
 
 #designer_hint {
   white-space: nowrap;
   position: absolute;
-  background-color: #9f9;
-  color: #000;
   z-index: 3;
-  border: #0c6 solid 1px;
   display: none;
+  padding: 6px 10px;
+  border: 1px solid var(--color-line-2);
+  border-radius: var(--radius-md);
+  background: var(--color-tooltip);
+  box-shadow: var(--shadow-pop);
+  color: var(--color-fg);
+  font-size: var(--text-caption);
+  font-weight: 500;
 }
 
-#designer_body #page_content {
+/* The board runs edge to edge. Keyed to the board itself rather than
+   `#designer_body`: phpMyAdmin keeps that body id after an AJAX navigation
+   away from the designer, which left the next page without its margins. */
+#page_content:has(> #canvas_outer) {
   margin: 0;
 }
 
@@ -102,36 +159,45 @@ canvas.designer {
   overflow: auto;
   width: 100%;
   height: 500px;
+
+  /* The script appends the rows straight into the table, without a tbody,
+     so the grid's row rules reach one level too deep: they would pad the
+     cells' images and inputs instead of the cells. */
+  > .table {
+    margin: 4px 0;
+
+    td {
+      padding: 3px 6px;
+      border-bottom: 0;
+    }
+
+    td > * {
+      padding: 0;
+      border-bottom: 0;
+    }
+  }
 }
 
+/* The tables list */
 .designer_Tabs {
   cursor: default;
-  color: #05b;
+  color: var(--color-fg-2);
   white-space: nowrap;
   text-decoration: none;
-  text-indent: 3px;
-  font-weight: bold;
   margin-left: 2px;
+  padding: 2px 6px;
+  border-radius: var(--radius-sm);
   text-align: left;
-  background: linear-gradient(#fff, #dfe5e7 70%, #fff 70%, #fff 100%);
-  border: #ccc solid 1px;
 
   &:hover {
-    cursor: default;
-    color: #05b;
-    background: #fe9;
-    text-indent: 3px;
-    font-weight: bold;
-    white-space: nowrap;
-    text-decoration: none;
-    border: #99f solid 1px;
-    text-align: left;
+    background: var(--color-hover);
+    color: var(--color-fg);
   }
 }
 
 .owner {
-  font-weight: normal;
-  color: #888;
+  font-weight: 400;
+  color: var(--color-fg-3);
 }
 
 .option_tab {
@@ -140,161 +206,142 @@ canvas.designer {
   width: 5px;
 }
 
-.select_all {
-  vertical-align: top;
-  padding-left: 2px;
-  padding-right: 2px;
-  cursor: default;
+.table.designer_tab .select_all {
   width: 1px;
-  color: #000;
-  background: linear-gradient(#b8e6fa, #b8e6fa 6%, #cdf5fd 10%, #dbffff 10%, #9bd2f6 50%, #9bd2f6 100%);
+  cursor: default;
 }
 
-.small_tab {
-  vertical-align: top;
-  background-color: #0064ea;
-  color: #fff;
-  background-image: url('../img/designer/small_tab.png');
-  cursor: default;
-  text-align: center;
-  font-weight: bold;
-  padding-left: 2px;
-  padding-right: 2px;
+/* The show/hide columns key and the structure key in a card's header */
+.table.designer_tab :is(.small_tab, .small_tab_pref) {
   width: 1px;
-  text-decoration: none;
+  padding-inline: 6px 2px;
+  color: var(--color-fg-3);
+  font-weight: 600;
+  text-align: center;
+  cursor: pointer;
 
   &:hover {
-    vertical-align: top;
-    color: #fff;
-    background-color: #f96;
-    cursor: default;
-    padding-left: 2px;
-    padding-right: 2px;
-    text-align: center;
-    font-weight: bold;
-    width: 1px;
-    text-decoration: none;
+    color: var(--color-fg);
   }
 }
 
-.small_tab_pref {
-  background: linear-gradient(#b8e6fa, #b8e6fa 6%, #cdf5fd 10%, #dbffff 10%, #9bd2f6 50%, #9bd2f6 100%);
-  text-align: center;
-  width: 1px;
+/* The show/hide key holds the text "v" or ">", which the script reads back:
+   the text is hidden behind a chevron that turns when the columns fold. */
+.table.designer_tab .small_tab {
+  font-size: 0;
 
-  &:hover {
-    vertical-align: top;
-    color: #fff;
-    background-color: #f96;
-    cursor: default;
-    text-align: center;
-    font-weight: bold;
-    width: 1px;
-    text-decoration: none;
+  &::before {
+    content: "";
+    display: inline-block;
+    width: 12px;
+    height: 12px;
+    vertical-align: middle;
+    background: currentColor;
+    mask: url("../img/tabler/chevron-down.svg") center / contain no-repeat;
+    transition: rotate 0.15s var(--ease-out);
+  }
+}
+
+.table.designer_tab:has(> tbody[style*="none"]) .small_tab::before {
+  rotate: -90deg;
+}
+
+.table.designer_tab .small_tab_pref {
+  padding-inline: 2px;
+
+  img {
+    opacity: 0.6;
+  }
+
+  &:hover img {
+    opacity: 1;
   }
 }
 
 .butt {
-  border: #47a solid 1px;
-  font-weight: bold;
-  background-color: #fff;
-  color: #000;
   vertical-align: baseline;
 }
 
 .L_butt2_1 {
-  padding: 1px;
+  padding: 2px;
+  border-radius: var(--radius-sm);
   text-decoration: none;
   vertical-align: middle;
   cursor: default;
 
   &:hover {
-    padding: 0;
-    border: #09c solid 1px;
-    background: #fe9;
-    color: #000;
-    text-decoration: none;
-    vertical-align: middle;
-    cursor: default;
+    background: var(--color-hover);
+    color: var(--color-fg);
   }
 }
 
-/* --------------------------------------------------------------------------- */
+/* Floating panels (create and delete relationship, query options) are
+   tables framed by corner images; the inner table is the popover. */
+.table:has(> tbody > tr > .frams1) {
+  border: 0;
+  background: transparent;
+
+  > tbody > tr:is(:first-child, :last-child),
+  > tbody > tr > :is(.frams6, .frams8) {
+    display: none;
+  }
+
+  > tbody > tr > .input_tab {
+    padding: 0;
+    border: 0;
+    background: transparent;
+  }
+
+  .input_tab > .table {
+    --bs-bg-opacity: 0;
+
+    border-color: var(--color-line-2);
+    background: var(--color-popover);
+    box-shadow: var(--shadow-pop);
+
+    > :not(caption) > * > * {
+      padding: 6px 12px;
+      border-bottom: 0;
+      color: var(--color-fg-2);
+    }
+
+    strong {
+      color: var(--color-fg);
+      font-weight: 600;
+    }
+  }
+}
+
 .bor {
   width: 10px;
   height: 10px;
 }
 
-.frams1 {
-  background: url('../img/designer/1.png') no-repeat right bottom;
-}
-
-.frams2 {
-  background: url('../img/designer/2.png') no-repeat left bottom;
-}
-
-.frams3 {
-  background: url('../img/designer/3.png') no-repeat left top;
-}
-
-.frams4 {
-  background: url('../img/designer/4.png') no-repeat right top;
-}
-
-.frams5 {
-  background: url('../img/designer/5.png') repeat-x center bottom;
-}
-
-.frams6 {
-  background: url('../img/designer/6.png') repeat-y left;
-}
-
-.frams7 {
-  background: url('../img/designer/7.png') repeat-x top;
-}
-
-.frams8 {
-  background: url('../img/designer/8.png') repeat-y right;
-}
-
-#osn_tab {
-  position: absolute;
-  background-color: #fff;
-  color: #000;
-}
-
+/* The tool rail */
 .designer_header {
-  background-color: #eaeef0;
-  color: #000;
-  text-align: center;
-  font-weight: bold;
-  margin: 0;
-  padding: 0;
-  background-image: url('../img/designer/top_panel.png');
-  background-position: top;
-  background-repeat: repeat-x;
-  border-right: #999 solid 1px;
-  border-left: #999 solid 1px;
-  height: 28px;
   z-index: 101;
   width: 100%;
   position: fixed;
+  margin: 0;
+  color: var(--color-fg-2);
+  font-weight: 500;
+  text-align: center;
 
   a,
   span {
     display: block;
     float: left;
-    margin: 3px 1px 4px;
-    height: 20px;
-    border: 1px dotted #fff;
+    margin: 0;
+    border: 0;
   }
 
   .M_bord {
     display: block;
     float: left;
-    margin: 4px;
-    height: 20px;
-    width: 2px;
+    height: 1px;
+    width: 100%;
+    margin: 4px 0;
+    background: var(--color-line);
   }
 
   a {
@@ -311,21 +358,17 @@ canvas.designer {
 a {
   &.M_butt_Selected_down_IE,
   &.M_butt_Selected_down {
-    border: 1px solid #c0c0bb;
-    background-color: #9f9;
-    color: #000;
+    background-color: var(--color-blue-soft);
+    color: var(--color-blue-text);
 
     &:hover {
-      border: 1px solid #09c;
-      background-color: #fe9;
-      color: #000;
+      background-color: var(--color-blue-tint);
     }
   }
 
   &.M_butt:hover {
-    border: 1px solid #09c;
-    background-color: #fe9;
-    color: #000;
+    background-color: var(--color-hover);
+    color: var(--color-fg);
   }
 }
 
@@ -333,8 +376,14 @@ a {
   z-index: 98;
   position: relative;
   float: right;
-  background-color: #eaeef0;
-  border: #999 solid 1px;
+  margin: 8px;
+  padding: 6px;
+  border: 1px solid var(--color-line-2);
+  border-radius: var(--radius-lg);
+  background-color: var(--color-popover);
+  box-shadow: var(--shadow-pop);
+  color: var(--color-fg-2);
+  font-size: var(--text-caption);
 }
 
 #layer_upd_relation {
@@ -354,7 +403,6 @@ a {
 }
 
 #layer_menu_sizer {
-  background-image: url('../img/designer/resize.png');
   cursor: ew-resize;
 
   .icon {
@@ -380,42 +428,38 @@ a {
     text-decoration: none;
     top: 60px;
     right: 0;
-    color: #fff;
-    padding: 10px 40px 10px 15px;
-    background: #333 url('../img/designer/plus.png') 85% 55% no-repeat;
-    border: 1px solid #444;
+    color: var(--color-fg);
+    padding: 8px 36px 8px 14px;
+    background: var(--color-popover) url('../img/designer/plus.png') right 14px center no-repeat;
+    border: 1px solid var(--color-line-2);
+    border-radius: var(--radius-lg) 0 0 var(--radius-lg);
     display: block;
     z-index: 102;
 
     &:hover {
-      color: #080808;
-      background: #fff696 url('../img/designer/plus.png') 85% 55% no-repeat;
-      border: 1px solid #999;
+      color: var(--color-fg);
+      background-color: var(--color-tab);
     }
   }
 
   &.active.trigger {
-    background: #222 url('../img/designer/minus.png') 85% 55% no-repeat;
+    background-image: url('../img/designer/minus.png');
     z-index: 999;
-
-    &:hover {
-      background: #fff696 url('../img/designer/minus.png') 85% 55% no-repeat;
-    }
   }
 }
 
 .toggle_container .block {
-  background-color: #dbe4e8;
-  border-top: 1px solid #999;
+  background-color: var(--color-card-inset);
+  border-top: 1px solid var(--color-line);
 }
 
 .history_table {
   text-align: center;
   cursor: pointer;
-  background-color: #dbe4e8;
+  background-color: var(--color-card-inset);
 
   &:hover {
-    background-color: #99c;
+    background-color: var(--color-hover);
   }
 }
 
@@ -437,11 +481,14 @@ a {
   position: fixed;
   width: auto;
   height: auto;
-  background: #efefef;
-  border: 1px solid grey;
+  margin: 8px;
+  padding: 4px;
+  border: 1px solid var(--color-line-2);
+  border-radius: var(--radius-lg);
+  background: var(--color-popover);
+  box-shadow: var(--shadow-pop);
   overflow: hidden;
   z-index: 50;
-  padding: 2px;
 
   &.right {
     float: right;
@@ -453,26 +500,41 @@ a {
   }
 
   a {
-    display: block;
+    display: flex;
+    align-items: center;
+    gap: 8px;
     float: none;
+    padding: 5px;
+    border-radius: var(--radius-md);
     overflow: hidden;
     line-height: 1em;
+    color: var(--color-fg-2);
+    font-size: var(--text-caption);
+    text-decoration: none;
+    transition: background-color 0.14s var(--ease-out);
   }
 
-  img,
-  .text {
-    float: left;
+  img {
+    width: 16px;
+    height: 16px;
   }
 }
 
+/* The page name bar over the board */
 #name-panel {
-  border-bottom: 1px solid grey;
-  text-align: center;
-  background: #efefef;
+  box-sizing: border-box;
   width: 100%;
-  font-size: 1.2em;
-  padding: 5px;
-  font-weight: bold;
+  padding: 8px 16px;
+  border-bottom: 1px solid var(--color-line);
+  background: var(--color-panel);
+  color: var(--color-fg);
+  font-size: var(--text-ui);
+  font-weight: 600;
+  text-align: center;
+
+  #saved_state {
+    color: var(--color-fg-3);
+  }
 }
 
 #container-form {
