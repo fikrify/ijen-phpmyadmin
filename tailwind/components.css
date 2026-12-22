@@ -1611,6 +1611,83 @@ dfn {
   @apply font-mono text-micro text-fg-3;
 }
 
+/* Structure's Information card: Space usage and Row statistics side by
+   side as two equal key-value lists, stacked when the card is narrow.
+   Labels are quiet, values sit at the right edge in mono with their unit
+   just after them. Floats rather than flex: a flex fieldset would draw
+   its floated legend in its top border. */
+#tablestatistics {
+  container-type: inline-size;
+}
+
+#tablestatistics > .pma-fieldset {
+  /* A container keeps this margin from collapsing into the gap above. */
+  @apply mt-0;
+
+  > p {
+    @apply mt-0 mb-3.5;
+  }
+
+  > .table {
+    @apply m-0 max-w-[30rem];
+
+    /* Over the markup's `!important` `.w-auto`. */
+    float: left;
+    width: calc(50% - 12px) !important;
+
+    + .table {
+      @apply ml-6;
+
+      clear: none;
+    }
+
+    > caption {
+      @apply pt-0 pb-2;
+    }
+
+    > :not(caption) > * > * {
+      @apply px-3 py-[8.5px];
+    }
+
+    > tbody th.name {
+      @apply w-full pr-6 font-normal whitespace-nowrap text-fg-2;
+    }
+
+    td:is(.value, .unit) {
+      @apply font-mono text-caption whitespace-nowrap tabular-nums;
+    }
+
+    td.value:has(+ .unit) {
+      @apply pr-1;
+    }
+
+    /* The collation is a value like the others, not a grid's quiet aside. */
+    td.value dfn {
+      @apply text-[length:inherit] text-inherit;
+    }
+
+    td.unit {
+      @apply pl-0 text-fg-3;
+    }
+
+    > tfoot th {
+      @apply text-left;
+    }
+  }
+}
+
+@container (width < 56rem) {
+  #tablestatistics > .pma-fieldset > .table {
+    @apply max-w-none;
+
+    width: 100% !important;
+
+    + .table {
+      @apply mt-3.5 ml-0;
+    }
+  }
+}
+
 /* Help marks trail the name they explain. */
 .table .icon.ic_b_help {
   @apply mr-0 ml-1;

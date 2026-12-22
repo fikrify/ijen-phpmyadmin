@@ -431,17 +431,6 @@ form.clock {
   text-align: center;
 }
 
-/* table stats */
-div#tablestatistics table {
-  float: left;
-  margin-bottom: 0.5em;
-  margin-right: 1.5em;
-  margin-top: 0.5em;
-  min-width: 16em;
-}
-
-/* end table stats */
-
 /* Heading */
 #topmenucontainer {
   padding-right: 1em;
