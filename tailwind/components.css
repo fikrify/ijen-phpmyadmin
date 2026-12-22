@@ -387,8 +387,14 @@ hr {
       @apply h-7 w-full rounded-sm px-2;
     }
 
-    .dropdown-item:is(.active, :active) > .nav-link {
-      @apply bg-transparent text-inherit;
+    /* The row is only a holder: its link spans it and alone paints the
+       hover and the current page, or the two fills would nest. */
+    .dropdown-item:has(> .nav-link) {
+      @apply min-h-0 bg-transparent p-0;
+    }
+
+    .dropdown-item.active > .nav-link {
+      @apply bg-tab text-fg;
     }
   }
 }
