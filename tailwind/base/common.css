@@ -1516,26 +1516,63 @@ input#auto_increment_opt {
   }
 }
 
+/* The column visibility key sits in the first header cell's right end,
+   centred on the header's text line. makegrid.js writes `left`/`top` on the
+   key for the old layout; it stays unpositioned so they do nothing, and its
+   glyph is centred in `.cDrop`, which is exactly the key's width. */
 .cDrop {
-  right: 0;
   position: absolute;
   top: 0;
+  right: 4px;
+  bottom: 0;
+  display: flex;
+  align-items: center;
 }
 
 .coldrop {
-  background: url("../img/col_drop.png");
+  width: 20px;
+  height: 20px;
+  border-radius: var(--radius-sm);
   cursor: pointer;
-  height: 16px;
-  margin-top: 0.3em;
-  width: 16px;
+  transition: background-color 0.14s var(--ease-out);
 
-  &:hover {
-    background-color: #999;
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    width: 12px;
+    height: 12px;
+    margin: auto;
+    background: var(--color-fg-3);
+    mask: url("../img/tabler/caret-down.svg") center / contain no-repeat;
+  }
+
+  &:hover,
+  &.coldrop-hover {
+    background-color: var(--color-hover);
+
+    &::before {
+      background: var(--color-fg);
+    }
   }
 }
 
-.coldrop-hover {
-  background-color: #999;
+/* A sorted heading: name, direction arrow and sort position on one line. */
+.table_results .sortlink {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  vertical-align: middle;
+
+  .soimg {
+    margin: 0;
+  }
+
+  small {
+    color: var(--color-fg-3);
+    font-size: 10px;
+    font-variant-numeric: tabular-nums;
+  }
 }
 
 .cList {
