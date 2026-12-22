@@ -1118,18 +1118,18 @@ div.pageselector {
   --bs-table-active-bg: var(--color-blue-soft);
   --bs-table-active-color: var(--color-fg);
 
-  @apply border-separate border-spacing-0 text-ui;
+  @apply border-separate border-spacing-0 rounded-xl border border-line bg-card text-ui;
 
   > :not(caption) > * > * {
-    @apply border-b border-line;
+    @apply border-b border-line py-[8.5px];
   }
 
-  > thead th,
+  > thead :is(th, td),
   > tr:first-child > th {
-    @apply border-b border-line bg-field-2 font-sans text-caption font-medium whitespace-nowrap text-fg-2;
+    @apply border-b border-line bg-card py-[11px] font-sans text-caption font-medium whitespace-nowrap text-fg-3;
 
     a {
-      @apply text-fg-2 no-underline;
+      @apply text-fg-3 no-underline;
 
       &:hover {
         @apply text-fg;
@@ -1153,34 +1153,76 @@ div.pageselector {
   .icon {
     @apply m-0 mr-1;
   }
+
+  /* Captions and column groups precede the first painted row. */
+  > thead:first-of-type > tr:first-child,
+  &:not(:has(> thead)) > tbody:first-of-type > tr:first-child {
+    > :nth-child(1 of :not(.hide, [hidden])) {
+      @apply rounded-ss-xl;
+    }
+
+    > :nth-last-child(1 of :not(.hide, [hidden])) {
+      @apply rounded-se-xl;
+    }
+  }
+
+  &:has(> tbody > tr:not(.hide, [hidden], [style*="display: none"]) > td) {
+    > :last-child > :last-child > * {
+      @apply border-b-0;
+    }
+
+    > :last-child > :last-child > :first-child {
+      @apply rounded-bl-xl;
+    }
+
+    > :last-child > :last-child > :last-child {
+      @apply rounded-br-xl;
+    }
+  }
+
+  /* No data row shown: the empty state below draws the bottom edge. */
+  &:is(:has(> thead > tr > *), :has(> tbody:first-of-type > tr:first-child > th)):not(:has(> tbody > tr:not(.hide, [hidden], [style*="display: none"]) > td)) {
+    @apply rounded-b-none border-b-0;
+  }
 }
 
-#page_content .table:not(:is(.pma-fieldset, .card, .modal, .ui-dialog, .table) .table) {
-  @apply rounded-xl border border-line bg-card;
+/* Inside overlays the table and its header match the overlay. */
+:is(.modal, .ui-dialog) .table,
+:is(.modal, .ui-dialog) .table > thead :is(th, td) {
+  @apply bg-popover;
+}
 
-  > :first-child > :first-child > :first-child {
-    @apply rounded-tl-xl;
-  }
+/* A grid with a header but no data row to show (an empty table's Browse, a
+   filter or search with no match, an empty list in a dialog) says so under
+   its header instead of ending at a bare header. The header is a `thead` or
+   a first row of `th` cells; rows a filter hides do not count. */
+.table:is(:has(> thead > tr > *), :has(> tbody:first-of-type > tr:first-child > th)):not(:has(> tbody > tr:not(.hide, [hidden], [style*="display: none"]) > td))::after {
+  @apply rounded-b-xl border border-t-0 border-line bg-card pt-14 pb-6 text-center text-ui text-fg-3;
 
-  > :first-child > :first-child > :last-child {
-    @apply rounded-tr-xl;
-  }
+  content: "No rows";
+  display: table-caption;
+  caption-side: bottom;
+  background-image: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%235c5c5c' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'><rect x='3' y='4' width='18' height='16' rx='2'/><path d='M3 10h18M10 10v10'/></svg>");
+  background-position: center top 24px;
+  background-repeat: no-repeat;
+  background-size: 20px;
+}
 
-  > :last-child > :last-child > * {
-    @apply border-b-0;
-  }
+:is(.modal, .ui-dialog) .table::after {
+  @apply bg-popover;
+}
 
-  > :last-child > :last-child > :first-child {
-    @apply rounded-bl-xl;
-  }
-
-  > :last-child > :last-child > :last-child {
-    @apply rounded-br-xl;
-  }
+/* With no rows, Browse's action column has nothing to head. */
+.table_results:not(:has(> tbody > tr)) > thead th.column_action:empty {
+  display: none;
 }
 
 .table-sm > :not(caption) > * > * {
-  @apply py-1;
+  @apply py-[6.5px];
+}
+
+.table-sm > thead :is(th, td) {
+  @apply py-[9px];
 }
 
 .table-borderless > :not(caption) > * > * {
