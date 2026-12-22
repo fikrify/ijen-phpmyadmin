@@ -1774,6 +1774,18 @@ dfn {
   }
 }
 
+/* phpMyAdmin draws the results' Copy actions with Insert's icon: Copy to
+   clipboard, each row's Copy, and Copy for the checked rows. */
+#copyToClipBoard .icon.ic_b_insrow,
+.table_results td.d-print-none .icon.ic_b_insrow,
+button.mult_submit[value="copy"] .icon.ic_b_insrow {
+  mask-image: url("../img/tabler/copy.svg");
+}
+
+#copyToClipBoard .icon.ic_b_insrow {
+  background-color: var(--color-fg-2);
+}
+
 /* Create table: the name and column count bar is a card above the grid,
    and the table options under the grid join its action bar. */
 #table_name_col_no {

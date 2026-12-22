@@ -475,8 +475,9 @@ for (const [file, [name, tone]] of Object.entries(files)) {
 }
 
 // 2. Mask sources.
-// jQuery UI, the designer's card toggle, and the sidebar toggle also use masks.
-const used = new Set([...Object.values(classes).map(([name]) => name), "x", "check", "chevron-down", "layout-sidebar"]);
+// jQuery UI, the designer's card toggle, the sidebar toggle, and Copy to
+// clipboard also use masks.
+const used = new Set([...Object.values(classes).map(([name]) => name), "x", "check", "chevron-down", "layout-sidebar", "copy"]);
 const maskDir = path.join(imgDir, "tabler");
 fs.rmSync(maskDir, { recursive: true, force: true });
 fs.mkdirSync(maskDir);
