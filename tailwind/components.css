@@ -1381,8 +1381,18 @@ div.sqlvalidate {
   @apply shadow-pop;
 }
 
+/* Modals scale in from the centre (cx-enter below) instead of Bootstrap's
+   50px slide, and never outgrow the window: the body scrolls between a
+   fixed header and footer. */
+.modal.fade .modal-dialog {
+  transform: none;
+  transition: none;
+}
+
 .modal-content {
-  @apply rounded-xl;
+  @apply overflow-hidden rounded-xl;
+
+  max-height: calc(100dvh - var(--bs-modal-margin) * 2);
 }
 
 .modal-header,
@@ -1390,8 +1400,84 @@ div.sqlvalidate {
   @apply border-line px-4 py-3;
 }
 
+.modal-body {
+  @apply min-h-0 overflow-y-auto px-4 py-3.5;
+}
+
 .modal-title {
   @apply text-body font-semibold text-fg;
+}
+
+/* The confirming action sits rightmost, whatever order the markup uses. */
+.modal-footer {
+  @apply gap-2;
+
+  > * {
+    @apply m-0;
+  }
+
+  > :is(.btn-primary, .btn-danger, #createViewModalGoButton, #enumEditorGoButton, #designerModalGoButton, #designerModalYesButton, #buildQuerySubmitButton, #previewSQLConfirmOkButton, #addChartButton) {
+    order: 1;
+  }
+}
+
+/* The modal or dialog is the card: sections inside it lose their own
+   border, fill and padding. */
+:is(.modal-body, .ui-dialog-content) .pma-fieldset:not(.pma-fieldset .pma-fieldset, .tblFooters) {
+  @apply m-0 rounded-none border-0 bg-transparent p-0;
+}
+
+:is(.modal-body, .ui-dialog-content) .pma-fieldset.tblFooters {
+  @apply mt-3 mb-0 rounded-none border-0 bg-transparent px-0;
+}
+
+:is(.modal-body, .ui-dialog-content) .card {
+  @apply m-0 rounded-none border-0 bg-transparent shadow-none;
+
+  > .card-body {
+    @apply p-0;
+  }
+}
+
+:is(.modal-body, .ui-dialog-content) .nav-tabs {
+  @apply mb-3;
+}
+
+/* Page settings shows a tab strip with a single tab: the dialog's title
+   already names it. */
+.ui-dialog-content .nav-tabs:has(> .nav-item:only-child) {
+  @apply hidden;
+}
+
+/* Close keys: one 24px ghost key with the 14px X glyph, in modals, jQuery
+   UI dialogs and alerts alike. */
+.btn-close {
+  --bs-btn-close-bg: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path fill='%23a6a6a6' d='M6.707 5.293 12 10.585l5.293-5.292a1 1 0 0 1 1.414 1.414L13.415 12l5.292 5.293a1 1 0 0 1-1.414 1.414L12 13.415l-5.293 5.292a1 1 0 1 1-1.414-1.414L10.585 12 5.293 6.707a1 1 0 0 1 1.414-1.414'/></svg>");
+  --bs-btn-close-opacity: 1;
+  --bs-btn-close-hover-opacity: 1;
+  --bs-btn-close-focus-opacity: 1;
+
+  @apply box-border size-6 rounded-sm p-0;
+
+  background-size: 14px;
+  transition: background-color 0.14s var(--ease-out), scale 0.14s var(--ease-out);
+
+  &:hover {
+    --bs-btn-close-bg: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path fill='%23fff' d='M6.707 5.293 12 10.585l5.293-5.292a1 1 0 0 1 1.414 1.414L13.415 12l5.292 5.293a1 1 0 0 1-1.414 1.414L12 13.415l-5.293 5.292a1 1 0 1 1-1.414-1.414L10.585 12 5.293 6.707a1 1 0 0 1 1.414-1.414'/></svg>");
+
+    @apply bg-hover;
+  }
+
+  &:active {
+    scale: 0.97;
+  }
+}
+
+/* The glyph's right edge lines up with the header's 16px padding. */
+.modal-header .btn-close {
+  @apply p-0;
+
+  margin: -4px -5px -4px auto;
 }
 
 /* Export's rename dialog is marked extra large, which strands each row's
@@ -1423,12 +1509,47 @@ div.sqlvalidate {
   @apply p-1;
 }
 
+/* Menu rows: 28px, icons in the text's grey as the top menu's. */
 .dropdown-item {
-  @apply rounded-sm;
+  @apply flex min-h-7 items-center gap-2 rounded-sm px-2 py-0 text-ui;
 }
 
-#TooltipContainer {
-  @apply rounded-md border-0 bg-tooltip text-caption text-white;
+/* Scoped under the menu to outrank the generated `.icon.ic_*.ic_*` tints. */
+.dropdown-menu .dropdown-item .icon {
+  @apply m-0;
+
+  background-color: var(--color-fg-3) !important;
+}
+
+.dropdown-menu .dropdown-item:is(.active, :active, :hover, :focus) .icon {
+  background-color: var(--color-fg) !important;
+}
+
+.dropdown-divider {
+  @apply mx-1 my-1 border-line opacity-100;
+}
+
+.dropdown-header {
+  @apply px-2 py-1 text-caption font-medium text-fg-3;
+}
+
+/* Popovers grow from the edge they open at. */
+.dropdown-menu {
+  transform-origin: top left;
+}
+
+.dropdown-menu-end,
+#topmenu .dropdown-menu,
+.dropdown-menu[data-popper-placement="bottom-end"] {
+  transform-origin: top right;
+}
+
+.dropdown-menu[data-popper-placement="top-start"] {
+  transform-origin: bottom left;
+}
+
+.dropdown-menu[data-popper-placement="top-end"] {
+  transform-origin: bottom right;
 }
 
 .ui-widget,
@@ -1584,7 +1705,32 @@ a.ui-button:active,
   }
 
   .ui-dialog-titlebar-close {
-    @apply size-6 rounded-sm border-0 bg-field;
+    @apply -mt-3 size-6 rounded-sm border-0 bg-transparent p-0 text-fg-2;
+
+    transition: background-color 0.14s var(--ease-out), color 0.14s var(--ease-out), scale 0.14s var(--ease-out);
+
+    &:hover {
+      @apply bg-hover text-fg;
+    }
+
+    &:active {
+      scale: 0.97;
+    }
+
+    .ui-icon {
+      @apply m-0 size-6;
+
+      inset: 0;
+      mask-size: 14px 14px;
+    }
+  }
+
+  .ui-dialog-buttonpane .ui-dialog-buttonset {
+    @apply flex flex-row-reverse gap-2;
+
+    button {
+      @apply m-0;
+    }
   }
 }
 
