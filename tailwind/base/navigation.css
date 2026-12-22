@@ -378,6 +378,7 @@ li.fast_filter {
     top: 50%;
     right: 3px;
     z-index: 5;
+    display: block;
     width: 22px;
     height: 22px;
     margin: 0;
@@ -392,8 +393,11 @@ li.fast_filter {
 
     &::before {
       content: "";
+      position: absolute;
+      inset: 0;
       width: 12px;
       height: 12px;
+      margin: auto;
       background: currentColor;
       mask: url("../img/tabler/x.svg") center / contain no-repeat;
     }
@@ -402,6 +406,11 @@ li.fast_filter {
       background: var(--color-hover);
       color: var(--color-fg);
     }
+  }
+
+  /* Nothing to clear while the field is empty. */
+  .input-group:has(> .searchClause:placeholder-shown) > .searchClauseClear {
+    display: none;
   }
 
   &.db_fast_filter {
