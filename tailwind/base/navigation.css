@@ -5,7 +5,6 @@
   top: 0;
   left: 0;
   height: 100vh;
-  background-color: var(--color-panel);
   color: var(--color-fg);
   z-index: 800;
 
@@ -128,16 +127,61 @@
 }
 
 #pma_navigation_content {
-  width: 100%;
+  width: inherit;
   height: 100%;
   position: absolute;
   top: 0;
   left: 0;
   z-index: 0;
+  background-color: var(--color-panel);
 
   > img.throbber {
     display: none;
     margin: 0.3em auto 0;
+  }
+}
+
+/* phpMyAdmin sets the outer width to zero on close. Keep its layout and
+   resize measurements immediate; slide only the painted panel. */
+#pma_navigation[style*="width: 0px"] {
+  > #pma_navigation_content,
+  > #pma_navigation_resizer {
+    visibility: hidden;
+  }
+
+  > #pma_navigation_content {
+    pointer-events: none;
+  }
+
+  /* phpMyAdmin includes the resize handle in both fixed layout offsets. */
+  ~ #floating_menubar,
+  ~ #pma_console_container #pma_console {
+    margin-inline-start: 0 !important;
+  }
+
+  ~ #pma_console_container {
+    margin-inline-start: 0;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  #pma_navigation_content {
+    --sidebar-slide-duration: 180ms;
+
+    transition: translate var(--sidebar-slide-duration) var(--ease-out);
+  }
+
+  #pma_navigation[style*="width: 0px"] > #pma_navigation_content {
+    translate: -100%;
+    /* Retain the last open width until the slide is offscreen. */
+    transition:
+      translate var(--sidebar-slide-duration) var(--ease-out),
+      width 0s var(--sidebar-slide-duration),
+      visibility 0s var(--sidebar-slide-duration);
+
+    &:dir(rtl) {
+      translate: 100%;
+    }
   }
 }
 
@@ -464,24 +508,36 @@ li.fast_filter {
   z-index: 801;
 }
 
-/* The panel toggle, as ClientX's 30px toolbar icon key. */
+/* phpMyAdmin updates the toggle's arrow text and title on resize. */
 #pma_navigation_collapser {
   width: 26px;
   height: 26px;
   margin: 11px 0 0 8px;
-  line-height: 26px;
   color: var(--color-fg-2);
   background: transparent;
-  font-size: 13px;
-  font-weight: 500;
+  font-size: 0;
   position: fixed;
   top: 0;
   left: 264px;
-  text-align: center;
   cursor: pointer;
   z-index: 800;
   border-radius: var(--radius-md);
   transition: background-color 0.14s var(--ease-out), color 0.14s var(--ease-out);
+
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    width: 16px;
+    height: 16px;
+    margin: auto;
+    background: currentColor;
+    mask: url("../img/tabler/layout-sidebar.svg") center / contain no-repeat;
+  }
+
+  &:dir(rtl)::before {
+    scale: -1 1;
+  }
 
   &:hover {
     background: var(--color-hover);
