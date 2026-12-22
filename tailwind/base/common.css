@@ -2660,7 +2660,6 @@ body .ui-dialog {
     display: none;
   }
 
-  .query-form__fieldset--inline,
   .query-form__select--inline {
     display: inline;
   }

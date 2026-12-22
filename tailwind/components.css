@@ -451,6 +451,202 @@ hr {
   }
 }
 
+/* Multi-table query: the columns are tiles in a wrapping grid, each with
+   its remove key in its own top row, and an "Add column" ghost tile after
+   them. The tile's grid lines the aliases up under the selects they name. */
+#multi_table_query_form > .pma-fieldset:not(.tblFooters) {
+  @apply grid gap-3;
+
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 22rem), 1fr));
+
+  > .pma-fieldset {
+    @apply m-0 border-t-0 p-0;
+  }
+
+  > .pma-fieldset:last-child {
+    grid-column: 1 / -1;
+  }
+
+  > .column_details {
+    @apply grid content-start items-center gap-x-1.5 gap-y-2.5 rounded-lg border border-line bg-card-inset p-3;
+
+    grid-template-columns: 16px minmax(0, 1fr) auto minmax(0, 1fr) 24px;
+
+    > br {
+      display: none;
+    }
+
+    > :is(select, input[type="text"]) {
+      @apply w-full min-w-0;
+    }
+
+    > .tableNameSelect {
+      grid-area: 1 / 1 / 2 / 3;
+    }
+
+    > span:first-of-type {
+      @apply text-fg-3;
+
+      grid-area: 1 / 3;
+    }
+
+    > .columnNameSelect {
+      grid-area: 1 / 4;
+    }
+
+    /* Bootstrap's `.position-absolute` utility in the markup is `!important`. */
+    > .jsRemoveColumn {
+      position: static !important;
+      grid-area: 1 / 5;
+    }
+
+    > .show_col {
+      grid-area: 2 / 1;
+    }
+
+    > span:nth-of-type(2) {
+      @apply text-fg-2;
+
+      grid-area: 2 / 2 / 3 / -1;
+    }
+
+    > .table_alias {
+      grid-area: 3 / 1 / 4 / 3;
+    }
+
+    > .col_alias {
+      grid-area: 3 / 4;
+    }
+
+    > .criteria_col {
+      grid-area: 4 / 1;
+    }
+
+    > .jsCriteriaButton {
+      @apply justify-self-start;
+
+      grid-area: 4 / 2 / 5 / -1;
+    }
+
+    > .jsCriteriaOptions {
+      @apply min-w-0;
+
+      grid-area: 5 / 1 / 6 / -1;
+    }
+
+    /* The criteria grid fits the tile: its fields give way instead of
+       pushing the box past the tile's edge. */
+    .jsCriteriaOptions .table {
+      @apply mb-0;
+
+      :is(select, input[type="text"]) {
+        @apply w-full min-w-0;
+      }
+
+      input[type="radio"] {
+        @apply me-1.5;
+      }
+    }
+  }
+
+  /* The button is the tile. Chromium lays a fieldset's children out in an
+     inner box that ignores the fieldset's height, so its fieldset steps
+     aside and the button stretches in the grid row itself. */
+  > .pma-fieldset:has(> #add_column_button) {
+    display: contents;
+  }
+
+  #add_column_button {
+    @apply h-auto min-h-24 rounded-lg border border-dashed border-line-2 bg-transparent text-fg-2 hover:bg-hover hover:text-fg;
+  }
+}
+
+/* Query by example: the criteria grid fills its card and scrolls past it
+   only when the columns need more room. Every field fills its column; the
+   markup sizes some fields in `ex` inline, hence `!important`. */
+#formQBE {
+  .jsresponsive > .table {
+    @apply mb-0 min-w-full;
+
+    > tbody > tr > :is(th, td) {
+      @apply px-2.5 py-1.5 align-middle;
+    }
+
+    > tbody > tr > th {
+      @apply w-px bg-transparent text-ui font-medium whitespace-nowrap text-fg-2;
+    }
+
+    > tbody > tr > td {
+      @apply min-w-44;
+
+      > :is(select, input[type="text"]) {
+        width: 100% !important;
+      }
+
+      > strong {
+        @apply font-medium text-fg-2;
+      }
+
+      > input:is([type="radio"], [type="checkbox"]) {
+        @apply ms-1 me-2.5 align-[-3px];
+      }
+
+      &:has(> input[name^="criteriaColumnInsert"]) {
+        @apply text-caption leading-[1.9] text-fg-2;
+      }
+    }
+
+    /* Ins/Del and And/Or for a criteria row */
+    .table {
+      @apply mb-0 p-1.5;
+
+      td {
+        @apply font-sans text-caption text-fg-2;
+      }
+
+      strong {
+        @apply font-medium;
+      }
+
+      small {
+        @apply text-caption;
+      }
+
+      input:is([type="radio"], [type="checkbox"]) {
+        @apply ms-1 me-2 align-[-3px];
+      }
+    }
+  }
+
+  > .w-100:has(+ .tblFooters) > .pma-fieldset {
+    @apply mb-0 rounded-b-none;
+  }
+
+  .tblFooters label {
+    @apply me-1.5 text-fg-2;
+  }
+
+  #listTable {
+    @apply w-full max-w-md p-1;
+
+    option {
+      @apply rounded-sm px-2 py-1;
+    }
+  }
+}
+
+/* The SQL card under it spans the content column like the cards above
+   instead of Bootstrap's `.w-50` (`!important`). qbe.js sets the card's
+   content width to its parent's inline, which pushes its padding past the
+   column's edge. */
+#formQBE ~ form > .w-50 {
+  width: 100% !important;
+}
+
+:is(#tblQbe, #tblQbeFooters) {
+  width: auto !important;
+}
+
 /* The card's action bar, as the result grid's pending-changes bar */
 .pma-fieldset.tblFooters,
 div.tools {
