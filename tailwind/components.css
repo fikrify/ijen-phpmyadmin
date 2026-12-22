@@ -542,6 +542,11 @@ input[type="number"]::-webkit-outer-spin-button {
   @apply w-18;
 }
 
+/* The file's character set fits its longest name, not the card's width. */
+#charset_of_file {
+  @apply w-auto;
+}
+
 .form-control,
 .form-select {
   @apply text-fg;
