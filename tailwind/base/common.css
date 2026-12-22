@@ -1130,8 +1130,15 @@ table#index_columns {
   cursor: pointer;
 }
 
+/* Shown over any page: its bottom margin collapses into the page's own first
+   one, and sets the gap where the page starts with a card or grid. */
 #prefs_autoload {
-  margin: 12px 16px 0;
+  margin: 12px 16px 16px;
+
+  /* Home's cards sit in flex columns, whose margins do not collapse. */
+  &:has(~ #page_content > #maincontainer) {
+    margin-bottom: 0;
+  }
 }
 
 input#auto_increment_opt {
