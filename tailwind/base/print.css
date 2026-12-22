@@ -3,7 +3,7 @@
     display: none;
   }
 
-  // Standard CSS
+  /* Standard CSS */
   body,
   table,
   th,
@@ -12,18 +12,18 @@
     background-color: #fff;
   }
 
-  // To remove link text decoration
+  /* To remove link text decoration */
   a:link {
     color: #000;
     text-decoration: none;
   }
 
-  // To remove any image borders
+  /* To remove any image borders */
   img {
     border: 0;
   }
 
-  // Table specific
+  /* Table specific */
   table,
   th,
   td {
@@ -54,7 +54,7 @@
     border: 0.1em solid #000;
   }
 
-  // Position the main content
+  /* Position the main content */
   #page_content {
     position: absolute;
     left: 0;
@@ -68,8 +68,8 @@
     background-color: #000;
   }
 
-  // For hiding 'Open a New phpMyAdmin Window' button
-  // Hide extra menu on /table/structure
+  /* For hiding 'Open a New phpMyAdmin Window' button
+     Hide extra menu on /table/structure */
   .cDrop,
   .cEdit,
   .cList,
@@ -79,7 +79,7 @@
   }
 
   table tbody:first-of-type tr {
-    // odd items 1,3,5,7...
+    /* odd items 1,3,5,7... */
     &:nth-child(odd) {
       background: #fff;
 
@@ -88,7 +88,7 @@
       }
     }
 
-    // even items 2,4,6,8...
+    /* even items 2,4,6,8... */
     &:nth-child(even) {
       background: #dfdfdf;
 

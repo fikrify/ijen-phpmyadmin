@@ -6,27 +6,6 @@
   margin: 0 0 12px;
 }
 
-button.mult_submit,
-.checkall_box + label {
-  text-decoration: none;
-  color: var(--fs-link);
-  cursor: pointer;
-  outline: none;
-}
-
-button.mult_submit {
-  &:hover,
-  &:focus {
-    text-decoration: underline;
-    color: var(--fs-link);
-  }
-}
-
-.checkall_box + label:hover {
-  text-decoration: underline;
-  color: var(--fs-link);
-}
-
 #navbarDropdown > img {
   display: none;
 }
@@ -44,9 +23,9 @@ textarea {
 .pma-fieldset {
   margin-top: 1em;
   border-radius: 4px 4px 0 0;
-  border: var(--fs-line) solid 1px;
+  border: var(--color-line) solid 1px;
   padding: 0.5em;
-  background: var(--fs-surface);
+  background: var(--color-field-2);
   text-shadow: none;
   box-shadow: none;
 }
@@ -54,18 +33,18 @@ textarea {
 .pma-fieldset {
   .pma-fieldset {
     margin: 0.8em;
-    border: 1px solid var(--fs-line);
-    background: var(--fs-surface);
+    border: 1px solid var(--color-line);
+    background: var(--color-field-2);
   }
 
   legend {
     float: none;
     font-weight: bold;
-    color: var(--fs-fg);
+    color: var(--color-fg);
     padding: 5px 10px;
     border-radius: 2px;
-    border: 1px solid var(--fs-line);
-    background-color: var(--fs-raised);
+    border: 1px solid var(--color-line);
+    background-color: var(--color-popover);
     max-width: 100%;
     box-shadow: none;
     width: initial;
@@ -73,7 +52,7 @@ textarea {
   }
 }
 
-// 3.4
+/* 3.4 */
 .datatable {
   table-layout: fixed;
 }
@@ -88,7 +67,7 @@ textarea {
 }
 
 .separator {
-  color: var(--fs-fg-muted);
+  color: var(--color-fg-2);
   text-shadow: none;
 }
 
@@ -96,12 +75,12 @@ div.tools {
   padding: 0.2em;
 
   a {
-    color: var(--fs-link) !important;
+    color: var(--color-blue-text) !important;
   }
 
   margin-top: 0;
   margin-bottom: 0.5em;
-  // avoid a thick line since this should be used under another fieldset
+  /* avoid a thick line since this should be used under another fieldset */
   border-top: 0;
   text-align: right;
   float: none;
@@ -112,7 +91,7 @@ div.tools {
 .pma-fieldset.tblFooters {
   margin-top: 0;
   margin-bottom: 0.5em;
-  // avoid a thick line since this should be used under another fieldset
+  /* avoid a thick line since this should be used under another fieldset */
   border-top: 0;
   text-align: right;
   float: none;
@@ -131,11 +110,11 @@ div.null_div {
   .formelement {
     float: left;
     margin-right: 0.5em;
-    // IE
+    /* IE */
     white-space: nowrap;
   }
 
-  // revert for Gecko
+  /* revert for Gecko */
   div[class=formelement] {
     white-space: normal;
   }
@@ -150,7 +129,7 @@ button.mult_submit {
  * marks table rows/cells if the db field is in a where condition
  */
 .condition {
-  border-color: var(--fs-fg) !important;
+  border-color: var(--color-fg) !important;
 }
 
 th.condition {
@@ -169,8 +148,8 @@ tr:last-child td.condition {
 
 /* rtl:begin:remove */
 .before-condition {
-  // for first th which must have right border set (ltr only)
-  border-right: 1px solid var(--fs-fg);
+  /* for first th which must have right border set (ltr only) */
+  border-right: 1px solid var(--color-fg);
 }
 
 /* rtl:end:remove */
@@ -180,7 +159,7 @@ tr:last-child td.condition {
  */
 td.null {
   font-style: italic;
-  color: var(--fs-fg-muted) !important;
+  color: var(--color-fg-2) !important;
 }
 
 table {
@@ -192,7 +171,7 @@ table {
 }
 
 .value {
-  font-family: $font-family-monospace;
+  font-family: var(--font-mono);
 }
 
 img.lightbulb {
@@ -202,15 +181,15 @@ img.lightbulb {
 .pdflayout {
   overflow: hidden;
   clip: inherit;
-  background-color: var(--fs-raised);
+  background-color: var(--color-popover);
   display: none;
-  border: 1px solid var(--fs-fg);
+  border: 1px solid var(--color-fg);
   position: relative;
 }
 
 .pdflayout_table {
-  background: var(--fs-surface-2);
-  color: var(--fs-fg);
+  background: var(--color-hover);
+  color: var(--color-fg);
   overflow: hidden;
   clip: inherit;
   z-index: 2;
@@ -219,32 +198,35 @@ img.lightbulb {
   cursor: move;
   position: absolute;
   font-size: 80%;
-  border: 1px dashed var(--fs-fg);
+  border: 1px dashed var(--color-fg);
 }
 
-// Doc links in SQL
+/* Doc links in SQL */
 .cm-sql-doc {
   text-decoration: none;
-  border-bottom: 1px dotted var(--fs-fg);
   color: inherit !important;
+
+  &:hover {
+    text-decoration: underline dotted;
+    text-underline-offset: 3px;
+  }
 }
 
-// no extra space in table cells
+/* no extra space in table cells */
 td .icon {
   image-rendering: pixelated;
   margin: 0;
 }
 
 .selectallarrow {
-  margin-right: 0.3em;
-  margin-left: 0.6em;
+  display: none;
 }
 
 .with-selected {
-  margin-left: 2em;
+  margin-left: 1rem;
 }
 
-// message boxes: error, confirmation
+/* message boxes: error, confirmation */
 #pma_errors,
 #pma_demo,
 #pma_footer {
@@ -257,7 +239,7 @@ td .icon {
   background-color: var(--bs-danger-bg-subtle);
 }
 
-// end messageboxes
+/* end messageboxes */
 
 .new_central_col {
   width: 100%;
@@ -266,27 +248,27 @@ td .icon {
 .tblcomment {
   font-size: 70%;
   font-weight: normal;
-  color: var(--fs-link);
+  color: var(--color-blue-text);
 }
 
 .tblHeaders {
   font-weight: bold;
-  color: var(--fs-fg);
-  background: var(--fs-surface-2);
+  color: var(--color-fg);
+  background: var(--color-hover);
 }
 
 div.tools,
 .tblFooters {
   font-weight: normal;
-  color: var(--fs-fg);
-  background: var(--fs-surface-2);
+  color: var(--color-fg);
+  background: var(--color-hover);
 }
 
 .tblHeaders a {
   &:link,
   &:active,
   &:visited {
-    color: var(--fs-link);
+    color: var(--color-blue-text);
   }
 }
 
@@ -294,7 +276,7 @@ div.tools a {
   &:link,
   &:visited,
   &:active {
-    color: var(--fs-link);
+    color: var(--color-blue-text);
   }
 }
 
@@ -302,7 +284,7 @@ div.tools a {
   &:link,
   &:active,
   &:visited {
-    color: var(--fs-link);
+    color: var(--color-blue-text);
   }
 }
 
@@ -320,19 +302,19 @@ div.tools a:hover,
   background: var(--bs-danger-bg-subtle);
 }
 
-// disabled text
+/* disabled text */
 .disabled {
-  color: var(--fs-fg-muted);
+  color: var(--color-fg-2);
 
   a {
     &:link,
     &:active,
     &:visited {
-      color: var(--fs-fg-muted);
+      color: var(--color-fg-2);
     }
 
     &:hover {
-      color: var(--fs-fg-muted);
+      color: var(--color-fg-2);
       text-decoration: none;
     }
   }
@@ -340,8 +322,8 @@ div.tools a:hover,
 
 tr.disabled td,
 td.disabled {
-  background-color: var(--fs-surface);
-  color: var(--fs-fg-muted);
+  background-color: var(--color-field-2);
+  color: var(--color-fg-2);
 }
 
 .pre_wrap {
@@ -376,7 +358,7 @@ div.container.modal_form {
   margin: 0 auto;
   width: 30em;
   text-align: center;
-  background: var(--fs-raised);
+  background: var(--color-popover);
   z-index: 999;
 }
 
@@ -386,7 +368,7 @@ div#modalOverlay {
   left: 0;
   height: 100%;
   width: 100%;
-  background: var(--fs-raised);
+  background: var(--color-popover);
   z-index: 900;
 }
 
@@ -395,11 +377,7 @@ label.col-3.d-flex.align-items-center {
 }
 
 .commented_column {
-  border-bottom: 1px dashed var(--fs-fg);
-}
-
-.column_attribute {
-  font-size: 70%;
+  border-bottom: 1px dashed var(--color-fg);
 }
 
 .column_name {
@@ -420,7 +398,7 @@ label.col-3.d-flex.align-items-center {
 }
 
 .color_gray {
-  color: var(--fs-fg-muted);
+  color: var(--color-fg-2);
 }
 
 .max_height_400 {
@@ -428,11 +406,11 @@ label.col-3.d-flex.align-items-center {
 }
 
 li.last.database {
-  // Avoid having the last item of the tree hidden behind the scroll bar
+  /* Avoid having the last item of the tree hidden behind the scroll bar */
   margin-bottom: 15px !important;
 }
 
-// zoom search
+/* zoom search */
 div#dataDisplay {
   input,
   select {
@@ -453,7 +431,7 @@ form.clock {
   text-align: center;
 }
 
-// table stats
+/* table stats */
 div#tablestatistics table {
   float: left;
   margin-bottom: 0.5em;
@@ -462,9 +440,9 @@ div#tablestatistics table {
   min-width: 16em;
 }
 
-// end table stats
+/* end table stats */
 
-// Heading
+/* Heading */
 #topmenucontainer {
   padding-right: 1em;
   width: 100%;
@@ -475,7 +453,7 @@ div#tablestatistics table {
   top: 0;
   right: 0;
   z-index: 99;
-  padding: $breadcrumb-navbar-padding-y $breadcrumb-padding-x;
+  padding: 0;
 }
 
 #page_settings_icon {
@@ -504,16 +482,16 @@ div#tablestatistics table {
   visibility: hidden;
   background-color: #ffc;
   color: #060;
-  border: 0.1em solid $black;
+  border: 0.1em solid #000;
   padding: 0.5em;
 }
 
-// user privileges
+/* user privileges */
 #fieldset_add_user_login {
   div.item {
     display: flex;
     align-items: center;
-    border-bottom: 1px solid var(--fs-line);
+    border-bottom: 1px solid var(--color-line);
     padding-bottom: 0.3em;
     margin-bottom: 0.3em;
   }
@@ -580,13 +558,13 @@ div#tablestatistics table {
 #fieldset_user_global_rights > legend input {
   margin-left: 2em;
 }
-// end user privileges
+/* end user privileges */
 
-// serverstatus
+/* serverstatus */
 
 .linkElem:hover {
   text-decoration: underline;
-  color: var(--fs-link);
+  color: var(--color-blue-text);
   cursor: pointer;
 }
 
@@ -627,8 +605,8 @@ div {
 }
 
 div#chartVariableSettings {
-  border: 1px solid var(--fs-line);
-  background-color: var(--fs-surface);
+  border: 1px solid var(--color-line);
+  background-color: var(--color-field-2);
   margin-left: 10px;
 }
 
@@ -639,7 +617,7 @@ table#chartGrid {
   }
 
   div.monitorChart {
-    background: var(--fs-surface);
+    background: var(--color-field-2);
     border: none;
     min-width: 1px;
   }
@@ -662,10 +640,10 @@ div.tabLinks {
 .popupContent {
   display: none;
   position: absolute;
-  border: 1px solid var(--fs-line);
+  border: 1px solid var(--color-line);
   margin: 0;
   padding: 3px;
-  background-color: var(--fs-raised);
+  background-color: var(--color-popover);
   z-index: 2;
   box-shadow: none;
 }
@@ -709,9 +687,9 @@ div {
   padding-left: 7px;
 }
 
-// end serverstatus
+/* end serverstatus */
 
-// profiling
+/* profiling */
 
 div#profilingchart {
   width: 850px;
@@ -725,19 +703,19 @@ div#profilingchart {
   bottom: 24px;
 }
 
-// end profiling
+/* end profiling */
 
-// table charting
+/* table charting */
 #resizer {
-  border: 1px solid var(--fs-line);
+  border: 1px solid var(--color-line);
 }
 
-// make room for the resize handle
+/* make room for the resize handle */
 #inner-resizer {
   padding: 10px;
 }
 
-// querybox
+/* querybox */
 
 #togglequerybox {
   margin: 0 10px;
@@ -746,7 +724,7 @@ div#profilingchart {
 #serverstatus h3 {
   margin: 15px 0;
   font-weight: normal;
-  color: var(--fs-fg-muted);
+  color: var(--color-fg-2);
   font-size: 1.7em;
 }
 
@@ -754,7 +732,7 @@ textarea {
   &#sqlquery {
     width: 100%;
     border-radius: 4px;
-    border: 1px solid var(--fs-line);
+    border: 1px solid var(--color-line);
     padding: 5px;
     font-family: inherit;
   }
@@ -766,9 +744,9 @@ textarea {
   }
 }
 
-// end querybox
+/* end querybox */
 
-// main page
+/* main page */
 
 #mysqlmaininformation,
 #pmamaininformation {
@@ -793,12 +771,12 @@ textarea {
   margin-top: -3px;
   z-index: 801;
   border-radius: 3px;
-  border: solid 1px var(--fs-line);
-  background: var(--fs-raised);
+  border: solid 1px var(--color-line);
+  background: var(--color-popover);
 }
 
 #body_browse_foreigners {
-  background: var(--fs-surface);
+  background: var(--color-field-2);
   margin: 0.5em 0.5em 0 0.5em;
 }
 
@@ -808,7 +786,7 @@ textarea {
   text-align: center;
 
   img {
-    border: 0.1em solid var(--fs-fg);
+    border: 0.1em solid var(--color-fg);
   }
 
   a:hover img {
@@ -824,7 +802,7 @@ textarea {
   width: 98%;
   margin-left: 1%;
   text-align: right;
-  border-top: 0.1em solid var(--fs-line);
+  border-top: 0.1em solid var(--color-line);
 }
 
 #qbe_div_table_list,
@@ -865,21 +843,21 @@ div.sqlvalidate {
 
 .result_query {
   div.sqlOuter {
-    background: var(--fs-surface);
+    background: var(--color-field-2);
     text-align: left;
   }
 }
 
 #PMA_slidingMessage code.sql,
 div.sqlvalidate {
-  background: var(--fs-surface);
+  background: var(--color-field-2);
 }
 
 textarea#partitiondefinition {
   height: 3em;
 }
 
-// for elements that should be revealed only via js
+/* for elements that should be revealed only via js */
 .hide {
   display: none;
 }
@@ -901,11 +879,11 @@ div {
   }
 
   &.upload_progress_bar_outer {
-    border: 1px solid var(--fs-fg);
+    border: 1px solid var(--color-fg);
     width: 202px;
     position: relative;
     margin: 0 auto 1em;
-    color: $body-color;
+    color: var(--color-fg);
 
     div.percentage {
       position: absolute;
@@ -916,12 +894,12 @@ div {
   }
 
   &.upload_progress_bar_inner {
-    background-color: var(--fs-surface-2);
+    background-color: var(--color-hover);
     width: 0;
     height: 12px;
     margin: 1px;
     overflow: hidden;
-    color: var(--fs-fg);
+    color: var(--color-fg);
     position: relative;
 
     div.percentage {
@@ -965,17 +943,17 @@ select.invalid_value,
   *  Ajax notification styling
   */
 .ajax_notification {
-  // The notification needs to be shown on the top of the page
+  /* The notification needs to be shown on the top of the page */
   top: 0;
   position: fixed;
   margin-top: 200px;
   margin-right: auto;
   margin-bottom: 0;
   margin-left: auto;
-  // Keep a little space on the sides of the text
+  /* Keep a little space on the sides of the text */
   padding: 5px;
   width: 350px;
-  // If this is not kept at a high z-index, the jQueryUI modal dialogs (z-index: 1000) might hide this
+  /* If this is not kept at a high z-index, the jQueryUI modal dialogs (z-index: 1000) might hide this */
   z-index: 1100;
   text-align: center;
   display: inline;
@@ -1003,7 +981,7 @@ select.invalid_value,
   height: 100%;
   top: 0;
   left: 0;
-  background: $black;
+  background: #000;
   opacity: 0.7;
   z-index: 1000;
   overflow: hidden;
@@ -1084,9 +1062,9 @@ table#index_columns {
   }
 
   li {
-    background: var(--fs-surface-2);
-    border: 1px solid var(--fs-line);
-    color: var(--fs-fg);
+    background: var(--color-hover);
+    border: 1px solid var(--color-line);
+    color: var(--color-fg);
     font-weight: bold;
     margin: 0.4em;
     padding: 0.2em;
@@ -1094,7 +1072,7 @@ table#index_columns {
   }
 }
 
-// config forms
+/* config forms */
 .config-form {
   fieldset {
     margin-top: 0;
@@ -1105,11 +1083,11 @@ table#index_columns {
     p {
       margin: 0;
       padding: 0.5em;
-      background: var(--fs-raised);
+      background: var(--color-popover);
       border-top: 0;
     }
 
-    // form error list
+    /* form error list */
     .errors {
       margin: 0 -2px 1em;
       padding: 0.5em 1.5em;
@@ -1118,11 +1096,11 @@ table#index_columns {
       border-style: solid;
       border-width: 1px 0;
       list-style: none;
-      font-family: $font-family-base;
+      font-family: var(--font-sans);
       font-size: small;
     }
 
-    // field error list
+    /* field error list */
     .inline_errors {
       margin: 0.3em 0.3em 0.3em;
       margin-left: 0;
@@ -1151,15 +1129,15 @@ table#index_columns {
       vertical-align: top;
       background: transparent;
       filter: none;
-      border-top: 1px var(--fs-line) solid;
+      border-top: 1px var(--color-line) solid;
       border-right: none;
 
       small {
         display: block;
         font-weight: normal;
-        font-family: $font-family-base;
+        font-family: var(--font-sans);
         font-size: x-small;
-        color: var(--fs-fg);
+        color: var(--color-fg);
       }
     }
 
@@ -1167,7 +1145,7 @@ table#index_columns {
       padding-top: 0.3em;
       padding-bottom: 0.3em;
       vertical-align: top;
-      border-top: 1px var(--fs-line) solid;
+      border-top: 1px var(--color-line) solid;
       border-right: none;
     }
   }
@@ -1187,7 +1165,7 @@ table#index_columns {
     }
   }
 
-  // customized field
+  /* customized field */
   .custom {
     background: var(--bs-warning-bg-subtle);
   }
@@ -1200,30 +1178,30 @@ table#index_columns {
     &[type=text],
     &[type=password],
     &[type=number] {
-      border: 1px var(--fs-line) solid;
+      border: 1px var(--color-line) solid;
       height: auto;
 
       &:focus {
-        border: 1px var(--fs-brand) solid;
-        background: var(--fs-raised);
+        border: 1px var(--color-blue) solid;
+        background: var(--color-popover);
       }
     }
   }
 
   select,
   textarea {
-    border: 1px var(--fs-line) solid;
+    border: 1px var(--color-line) solid;
     height: auto;
 
     &:focus {
-      border: 1px var(--fs-brand) solid;
-      background: var(--fs-raised);
+      border: 1px var(--color-blue) solid;
+      background: var(--color-popover);
     }
   }
 
   .field-comment-mark {
     font-family: serif;
-    color: var(--fs-link);
+    color: var(--color-blue-text);
     cursor: help;
     padding: 0 0.2em;
     font-weight: bold;
@@ -1234,7 +1212,7 @@ table#index_columns {
     color: var(--bs-danger-text-emphasis);
   }
 
-  // error list
+  /* error list */
   dd {
     margin-left: 0.5em;
 
@@ -1247,7 +1225,7 @@ table#index_columns {
 fieldset {
   .group-header {
     th {
-      background: var(--fs-surface-2);
+      background: var(--color-hover);
     }
 
     + tr th {
@@ -1271,18 +1249,18 @@ fieldset {
 
   .disabled-field {
     th {
-      color: var(--fs-fg-muted);
-      background-color: var(--fs-surface-2);
+      color: var(--color-fg-2);
+      background-color: var(--color-hover);
 
       small {
-        color: var(--fs-fg-muted);
-        background-color: var(--fs-surface-2);
+        color: var(--color-fg-2);
+        background-color: var(--color-hover);
       }
     }
 
     td {
-      color: var(--fs-fg-muted);
-      background-color: var(--fs-surface-2);
+      color: var(--color-fg-2);
+      background-color: var(--color-hover);
     }
   }
 }
@@ -1296,8 +1274,7 @@ fieldset {
 }
 
 #prefs_autoload {
-  margin-bottom: 0.5em;
-  margin-left: 0.5em;
+  margin: 12px 16px 0;
 }
 
 input#auto_increment_opt {
@@ -1306,7 +1283,7 @@ input#auto_increment_opt {
 
 #placeholder {
   position: relative;
-  border: 1px solid var(--fs-line);
+  border: 1px solid var(--color-line);
   float: right;
   overflow: hidden;
   width: 450px;
@@ -1319,8 +1296,8 @@ input#auto_increment_opt {
 
   div.button {
     font-size: smaller;
-    color: var(--fs-fg-muted);
-    background-color: var(--fs-surface);
+    color: var(--color-fg-2);
+    background-color: var(--color-field-2);
     padding: 2px;
   }
 }
@@ -1338,8 +1315,8 @@ input#auto_increment_opt {
   line-height: 1.4em;
   height: 1.55em;
   overflow: hidden;
-  border-right: 0.1em solid var(--fs-line);
-  border-left: 0.1em solid var(--fs-line);
+  border-right: 0.1em solid var(--color-line);
+  border-left: 0.1em solid var(--color-line);
   border-radius: 0.3em;
 
   table,
@@ -1359,7 +1336,7 @@ input#auto_increment_opt {
   }
 
   .toggleOn {
-    color: $white;
+    color: #fff;
     padding: 0 1em;
     text-shadow: none;
   }
@@ -1393,7 +1370,7 @@ input#auto_increment_opt {
   position: fixed;
   top: 100px !important;
   width: 100%;
-  background: var(--fs-raised);
+  background: var(--color-popover);
 }
 
 #table_columns {
@@ -1512,7 +1489,7 @@ input#auto_increment_opt {
 
 .cCpy {
   background: #333;
-  color: $white;
+  color: #fff;
   font-weight: bold;
   margin: 0.1em;
   padding: 0.3em;
@@ -1523,13 +1500,10 @@ input#auto_increment_opt {
 }
 
 .cPointer {
-  $height: 20px;
-  $width: 10px;
-
-  height: $height;
-  width: $width;
-  margin-top: $height * -0.5;
-  margin-left: $width * -0.5;
+  height: 20px;
+  width: 10px;
+  margin-top: -10px;
+  margin-left: -5px;
   background: url("../img/col_pointer.png");
   position: absolute;
 }
@@ -1538,7 +1512,7 @@ input#auto_increment_opt {
   background: #333 !important;
   opacity: 0.8 !important;
   z-index: 9999;
-  border: 1px solid var(--fs-fg) !important;
+  border: 1px solid var(--color-fg) !important;
   border-radius: 0.3em !important;
   text-shadow: none !important;
   font-size: 0.8em !important;
@@ -1547,7 +1521,7 @@ input#auto_increment_opt {
 
   * {
     background: none !important;
-    color: $white !important;
+    color: #fff !important;
   }
 }
 
@@ -1574,8 +1548,8 @@ input#auto_increment_opt {
 }
 
 .cList {
-  background: var(--fs-surface);
-  border: solid 1px var(--fs-line);
+  background: var(--color-field-2);
+  border: solid 1px var(--color-line);
   position: absolute;
   box-shadow: none;
   margin-left: 75%;
@@ -1589,7 +1563,7 @@ input#auto_increment_opt {
     white-space: nowrap;
 
     &:hover {
-      background: var(--fs-surface-2);
+      background: var(--color-hover);
       cursor: pointer;
     }
 
@@ -1600,8 +1574,8 @@ input#auto_increment_opt {
 }
 
 .showAllColBtn {
-  border-bottom: solid 1px var(--fs-line);
-  border-top: solid 1px var(--fs-line);
+  border-bottom: solid 1px var(--color-line);
+  border-top: solid 1px var(--color-line);
   cursor: pointer;
   font-size: 0.9em;
   font-weight: bold;
@@ -1609,7 +1583,7 @@ input#auto_increment_opt {
   text-align: center;
 
   &:hover {
-    background: var(--fs-surface-2);
+    background: var(--color-hover);
   }
 }
 
@@ -1620,7 +1594,7 @@ input#auto_increment_opt {
 .navigation {
   margin: 0.8em 0;
   border-radius: 5px;
-  background: var(--fs-surface-2);
+  background: var(--color-hover);
 
   td {
     margin: 0;
@@ -1639,27 +1613,27 @@ input#auto_increment_opt {
       border-radius: 0;
 
       &:hover {
-        color: var(--fs-bg);
+        color: var(--color-canvas);
         cursor: pointer;
         text-shadow: none;
-        background: var(--fs-fg);
+        background: var(--color-fg);
       }
     }
 
     &.edit_mode_active {
-      color: var(--fs-bg);
+      color: var(--color-canvas);
       cursor: pointer;
       text-shadow: none;
-      background: var(--fs-fg);
+      background: var(--color-fg);
     }
   }
 
   .btn-link {
-    color: var(--fs-fg);
+    color: var(--color-fg);
 
     &:hover {
-      color: var(--fs-bg);
-      background: var(--fs-fg);
+      color: var(--color-canvas);
+      background: var(--color-fg);
       text-decoration: none;
     }
   }
@@ -1670,7 +1644,7 @@ input#auto_increment_opt {
 }
 
 .navigation_separator {
-  color: var(--fs-fg-muted);
+  color: var(--color-fg-2);
   display: inline-block;
   font-size: 1.5em;
   text-align: center;
@@ -1685,15 +1659,15 @@ input#auto_increment_opt {
   position: absolute;
 
   input[type=text] {
-    background: var(--fs-raised);
+    background: var(--color-popover);
     height: 100%;
     margin: 0;
     padding: 0;
   }
 
   .edit_area {
-    background: var(--fs-raised);
-    border: 1px solid var(--fs-line);
+    background: var(--color-popover);
+    border: 1px solid var(--color-line);
     min-width: 10em;
     padding: 0.3em 0.5em;
 
@@ -1704,7 +1678,7 @@ input#auto_increment_opt {
   }
 
   .cell_edit_hint {
-    color: var(--fs-fg);
+    color: var(--color-fg);
     font-size: 0.8em;
     margin: 0.3em 0.2em;
   }
@@ -1718,18 +1692,18 @@ input#auto_increment_opt {
   }
 
   .edit_box_posting {
-    background: var(--fs-raised) url('../img/ajax_clock_small.gif') no-repeat right center;
+    background: var(--color-popover) url('../img/ajax_clock_small.gif') no-repeat right center;
     padding-right: 1.5em;
   }
 
   .edit_area_loading {
-    background: var(--fs-raised) url("../img/ajax_clock_small.gif") no-repeat center;
+    background: var(--color-popover) url("../img/ajax_clock_small.gif") no-repeat center;
     height: 10em;
   }
 
   .goto_link {
-    background: var(--fs-surface);
-    color: var(--fs-fg);
+    background: var(--color-field-2);
+    color: var(--color-fg);
     padding: 0.2em 0.3em;
   }
 }
@@ -1750,7 +1724,7 @@ input#auto_increment_opt {
   }
 }
 
-// css for timepicker
+/* css for timepicker */
 .ui-timepicker-div {
   .ui-widget-header {
     margin-bottom: 8px;
@@ -1798,14 +1772,14 @@ body .ui-widget {
 }
 
 .ui-dialog .pma-fieldset legend a {
-  color: var(--fs-link);
+  color: var(--color-blue-text);
 }
 
 .ui-draggable {
   z-index: 801;
 }
 
-// over-riding jqplot-yaxis class
+/* over-riding jqplot-yaxis class */
 .jqplot-yaxis {
   left: 0 !important;
   min-width: 25px;
@@ -1821,7 +1795,7 @@ div#page_content div {
     margin-top: 1em;
 
     table.data {
-      border-top: 0.1px solid var(--fs-line);
+      border-top: 0.1px solid var(--color-line);
     }
   }
 
@@ -1834,7 +1808,7 @@ table.show_create {
   margin-top: 1em;
 
   td {
-    border-right: 1px solid var(--fs-line);
+    border-right: 1px solid var(--color-line);
   }
 }
 
@@ -1856,7 +1830,7 @@ table.show_create {
   font-size: smaller;
 }
 
-// Console styles
+/* Console styles */
 #pma_console_container {
   width: 100%;
   position: fixed;
@@ -1867,7 +1841,7 @@ table.show_create {
 
 #pma_console {
   position: relative;
-  margin-left: $navigation-width;
+  margin-left: 264px;
 
   .templates {
     display: none;
@@ -1879,8 +1853,8 @@ table.show_create {
 
   .toolbar {
     position: relative;
-    background: var(--fs-surface-2);
-    border-top: solid 1px var(--fs-line);
+    background: var(--color-hover);
+    border-top: solid 1px var(--color-line);
     cursor: n-resize;
 
     span {
@@ -1893,7 +1867,7 @@ table.show_create {
       &:not(:hover) {
         display: inline-block;
         border-top-right-radius: 3px;
-        border-right: solid 1px var(--fs-line);
+        border-right: solid 1px var(--color-line);
       }
 
       > .button {
@@ -1932,12 +1906,12 @@ table.show_create {
   .message span.action:hover,
   .toolbar .button:hover,
   .switch_button:hover {
-    background: var(--fs-surface-2);
+    background: var(--color-hover);
   }
 
   .toolbar {
     .button.active {
-      background: var(--fs-surface-2);
+      background: var(--color-hover);
     }
 
     .text {
@@ -1959,29 +1933,29 @@ table.show_create {
     overflow-x: hidden;
     overflow-y: auto;
     margin-bottom: -65px;
-    border-top: solid 1px var(--fs-line);
-    background: var(--fs-raised);
+    border-top: solid 1px var(--color-line);
+    background: var(--color-popover);
     padding-top: 0.4em;
 
     &.console_dark_theme {
-      background: $black;
-      color: $white;
+      background: #000;
+      color: #fff;
 
       .CodeMirror-wrap {
-        background: $black;
-        color: $white;
+        background: #000;
+        color: #fff;
       }
 
       .action_content {
-        color: var(--fs-fg);
+        color: var(--color-fg);
       }
 
       .message {
-        border-color: var(--fs-line);
+        border-color: var(--color-line);
       }
 
       .CodeMirror-cursor {
-        border-color: var(--fs-line);
+        border-color: var(--color-line);
       }
 
       .cm-keyword {
@@ -1999,7 +1973,7 @@ table.show_create {
   }
 
   .message {
-    border-bottom: solid 1px var(--fs-line);
+    border-bottom: solid 1px var(--color-line);
     padding-bottom: 0.2em;
 
     &.expanded > .action_content {
@@ -2118,8 +2092,8 @@ table.show_create {
     .action_content {
       position: absolute;
       bottom: 100%;
-      background: var(--fs-surface-2);
-      border: solid 1px var(--fs-line);
+      background: var(--color-hover);
+      border: solid 1px var(--color-line);
       border-top-left-radius: 3px;
     }
 
@@ -2139,7 +2113,7 @@ table.show_create {
     }
 
     .text {
-      background: var(--fs-raised);
+      background: var(--color-popover);
     }
 
     &.collapsed {
@@ -2156,7 +2130,7 @@ table.show_create {
       padding: 0 4px;
       top: 0;
       background: #369;
-      color: $white;
+      color: #fff;
       border-radius: 3px;
 
       &.shared {
@@ -2192,7 +2166,7 @@ table.show_create {
     min-height: 48px;
     left: 100%;
     top: 0;
-    border-left: solid 1px var(--fs-line);
+    border-left: solid 1px var(--color-line);
     z-index: 300;
     transition: left 0.2s;
 
@@ -2218,7 +2192,7 @@ table.show_create {
     margin-left: 1.4em;
     padding-bottom: 0.4em;
     margin-bottom: 0.4em;
-    border-bottom: solid 1px var(--fs-line);
+    border-bottom: solid 1px var(--color-line);
 
     button {
       margin: 0 7px;
@@ -2303,7 +2277,7 @@ table.show_create {
   }
 }
 
-// Code mirror console style
+/* Code mirror console style */
 .cm-s-pma {
   .CodeMirror-code {
     font-family: Monaco, Consolas, monospace;
@@ -2332,7 +2306,7 @@ table.show_create {
   }
 }
 
-// PMA drop-improt style
+/* PMA drop-improt style */
 
 .pma_drop_handler {
   display: none;
@@ -2355,17 +2329,17 @@ table.show_create {
   bottom: 0;
   right: 25px;
   width: 400px;
-  border: 1px solid var(--fs-line);
-  background: var(--fs-surface);
+  border: 1px solid var(--color-line);
+  background: var(--color-field-2);
   border-radius: 4px;
   box-shadow: none;
 
   h2 {
-    background-color: var(--fs-surface-2);
+    background-color: var(--color-hover);
     padding: 0.1em 0.3em;
     margin-top: 0;
     margin-bottom: 0;
-    color: var(--fs-fg);
+    color: var(--color-fg);
     font-size: 1.6em;
     font-weight: normal;
     text-shadow: none;
@@ -2374,11 +2348,11 @@ table.show_create {
 }
 
 .pma_drop_result h2 {
-  background-color: var(--fs-surface-2);
+  background-color: var(--color-hover);
   padding: 0.1em 0.3em;
   margin-top: 0;
   margin-bottom: 0;
-  color: var(--fs-fg);
+  color: var(--color-fg);
   font-size: 1.6em;
   font-weight: normal;
   text-shadow: none;
@@ -2394,9 +2368,9 @@ table.show_create {
 
     li {
       padding: 8px 10px;
-      border-bottom: 1px solid var(--fs-line);
+      border-bottom: 1px solid var(--color-line);
       color: rgb(148, 14, 14);
-      background: var(--fs-raised);
+      background: var(--color-popover);
 
       .filesize {
         float: right;
@@ -2432,7 +2406,7 @@ table.show_create {
 }
 
 .pma_drop_file_status {
-  color: var(--fs-link);
+  color: var(--color-blue-text);
 
   span.underline:hover {
     cursor: pointer;
@@ -2445,7 +2419,7 @@ table.show_create {
   top: 10%;
   left: 20%;
   width: 60%;
-  background: var(--fs-raised);
+  background: var(--color-popover);
   min-height: 300px;
   z-index: 800;
   box-shadow: none;
@@ -2460,8 +2434,8 @@ table.show_create {
 }
 
 .dependencies_box {
-  background-color: var(--fs-raised);
-  border: 3px ridge var(--fs-fg);
+  background-color: var(--color-popover);
+  border: 3px ridge var(--color-fg);
 }
 
 #composite_index_list {
@@ -2497,11 +2471,11 @@ meter {
   }
 }
 
-// styles for sortable tables created with tablesorter jquery plugin
+/* styles for sortable tables created with tablesorter jquery plugin */
 th {
   &.header {
     cursor: pointer;
-    color: var(--fs-link);
+    color: var(--color-blue-text);
 
     &:hover {
       text-decoration: underline;
@@ -2537,9 +2511,9 @@ th {
   }
 }
 
-// end of styles of sortable tables
+/* end of styles of sortable tables */
 
-// styles for jQuery-ui to support rtl languages
+/* styles for jQuery-ui to support rtl languages */
 body .ui-dialog {
   .ui-dialog-titlebar-close {
     right: 0.3em;
@@ -2553,21 +2527,8 @@ body .ui-dialog {
   .ui-dialog-buttonpane .ui-dialog-buttonset {
     float: right;
   }
-
-  .ui-dialog-buttonpane .ui-dialog-buttonset button {
-    color: var(--fs-fg);
-    background: none;
-    background-color: var(--fs-raised) !important;
-    border: 1px solid var(--fs-line);
-    border-radius: var(--fs-radius-key);
-    box-shadow: var(--fs-key-shadow);
-  }
-
-  .ui-dialog-buttonpane .ui-dialog-buttonset button:hover {
-    background-color: var(--fs-surface-2) !important;
-  }
 }
-// end of styles for jQuery-ui to support rtl languages
+/* end of styles for jQuery-ui to support rtl languages */
 
 /* templates/database/multi_table_query */
 
@@ -2594,13 +2555,13 @@ body .ui-dialog {
   }
 }
 
-// templates/database/designer
-// side menu
+/* templates/database/designer
+   side menu */
 #name-panel {
   overflow: hidden;
 }
 
-// Enable scrollable blocks of code
+/* Enable scrollable blocks of code */
 .pre-scrollable {
   max-height: 340px;
   overflow-y: scroll;
@@ -2660,7 +2621,7 @@ body .ui-dialog {
 
 #tooltip_editor {
   font-size: 12px;
-  background-color: var(--fs-raised);
+  background-color: var(--color-popover);
   opacity: 0.95;
   filter: alpha(opacity=95);
   padding: 5px;
@@ -2702,8 +2663,8 @@ body .ui-dialog {
   width: 100%;
 }
 
-// Extra large devices (large desktops, 1200px and up)
-@include media-breakpoint-up(xl) {
+/* Extra large devices (large desktops, 1200px and up) */
+@media (min-width: 1200px) {
   div.tools {
     text-align: left;
   }

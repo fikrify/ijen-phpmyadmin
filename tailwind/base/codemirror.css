@@ -1,0 +1,163 @@
+.CodeMirror {
+  height: 20rem;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-xl);
+  background: var(--color-card);
+  color: var(--color-fg);
+  font-family: var(--font-mono);
+  font-size: 13px;
+  line-height: 21px;
+
+  .CodeMirror-cursor {
+    border-left-color: var(--color-blue);
+  }
+
+  .CodeMirror-gutters {
+    border-right: 0;
+    background: transparent;
+  }
+
+  .CodeMirror-linenumber {
+    padding-right: 1rem;
+    color: var(--color-gutter);
+  }
+
+  .CodeMirror-selected,
+  &.CodeMirror-focused .CodeMirror-selected {
+    background: var(--color-blue-soft);
+  }
+
+  .CodeMirror-activeline-background {
+    background: var(--color-editor-line);
+  }
+
+  .CodeMirror-matchingbracket {
+    color: var(--color-blue) !important;
+  }
+}
+
+.CodeMirror-focused {
+  border-color: var(--color-line-2);
+  box-shadow: none;
+}
+
+.CodeMirror-hints {
+  padding: 4px;
+  border: 1px solid var(--color-line-2);
+  border-radius: var(--radius-lg);
+  background: var(--color-popover);
+  box-shadow: var(--shadow-pop);
+  font-family: var(--font-mono);
+
+  li.CodeMirror-hint {
+    border-radius: var(--radius-sm);
+    color: var(--color-fg);
+  }
+
+  li.CodeMirror-hint-active {
+    background: var(--color-blue);
+    color: var(--color-on-accent);
+  }
+}
+
+/* Code mirror default style (do not affect the console style) */
+.CodeMirror.cm-s-default {
+  /* @see: issue #17705 */
+  div.CodeMirror-scroll {
+    margin-right: 0;
+    padding-bottom: 0;
+  }
+}
+
+#inline_editor_outer .CodeMirror {
+  height: 6em;
+}
+
+.insertRowTable .CodeMirror {
+  min-height: 9em;
+  min-width: 24em;
+  border: 1px solid var(--color-line);
+}
+
+#pma_console .CodeMirror-gutters {
+  background-color: initial;
+  border: none;
+}
+
+/* `.CodeMirror` and `.cm-s-default span` outrank the vendor
+   `.cm-s-default .cm-*` colours, in the editor and the executed-query display. */
+.CodeMirror span,
+.cm-s-default span,
+span {
+  &.cm-keyword,
+  &.cm-statement-verb {
+    color: var(--color-syntax-keyword);
+  }
+
+  &.cm-variable {
+    color: var(--color-fg);
+  }
+
+  &.cm-comment {
+    color: var(--color-syntax-comment);
+    font-style: italic;
+  }
+
+  &.cm-string,
+  &.cm-mysql-string {
+    color: var(--color-syntax-string);
+  }
+
+  &.cm-operator {
+    color: var(--color-syntax-operator);
+  }
+
+  &.cm-mysql-word {
+    color: var(--color-fg);
+  }
+
+  &.cm-builtin {
+    color: var(--color-syntax-builtin);
+  }
+
+  &.cm-variable-2 {
+    color: var(--color-syntax-variable);
+  }
+
+  &.cm-variable-3 {
+    color: var(--color-syntax-builtin);
+  }
+
+  &.cm-separator {
+    color: var(--color-syntax-operator);
+  }
+
+  &.cm-number {
+    color: var(--color-syntax-number);
+  }
+}
+
+.autocomplete-column-name {
+  display: inline-block;
+}
+
+.autocomplete-column-hint {
+  display: inline-block;
+  float: right;
+  color: var(--color-fg-2);
+  margin-left: 1em;
+}
+
+.CodeMirror-hints {
+  z-index: 1999;
+}
+
+.CodeMirror-lint-tooltip {
+  z-index: 2000;
+  font-family: inherit;
+
+  code {
+    font-family: monospace;
+    font-weight: bold;
+  }
+}

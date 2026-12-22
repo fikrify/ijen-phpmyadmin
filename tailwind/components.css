@@ -1,0 +1,1286 @@
+/*
+ * ClientX components on phpMyAdmin markup: a panel toolbar over a canvas of
+ * bordered cards, filled borderless fields, a blue split-tone primary button,
+ * mono result grids with 28px rows and soft status pills.
+ */
+
+/* Page */
+
+body {
+  @apply bg-canvas font-sans text-body text-fg antialiased;
+}
+
+h1,
+h2,
+h3,
+.h1,
+.h2,
+.h3 {
+  @apply font-display font-semibold tracking-tight text-fg;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-blue-text);
+  outline-offset: 2px;
+}
+
+a {
+  transition: color 0.14s var(--ease-out);
+}
+
+.nav-link,
+.dropdown-item,
+.list-group-item-action,
+#topmenu a,
+#page_nav_icons a,
+.pagination a,
+.breadcrumb a,
+.navigation a,
+a:has(.icon) {
+  @apply no-underline;
+}
+
+#page_content {
+  @apply mx-4 pb-6;
+}
+
+#page_content :is(.container, .container-fluid) {
+  @apply px-0;
+}
+
+#page_content h2 {
+  @apply mt-5 mb-3 flex items-center gap-2 text-[20px];
+}
+
+#page_content h2 .icon {
+  @apply m-0 size-4 bg-fg-3;
+}
+
+code,
+kbd,
+pre,
+samp {
+  @apply font-mono;
+}
+
+code {
+  @apply text-[0.923em] text-fg;
+}
+
+kbd {
+  @apply rounded-sm bg-field px-1.5 py-px text-caption font-medium text-fg-3;
+}
+
+::selection {
+  @apply bg-blue-soft;
+}
+
+.bg-white,
+.bg-light {
+  background-color: var(--color-card) !important;
+}
+
+.text-dark {
+  color: var(--color-fg) !important;
+}
+
+hr {
+  @apply border-line opacity-100;
+}
+
+#pma_footer,
+.footer {
+  @apply text-caption text-fg-3;
+}
+
+/* Toolbar: the breadcrumb is ClientX's 48px panel toolbar; the menu below
+   it is the row of open tabs on the canvas. */
+
+#floating_menubar {
+  @apply bg-canvas;
+}
+
+#server-breadcrumb {
+  @apply border-b border-line bg-panel;
+}
+
+.breadcrumb-navbar {
+  @apply h-12 gap-y-0 text-ui font-medium;
+
+  .breadcrumb-item {
+    @apply gap-1.5;
+
+    + .breadcrumb-item::before {
+      @apply px-1.5 font-medium text-fg-4;
+    }
+
+    a {
+      @apply text-fg-2;
+
+      &:hover {
+        @apply text-fg;
+      }
+    }
+
+    &:last-of-type a {
+      @apply text-body font-semibold tracking-[-0.1px] text-fg;
+    }
+
+    + .breadcrumb-comment {
+      @apply text-fg-3;
+    }
+
+    .icon {
+      @apply m-0;
+    }
+  }
+}
+
+#topmenucontainer {
+  @apply px-0 pt-3 pb-1;
+
+  .navbar {
+    @apply p-0;
+
+    background: transparent !important;
+  }
+
+  .navbar-toggler {
+    @apply rounded-md border-0 bg-field px-2.5 py-1;
+  }
+}
+
+#topmenu {
+  @apply items-center;
+
+  /* Gutters as `li` margins: menu_resizer.js counts only `outerWidth(true)`. */
+  > li + li {
+    @apply ml-1;
+  }
+
+  > li:first-child {
+    @apply ml-4;
+  }
+
+  > li:last-child {
+    @apply mr-4;
+  }
+
+  .nav-link {
+    @apply flex h-[30px] items-center gap-1.5 rounded-md px-2.5 text-ui font-medium whitespace-nowrap text-fg-2;
+
+    transition: background-color 0.14s var(--ease-out), color 0.14s var(--ease-out);
+
+    &:hover {
+      @apply bg-hover text-fg;
+    }
+
+    .icon {
+      @apply m-0 size-3.5 bg-fg-3;
+
+      mask-size: 14px 14px;
+    }
+  }
+
+  .nav-item.active > .nav-link {
+    @apply bg-tab text-fg;
+
+    box-shadow: 0 0 0 1px var(--color-line);
+
+    .icon {
+      @apply bg-blue-text;
+    }
+  }
+
+  .dropdown-menu {
+    @apply p-1;
+
+    right: 0;
+    left: auto;
+
+    .nav-item {
+      @apply m-0;
+    }
+
+    .nav-link {
+      @apply h-7 w-full rounded-sm px-2;
+    }
+  }
+}
+
+/* The page settings and collapse keys at the toolbar's right edge */
+#page_nav_icons {
+  @apply flex h-12 items-center gap-2 px-3 py-0;
+
+  > :not(:empty) {
+    @apply inline-flex size-[30px] items-center justify-center rounded-md;
+
+    transition: background-color 0.14s var(--ease-out), scale 0.14s var(--ease-out);
+
+    &:hover {
+      @apply bg-hover;
+    }
+
+    &:active {
+      scale: 0.97;
+    }
+  }
+
+  .icon {
+    @apply m-0;
+  }
+}
+
+/* Segmented tabs: a filled track with a raised thumb */
+
+.nav-tabs,
+.nav-pills {
+  @apply inline-flex gap-0.5 rounded-md border-0 bg-field-2 p-0.5;
+
+  .nav-link {
+    @apply m-0 flex h-6 items-center rounded-sm border-0 px-2.5 text-caption font-medium text-fg-2;
+
+    &:hover {
+      @apply text-fg no-underline;
+    }
+
+    &.active {
+      @apply bg-thumb text-fg shadow-thumb;
+    }
+  }
+}
+
+/* Cards */
+
+.pma-fieldset,
+.card {
+  @apply rounded-xl border border-line bg-card text-fg;
+}
+
+.pma-fieldset {
+  @apply mt-3 px-4 pt-3.5 pb-4;
+
+  > legend {
+    @apply float-left m-0 mb-3.5 w-full max-w-full border-0 bg-transparent p-0 text-body font-semibold text-fg shadow-none;
+
+    ~ * {
+      clear: left;
+    }
+  }
+
+  /* Groups inside a card are sections split by a hairline, as the
+     inspector's Fields and Referenced by. */
+  .pma-fieldset {
+    @apply m-0 mt-3.5 rounded-none border-0 border-t border-line bg-transparent px-0 pt-3.5 pb-0;
+
+    > legend {
+      @apply text-ui;
+    }
+  }
+
+  &:has(+ .tblFooters) {
+    @apply rounded-b-none;
+  }
+}
+
+/* The card's action bar, as the result grid's pending-changes bar */
+.pma-fieldset.tblFooters,
+div.tools {
+  @apply mt-0 mb-3 flex min-h-12 flex-wrap items-center justify-end gap-2.5 rounded-t-none rounded-b-xl border border-t-0 border-line bg-card px-4 py-2 text-fg;
+
+  box-shadow: inset 0 1px 0 var(--color-line);
+}
+
+.tblHeaders {
+  @apply bg-field-2 text-fg;
+}
+
+.card {
+  --bs-card-cap-padding-y: 0;
+  --bs-card-cap-padding-x: 1rem;
+  --bs-card-spacer-x: 1rem;
+  --bs-card-spacer-y: 0.875rem;
+  --bs-card-border-color: var(--color-line);
+}
+
+.card-header {
+  @apply flex min-h-11 items-center gap-2 border-b border-line text-body font-semibold text-fg;
+}
+
+.card-footer {
+  @apply border-t border-line bg-transparent py-2;
+}
+
+.list-group {
+  --bs-list-group-bg: transparent;
+  --bs-list-group-color: var(--color-fg);
+  --bs-list-group-border-color: var(--color-line);
+  --bs-list-group-action-hover-bg: var(--color-hover);
+  --bs-list-group-active-bg: var(--color-blue);
+  --bs-list-group-active-border-color: var(--color-blue);
+}
+
+/* Buttons */
+
+.btn {
+  --bs-btn-focus-box-shadow: var(--shadow-focus);
+
+  @apply tracking-normal;
+
+  &:active,
+  &.active {
+    scale: 0.97;
+  }
+
+  .icon {
+    @apply m-0 mr-1.5;
+  }
+}
+
+/* The primary action: a blue key split into a lit top half and a deeper
+   lower half, with a hairline highlight. */
+.btn-primary,
+.btn-danger,
+.btn-success {
+  --bs-btn-color: var(--color-on-accent);
+  --bs-btn-hover-color: var(--color-on-accent);
+  --bs-btn-active-color: var(--color-on-accent);
+  --bs-btn-disabled-color: var(--color-on-accent);
+  --bs-btn-border-color: transparent;
+  --bs-btn-hover-border-color: transparent;
+  --bs-btn-active-border-color: transparent;
+  --bs-btn-disabled-border-color: transparent;
+  --cx-btn-top: var(--color-blue);
+  --cx-btn-lower: var(--color-blue-lower);
+
+  @apply font-semibold shadow-button;
+
+  background-image: linear-gradient(180deg, var(--cx-btn-top) 0 49%, var(--cx-btn-lower) 50% 100%);
+
+  &:hover {
+    --cx-btn-top: var(--color-blue-hover);
+    --cx-btn-lower: var(--color-blue-hover);
+  }
+
+  &:active,
+  &.active {
+    --cx-btn-top: var(--color-blue-pressed);
+    --cx-btn-lower: var(--color-blue-pressed);
+  }
+
+  .icon {
+    background-color: var(--color-on-accent) !important;
+  }
+}
+
+.btn-danger {
+  --cx-btn-top: var(--color-red);
+  --cx-btn-lower: #c4202f;
+
+  &:hover,
+  &:active,
+  &.active {
+    --cx-btn-top: #c4202f;
+    --cx-btn-lower: #c4202f;
+  }
+}
+
+.btn-success {
+  --cx-btn-top: var(--color-green);
+  --cx-btn-lower: var(--color-green);
+
+  &:hover,
+  &:active,
+  &.active {
+    filter: brightness(0.94);
+  }
+}
+
+/* Every other button is a filled field key, as Discard and Agent. */
+.btn-secondary,
+.btn-outline-secondary,
+.btn-light,
+.btn-outline-primary,
+.btn-outline-dark,
+.btn-outline-danger,
+.btn-outline-success,
+.btn-dark,
+.btn-info,
+.btn-warning {
+  --bs-btn-color: var(--color-fg);
+  --bs-btn-bg: var(--color-field);
+  --bs-btn-border-color: transparent;
+  --bs-btn-hover-color: var(--color-fg);
+  --bs-btn-hover-bg: var(--color-field-hover);
+  --bs-btn-hover-border-color: transparent;
+  --bs-btn-active-color: var(--color-fg);
+  --bs-btn-active-bg: var(--color-field-hover);
+  --bs-btn-active-border-color: transparent;
+  --bs-btn-disabled-color: var(--color-fg-3);
+  --bs-btn-disabled-bg: var(--color-field-2);
+  --bs-btn-disabled-border-color: transparent;
+}
+
+.btn-outline-danger {
+  --bs-btn-color: var(--color-red);
+  --bs-btn-hover-color: var(--color-red);
+  --bs-btn-hover-bg: var(--color-red-soft);
+  --bs-btn-active-color: var(--color-red);
+  --bs-btn-active-bg: var(--color-red-soft);
+}
+
+.btn-group > .btn-check:checked + .btn,
+.btn-group > .btn.active {
+  @apply bg-blue-soft text-blue-text;
+}
+
+.btn-link {
+  --bs-btn-color: var(--color-blue-text);
+  --bs-btn-hover-color: var(--color-blue-text);
+  --bs-btn-active-color: var(--color-blue-text);
+
+  @apply font-medium;
+}
+
+/* Fields: phpMyAdmin renders many bare inputs. `:where` keeps these at zero
+   specificity so Bootstrap's `.form-control` and layout rules still win. */
+
+:where(
+  input:not([type]),
+  input[type="text"],
+  input[type="password"],
+  input[type="number"],
+  input[type="email"],
+  input[type="search"],
+  input[type="url"],
+  input[type="tel"],
+  input[type="date"],
+  input[type="datetime-local"],
+  input[type="time"],
+  select,
+  textarea
+) {
+  @apply rounded-md border border-transparent bg-field px-2.5 py-[5px] text-ui/[18px] text-fg;
+
+  font: inherit;
+  font-size: var(--text-ui);
+  transition: border-color 0.14s var(--ease-out), box-shadow 0.14s var(--ease-out), background-color 0.14s var(--ease-out);
+
+  &:hover {
+    @apply bg-field-hover;
+  }
+}
+
+:where(input, select, textarea):focus {
+  @apply border-blue bg-field outline-0;
+
+  box-shadow: var(--shadow-focus);
+}
+
+:where(input, textarea)::placeholder {
+  @apply text-fg-3;
+}
+
+/* Bare selects take the chevron `.form-select` draws. */
+:where(select:not([multiple], [size], .form-select)) {
+  @apply appearance-none bg-no-repeat pr-7;
+
+  background-image: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path fill='%23737373' d='M18 9c.852 0 1.297.986.783 1.623l-.076.084-6 6a1 1 0 0 1-1.32.083l-.094-.083-6-6-.083-.094A1 1 0 0 1 6 9z'/></svg>");
+  background-position: right 0.625rem center;
+  background-size: 12px 12px;
+}
+
+:where(input[type="submit"], input[type="button"], input[type="reset"], button):not(.btn, [class*="ui-"], .navbar-toggler, .btn-close, .mult_submit) {
+  @apply inline-block h-7 cursor-pointer rounded-md border-0 bg-field px-2.5 text-ui font-medium text-fg;
+
+  transition: background-color 0.14s var(--ease-out), scale 0.14s var(--ease-out);
+
+  &:hover {
+    @apply bg-field-hover;
+  }
+
+  &:active {
+    scale: 0.97;
+  }
+}
+
+input[type="checkbox"],
+input[type="radio"],
+input[type="range"],
+progress {
+  accent-color: var(--color-blue);
+}
+
+/* ClientX fields have no steppers. */
+input[type="number"] {
+  appearance: textfield;
+}
+
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button {
+  @apply m-0 appearance-none;
+}
+
+/* The field fill is tuned for cards and vanishes on the canvas, so fields
+   placed straight on the canvas sit one step up, as the open tab does. */
+#page_content :where(input:not([type="hidden"], [type="checkbox"], [type="radio"], [type="submit"], [type="button"], [type="reset"], [type="file"], [type="image"], [type="range"], [type="color"]), select, textarea):not(:disabled):not(:where(.pma-fieldset, .card, .navigation, .table, .modal, .ui-dialog, .tools, .tblFooters, .CodeMirror) *) {
+  @apply bg-tab;
+
+  &:hover:not(:focus) {
+    @apply bg-thumb;
+  }
+}
+
+.form-control,
+.form-select {
+  @apply text-fg;
+
+  &:hover:not(:focus, :disabled) {
+    @apply bg-field-hover;
+  }
+}
+
+.form-control::placeholder {
+  @apply text-fg-3;
+}
+
+.form-label,
+label {
+  @apply text-fg;
+}
+
+.form-text {
+  @apply text-caption text-fg-3;
+}
+
+.input-group-text {
+  @apply border-transparent bg-field-2 text-ui text-fg-2;
+}
+
+textarea#sqlquery,
+.sqlOuter,
+textarea.sql {
+  @apply font-mono;
+}
+
+/* Status: soft tints with a matching label colour */
+
+.alert {
+  --bs-alert-color: var(--color-fg);
+  --bs-alert-border-color: transparent;
+  --bs-alert-link-color: var(--color-blue-text);
+
+  @apply block text-ui;
+
+  .icon {
+    @apply m-0 mr-2 align-[-3px];
+  }
+
+  > :last-child {
+    @apply mb-0;
+  }
+}
+
+.alert-primary,
+.alert-info {
+  --bs-alert-bg: var(--color-blue-tint);
+}
+
+.alert-success {
+  --bs-alert-bg: var(--color-green-soft);
+}
+
+.alert-warning {
+  --bs-alert-bg: var(--color-yellow-soft);
+}
+
+.alert-danger {
+  --bs-alert-bg: var(--color-red-soft);
+}
+
+.alert-secondary,
+.alert-light,
+.alert-dark {
+  --bs-alert-bg: var(--color-field-2);
+}
+
+.badge {
+  @apply rounded-xs font-medium;
+}
+
+.badge.bg-secondary,
+.badge.bg-light,
+.badge.text-bg-secondary,
+.badge.text-bg-light {
+  background-color: var(--color-field) !important;
+  color: var(--color-fg-2) !important;
+}
+
+.badge.bg-primary,
+.badge.text-bg-primary,
+.badge.bg-info,
+.badge.text-bg-info {
+  background-color: var(--color-blue-soft) !important;
+  color: var(--color-blue-text) !important;
+}
+
+.badge.bg-success,
+.badge.text-bg-success {
+  background-color: var(--color-green-soft) !important;
+  color: var(--color-green) !important;
+}
+
+.badge.bg-danger,
+.badge.text-bg-danger {
+  background-color: var(--color-red-soft) !important;
+  color: var(--color-red) !important;
+}
+
+.badge.bg-warning,
+.badge.text-bg-warning {
+  background-color: var(--color-yellow-soft) !important;
+  color: var(--color-yellow) !important;
+}
+
+/* Pagination: field keys, the current page in blue */
+
+.pagination {
+  --bs-pagination-padding-x: 0.625rem;
+  --bs-pagination-padding-y: 0.375rem;
+  --bs-pagination-font-size: var(--text-ui);
+  --bs-pagination-color: var(--color-fg);
+  --bs-pagination-bg: var(--color-field);
+  --bs-pagination-border-width: 0;
+  --bs-pagination-border-radius: var(--radius-md);
+  --bs-pagination-hover-color: var(--color-fg);
+  --bs-pagination-hover-bg: var(--color-field-hover);
+  --bs-pagination-focus-box-shadow: var(--shadow-focus);
+  --bs-pagination-active-color: var(--color-on-accent);
+  --bs-pagination-active-bg: var(--color-blue);
+  --bs-pagination-disabled-color: var(--color-fg-3);
+  --bs-pagination-disabled-bg: var(--color-field-2);
+
+  @apply gap-1;
+
+  .page-link {
+    @apply rounded-md font-mono;
+  }
+}
+
+/* Tables: the result grid. A table on the canvas is a bordered card; inside
+   a card it keeps only its rows. */
+
+.table {
+  --bs-table-bg: transparent;
+  --bs-table-color: var(--color-fg);
+  --bs-table-border-color: var(--color-line);
+  --bs-table-striped-bg: transparent;
+  --bs-table-striped-color: var(--color-fg);
+  --bs-table-hover-bg: var(--color-hover);
+  --bs-table-hover-color: var(--color-fg);
+  --bs-table-active-bg: var(--color-blue-soft);
+  --bs-table-active-color: var(--color-fg);
+
+  @apply border-separate border-spacing-0 text-ui;
+
+  > :not(caption) > * > * {
+    @apply border-b border-line;
+  }
+
+  > thead th,
+  > tr:first-child > th {
+    @apply border-b border-line bg-field-2 font-sans text-caption font-medium whitespace-nowrap text-fg-2;
+
+    a {
+      @apply text-fg-2 no-underline;
+
+      &:hover {
+        @apply text-fg;
+      }
+    }
+  }
+
+  > tbody th {
+    @apply font-medium;
+  }
+
+  caption {
+    @apply text-ui font-semibold text-fg;
+  }
+
+  tr.marked > * {
+    --bs-table-bg-state: var(--color-blue-soft);
+    --bs-table-color-state: var(--color-fg);
+  }
+
+  .icon {
+    @apply m-0 mr-1;
+  }
+}
+
+#page_content .table:not(:is(.pma-fieldset, .card, .modal, .ui-dialog, .table) .table) {
+  @apply rounded-xl border border-line bg-card;
+
+  > :first-child > :first-child > :first-child {
+    @apply rounded-tl-xl;
+  }
+
+  > :first-child > :first-child > :last-child {
+    @apply rounded-tr-xl;
+  }
+
+  > :last-child > :last-child > * {
+    @apply border-b-0;
+  }
+
+  > :last-child > :last-child > :first-child {
+    @apply rounded-bl-xl;
+  }
+
+  > :last-child > :last-child > :last-child {
+    @apply rounded-br-xl;
+  }
+}
+
+.table-sm > :not(caption) > * > * {
+  @apply py-1;
+}
+
+.table-borderless > :not(caption) > * > * {
+  @apply border-b-0;
+}
+
+/* Values: ids, numbers and dates in mono, NULL in the grid's orange. */
+.table_results td.text-end,
+.table_results td.right,
+td.data.text-end {
+  @apply font-mono text-caption tabular-nums;
+}
+
+td.null {
+  @apply font-mono text-caption italic;
+
+  color: var(--color-orange) !important;
+}
+
+/* Collations, `None` defaults and attributes such as UNSIGNED */
+dfn {
+  @apply not-italic;
+}
+
+.table td dfn {
+  @apply font-mono text-caption text-fg-2;
+}
+
+.table td em {
+  @apply not-italic text-fg-3;
+}
+
+.column_attribute {
+  @apply font-mono text-micro text-fg-3;
+}
+
+/* Row actions are quiet until hovered; destructive ones turn red. The icon
+   rules need `!important` to beat the generated `.icon.ic_*.ic_*` tints. */
+#page_content .table td a:has(.icon) {
+  @apply text-fg-2;
+}
+
+#page_content .table td a:has(.icon):hover {
+  @apply text-fg no-underline;
+}
+
+#page_content .table td :is(a, button) .icon {
+  background-color: var(--color-fg-3) !important;
+}
+
+#page_content .table td :is(a, button):hover .icon {
+  background-color: var(--color-fg) !important;
+}
+
+#page_content .table td a:has(:is(.ic_b_drop, .ic_b_empty, .ic_b_deltbl, .ic_b_usrdrop)):hover {
+  @apply text-red;
+
+  .icon {
+    background-color: var(--color-red) !important;
+  }
+}
+
+/* The check-all / "With selected" bar under a grid */
+.checkall_box + label {
+  @apply cursor-pointer text-ui text-fg-2 hover:text-fg;
+}
+
+.with-selected {
+  @apply not-italic text-ui text-fg-3;
+}
+
+button.mult_submit {
+  @apply inline-flex h-7 items-center gap-1.5 rounded-md border-0 bg-transparent px-2 text-ui font-medium text-fg-2 hover:bg-hover hover:text-fg active:scale-[0.97];
+
+  transition: background-color 0.14s var(--ease-out), scale 0.14s var(--ease-out);
+}
+
+button.mult_submit .icon {
+  @apply m-0;
+}
+
+/* Browse controls above and below a result grid, as its header bar */
+.navigation {
+  @apply my-3 border-separate rounded-xl border border-line bg-card text-ui;
+
+  td {
+    @apply px-1 py-1.5;
+  }
+
+  input[type="submit"]:not(.btn),
+  .btn-link {
+    @apply h-7 rounded-md border-0 bg-transparent px-2 py-0 text-ui font-medium text-fg-2 shadow-none;
+
+    &:hover {
+      @apply bg-hover text-fg;
+    }
+  }
+
+  input.edit_mode_active {
+    @apply bg-blue-soft text-blue-text;
+  }
+
+  select {
+    @apply mx-2;
+  }
+}
+
+.navigation_separator {
+  @apply text-fg-4;
+}
+
+/* The executed query, as the query card's editor */
+.result_query div.sqlOuter,
+#PMA_slidingMessage code.sql,
+div.sqlvalidate {
+  @apply rounded-lg border border-line bg-card px-3 py-2 font-mono text-ui;
+}
+
+/* The bracketed tool links as ghost chips: `font-size: 0` hides the raw
+   "[ ", " ]" and `&nbsp;` text nodes around them. */
+.result_query .tools,
+.result_query div.tools {
+  @apply mt-1.5 mb-3 flex min-h-0 flex-wrap items-center justify-start gap-1 rounded-none border-0 bg-transparent p-0 shadow-none;
+
+  font-size: 0;
+
+  > *,
+  label {
+    font-size: var(--text-caption);
+  }
+
+  > a {
+    @apply inline-flex h-6 items-center rounded-sm px-2 font-medium text-fg-2 no-underline hover:bg-hover hover:text-fg;
+  }
+
+  > form {
+    @apply mr-2 inline-flex items-center gap-1.5;
+  }
+}
+
+/* Overlays: menus, modals and jQuery UI dialogs as popovers */
+
+.modal-content,
+.dropdown-menu,
+.popupContent,
+.cList,
+#TooltipContainer {
+  @apply shadow-pop;
+}
+
+.modal-content {
+  @apply rounded-xl;
+}
+
+.modal-header,
+.modal-footer {
+  @apply border-line px-4 py-3;
+}
+
+.modal-title {
+  @apply text-body font-semibold text-fg;
+}
+
+.modal-backdrop {
+  --bs-backdrop-bg: var(--color-scrim);
+  --bs-backdrop-opacity: 1;
+}
+
+.dropdown-menu {
+  --bs-dropdown-link-color: var(--color-fg);
+  --bs-dropdown-link-hover-color: var(--color-fg);
+  --bs-dropdown-link-hover-bg: var(--color-hover);
+  --bs-dropdown-link-active-color: var(--color-on-accent);
+  --bs-dropdown-link-active-bg: var(--color-blue);
+  --bs-dropdown-item-border-radius: var(--radius-sm);
+  --bs-dropdown-item-padding-y: 0.375rem;
+  --bs-dropdown-item-padding-x: 0.5rem;
+
+  @apply p-1;
+}
+
+.dropdown-item {
+  @apply rounded-sm;
+}
+
+#TooltipContainer {
+  @apply rounded-md border-0 bg-tooltip text-caption text-white;
+}
+
+.ui-widget,
+.ui-widget input,
+.ui-widget select,
+.ui-widget textarea,
+.ui-widget button {
+  @apply font-sans;
+}
+
+.ui-widget {
+  font-size: 1em;
+}
+
+.ui-widget.ui-widget-content,
+.ui-widget-content {
+  @apply border border-line-2 bg-popover text-fg;
+
+  background-image: none;
+}
+
+.ui-widget-content a {
+  @apply text-blue-text;
+}
+
+.ui-widget-header {
+  @apply border-0 border-b border-line bg-transparent text-fg;
+
+  background-image: none;
+
+  a {
+    @apply text-fg;
+  }
+}
+
+.ui-state-default,
+.ui-widget-content .ui-state-default,
+.ui-widget-header .ui-state-default,
+.ui-button,
+html .ui-button.ui-state-disabled:hover,
+html .ui-button.ui-state-disabled:active {
+  @apply rounded-md border border-transparent bg-field text-fg;
+
+  background-image: none;
+}
+
+.ui-state-default a,
+.ui-state-default a:link,
+.ui-state-default a:visited,
+a.ui-button,
+a:link.ui-button,
+a:visited.ui-button,
+.ui-button {
+  @apply text-fg;
+}
+
+.ui-state-hover,
+.ui-widget-content .ui-state-hover,
+.ui-widget-header .ui-state-hover,
+.ui-state-focus,
+.ui-widget-content .ui-state-focus,
+.ui-widget-header .ui-state-focus,
+.ui-button:hover,
+.ui-button:focus {
+  @apply border border-transparent bg-field-hover text-fg;
+
+  background-image: none;
+}
+
+.ui-state-hover a,
+.ui-state-hover a:hover,
+.ui-state-hover a:link,
+.ui-state-hover a:visited,
+.ui-state-focus a,
+.ui-state-focus a:hover,
+.ui-state-focus a:link,
+.ui-state-focus a:visited,
+a.ui-button:hover,
+a.ui-button:focus {
+  @apply text-fg;
+}
+
+.ui-state-active,
+.ui-widget-content .ui-state-active,
+.ui-widget-header .ui-state-active,
+a.ui-button:active,
+.ui-button:active,
+.ui-button.ui-state-active:hover {
+  @apply border border-transparent bg-blue text-on-accent;
+
+  background-image: none;
+}
+
+.ui-state-active a,
+.ui-state-active a:link,
+.ui-state-active a:visited {
+  @apply text-on-accent;
+}
+
+.ui-state-highlight,
+.ui-widget-content .ui-state-highlight,
+.ui-widget-header .ui-state-highlight {
+  @apply border border-transparent bg-blue-soft text-fg;
+
+  background-image: none;
+}
+
+.ui-state-error,
+.ui-widget-content .ui-state-error,
+.ui-widget-header .ui-state-error {
+  @apply border border-transparent bg-red-soft text-fg;
+
+  background-image: none;
+}
+
+.ui-widget-overlay {
+  @apply bg-scrim opacity-100;
+}
+
+.ui-corner-all {
+  @apply rounded-lg;
+}
+
+.ui-dialog {
+  @apply p-0 shadow-pop;
+
+  border-radius: var(--radius-xl) !important;
+
+  .ui-dialog-titlebar {
+    @apply rounded-none px-4 py-3;
+  }
+
+  .ui-dialog-title {
+    @apply text-body font-semibold text-fg;
+  }
+
+  .ui-dialog-content {
+    @apply px-4 py-3.5 text-fg;
+  }
+
+  .ui-dialog-buttonpane {
+    @apply mt-0 border-t border-line px-4 py-2.5;
+  }
+
+  .ui-dialog-buttonpane button {
+    @apply h-7 px-3 py-0 text-ui font-medium;
+  }
+
+  .ui-dialog-buttonpane button:first-child {
+    @apply font-semibold text-on-accent shadow-button;
+
+    background: linear-gradient(180deg, var(--color-blue) 0 49%, var(--color-blue-lower) 50% 100%);
+  }
+
+  .ui-dialog-titlebar-close {
+    @apply size-6 rounded-sm border-0 bg-field;
+  }
+}
+
+/* jQuery UI glyphs as Tabler filled icons, tinted by the current text colour */
+.ui-icon-closethick,
+.ui-icon-close,
+.ui-icon-circle-triangle-w,
+.ui-icon-circle-triangle-e,
+.ui-icon-triangle-1-s,
+.ui-icon-triangle-1-e,
+.ui-icon-triangle-1-n,
+.ui-icon-triangle-1-w,
+.ui-icon-check,
+.ui-icon-gripsmall-diagonal-se {
+  background: currentColor !important;
+  mask-position: center;
+  mask-repeat: no-repeat;
+  mask-size: 14px 14px;
+}
+
+.ui-icon-closethick,
+.ui-icon-close {
+  mask-image: url("../img/tabler/x.svg");
+}
+
+.ui-icon-circle-triangle-w,
+.ui-icon-triangle-1-w {
+  mask-image: url("../img/tabler/caret-left.svg");
+}
+
+.ui-icon-circle-triangle-e,
+.ui-icon-triangle-1-e {
+  mask-image: url("../img/tabler/caret-right.svg");
+}
+
+.ui-icon-triangle-1-s {
+  mask-image: url("../img/tabler/caret-down.svg");
+}
+
+.ui-icon-triangle-1-n {
+  mask-image: url("../img/tabler/caret-up.svg");
+}
+
+.ui-icon-check {
+  mask-image: url("../img/tabler/check.svg");
+}
+
+.ui-icon-gripsmall-diagonal-se {
+  @apply opacity-50;
+
+  mask-image: url("../img/tabler/arrow-autofit-content.svg");
+}
+
+.ui-datepicker {
+  @apply p-2;
+
+  .ui-datepicker-header {
+    @apply rounded-md bg-field-2;
+  }
+
+  .ui-datepicker-prev,
+  .ui-datepicker-next {
+    @apply cursor-pointer border-0 bg-none;
+  }
+
+  th {
+    @apply font-mono text-micro font-normal text-fg-3;
+  }
+
+  td a.ui-state-default,
+  td span.ui-state-default {
+    @apply rounded-sm border-transparent bg-transparent text-center;
+  }
+
+  .ui-datepicker-buttonpane button {
+    @apply rounded-md;
+  }
+}
+
+.ui-tooltip {
+  @apply rounded-md bg-tooltip text-caption text-white shadow-pop;
+
+  border: 0 !important;
+}
+
+.btn-close {
+  @apply opacity-60;
+}
+
+#pma_navigation_tree_content,
+#pma_console .content {
+  scrollbar-color: var(--color-line-2) transparent;
+}
+
+/* Console: a panel docked under the canvas */
+
+#pma_console {
+  .toolbar {
+    @apply border-t border-line bg-panel text-ui text-fg;
+  }
+
+  .content {
+    @apply bg-card font-mono text-ui;
+  }
+
+  .message,
+  .query_input {
+    @apply font-mono;
+  }
+
+  .message .bookmark_label {
+    @apply rounded-xs bg-blue-soft text-blue-text;
+
+    &.shared {
+      @apply bg-purple-soft text-purple;
+    }
+  }
+
+  .card {
+    @apply bg-popover;
+  }
+}
+
+/* Login: one card centred on the canvas under the phpMyAdmin logo. Cards are
+   darker than the canvas they sit on, as in ClientX. */
+
+body#loginform {
+  @apply bg-canvas pt-16;
+
+  .container {
+    @apply max-w-[24rem];
+  }
+
+  h1 {
+    @apply mt-4 mb-8 text-heading font-semibold tracking-tight;
+  }
+
+  .card {
+    @apply text-left shadow-pop;
+  }
+
+  .card-header {
+    @apply px-4;
+  }
+
+  .card-body {
+    @apply p-4;
+  }
+}
+
+/* The login page's PNG logo, swapped for the SVG lockup */
+#imLogo {
+  @apply box-border h-11 w-52 overflow-hidden pl-52;
+
+  background: url("../img/logo.svg") no-repeat 0 0 / contain;
+}
+
+/* Motion: only occasional surfaces move. Dialogs scale up from 0.96, menus
+   fade; page content, alerts and row hovers appear instantly. Reduced motion
+   keeps only the fades. */
+
+@keyframes cx-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes cx-enter {
+  from {
+    opacity: 0;
+    scale: 0.96;
+  }
+}
+
+.ui-dialog,
+.modal.show .modal-dialog {
+  animation: cx-enter 200ms var(--ease-out) backwards;
+}
+
+.dropdown-menu.show,
+.pma_quick_warp .drop_list:hover ul,
+.popupContent {
+  animation: cx-fade 150ms var(--ease-out) backwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ui-dialog,
+  .modal.show .modal-dialog {
+    animation-name: cx-fade;
+  }
+
+  .btn:active,
+  .btn.active,
+  button.mult_submit:active {
+    scale: none;
+  }
+}

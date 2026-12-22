@@ -1,13 +1,13 @@
-// Generates the Feasibly icon set from Tabler's filled icons.
+// Generates the Feasibly icon set from Tabler's filled icons, the set the
+// ClientX design draws with.
 //
-// - scss/_icons.scss: every phpMyAdmin `.ic_*` icon class as a CSS mask, so
+// - tailwind/base/icons.css: every phpMyAdmin `.ic_*` icon class as a CSS mask, so
 //   icons take their colour from the theme tokens in light and dark mode.
 // - img/tabler/*.svg: the Tabler sources those masks use.
 // - img/**: the image files phpMyAdmin references by path are rewritten with
-//   the same Tabler glyphs (SVG with a colour-scheme aware fill, or PNG at the
-//   original pixel size).
+//   the same Tabler glyphs (SVG, or PNG at the original pixel size).
 //
-// Run with `npm run build:icons`.
+// Run with `pnpm run build:icons`.
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -17,23 +17,23 @@ const root = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
 const tablerDir = path.join(root, "node_modules/@tabler/icons/icons/filled");
 const imgDir = path.join(root, "img");
 
-// Tones map to theme tokens for masks and to fixed colours for image files,
-// which cannot read CSS variables. [mask colour, light file, dark file]
+// Tones map to theme tokens for masks and to the same fixed colours for image
+// files, which cannot read CSS variables. [mask colour, file colour]
 const tones = {
-  muted: ["var(--fs-icon)", "#5a5a5a", "#a3a29d"],
-  subtle: ["var(--fs-fg-subtle)", "#8b8c91", "#8b8c91"],
-  brand: ["var(--fs-brand)", "#ff5a1f", "#ff5a1f"],
-  cobalt: ["var(--fs-icon-cobalt)", "#2b44ff", "#8c9bff"],
-  pink: ["var(--fs-pink)", "#f2449b", "#f2449b"],
-  success: ["var(--fs-icon-success)", "#1f9d55", "#4cc38a"],
-  danger: ["var(--fs-icon-danger)", "#e5484d", "#ff6b6f"],
-  warning: ["var(--fs-icon-warning)", "#b8861a", "#f5c542"],
+  muted: ["var(--color-fg-2)", "#a6a6a6"],
+  subtle: ["var(--color-fg-3)", "#737373"],
+  accent: ["var(--color-blue-text)", "#47b5ff"],
+  mysql: ["var(--color-brand-mysql)", "#3e9bd2"],
+  pink: ["var(--color-pink)", "#ff5caa"],
+  success: ["var(--color-green)", "#2bd67b"],
+  danger: ["var(--color-red)", "#ff5263"],
+  warning: ["var(--color-yellow)", "#ffc233"],
 };
 
 // phpMyAdmin icon class (without `ic_`) => [Tabler filled icon, tone].
 const classes = {
   asc_order: ["caret-up", "muted"],
-  b_bookmark: ["bookmark", "brand"],
+  b_bookmark: ["bookmark", "accent"],
   b_browse: ["eye-table", "muted"],
   b_calendar: ["calendar", "muted"],
   b_chart: ["chart-pie", "muted"],
@@ -89,7 +89,7 @@ const classes = {
   b_save: ["device-floppy", "muted"],
   b_saveimage: ["photo", "muted"],
   b_sbrowse: ["eye-table", "muted"],
-  b_sdb: ["database", "brand"],
+  b_sdb: ["database", "mysql"],
   b_search: ["search", "muted"],
   b_select: ["filter", "muted"],
   b_snewtbl: ["table", "success"],
@@ -122,7 +122,7 @@ const classes = {
   centralColumns_delete: ["table-column", "danger"],
   col_drop: ["caret-down", "muted"],
   console: ["terminal-2", "muted"],
-  database: ["database", "brand"],
+  database: ["database", "mysql"],
   db_drop: ["database", "danger"],
   eye: ["eye", "muted"],
   eye_grey: ["eye", "subtle"],
@@ -132,16 +132,16 @@ const classes = {
   lightbulb_off: ["bulb", "subtle"],
   more: ["dots", "muted"],
   new_data: ["file-plus", "muted"],
-  new_data_hovered: ["file-plus", "brand"],
-  new_data_selected: ["file-plus", "brand"],
-  new_data_selected_hovered: ["file-plus", "brand"],
+  new_data_hovered: ["file-plus", "accent"],
+  new_data_selected: ["file-plus", "accent"],
+  new_data_selected_hovered: ["file-plus", "accent"],
   new_struct: ["layout-2", "muted"],
-  new_struct_hovered: ["layout-2", "brand"],
-  new_struct_selected: ["layout-2", "brand"],
-  new_struct_selected_hovered: ["layout-2", "brand"],
+  new_struct_hovered: ["layout-2", "accent"],
+  new_struct_selected: ["layout-2", "accent"],
+  new_struct_selected_hovered: ["layout-2", "accent"],
   normalize: ["wand", "muted"],
   pause: ["player-pause", "muted"],
-  php_sym: ["code-circle-2", "cobalt"],
+  php_sym: ["code-circle-2", "accent"],
   play: ["player-play", "muted"],
   s_asc: ["caret-up", "muted"],
   s_asci: ["typeface", "muted"],
@@ -150,12 +150,12 @@ const classes = {
   s_cancel2: ["circle-x", "subtle"],
   s_cog: ["settings", "muted"],
   s_collapseall: ["square-minus", "muted"],
-  s_db: ["database", "brand"],
+  s_db: ["database", "mysql"],
   s_desc: ["caret-down", "muted"],
   s_error: ["alert-circle", "danger"],
   s_fulltext: ["arrow-autofit-width", "muted"],
   s_host: ["server", "muted"],
-  s_info: ["info-circle", "cobalt"],
+  s_info: ["info-circle", "accent"],
   s_lang: ["message-language", "muted"],
   s_link: ["link", "muted"],
   s_lock: ["lock", "muted"],
@@ -173,7 +173,7 @@ const classes = {
   s_status: ["dashboard", "muted"],
   s_success: ["circle-check", "success"],
   s_sync: ["cloud-data-connection", "muted"],
-  s_tbl: ["table", "cobalt"],
+  s_tbl: ["table", "accent"],
   s_theme: ["palette", "muted"],
   s_top: ["square-rounded-arrow-up", "muted"],
   s_unlink: ["link", "danger"],
@@ -197,8 +197,8 @@ const sizes = { b_sdb: [10, 10], item: [9, 9], more: [13, 16], s_really: [11, 11
 const files = {
   "arrow_ltr.png": ["arrow-badge-up", "subtle"],
   "arrow_rtl.png": ["arrow-badge-up", "subtle"],
-  "col_pointer.png": ["caret-down", "brand"],
-  "col_pointer_ver.png": ["caret-right", "brand"],
+  "col_pointer.png": ["caret-down", "accent"],
+  "col_pointer_ver.png": ["caret-right", "accent"],
   "east-mini.png": ["caret-right", "muted"],
   "west-mini.png": ["caret-left", "muted"],
   "north-mini.png": ["caret-up", "muted"],
@@ -221,11 +221,11 @@ const files = {
   "designer/def.png": ["star", "warning"],
   "designer/display_field.png": ["label", "muted"],
   "designer/downarrow1.png": ["caret-down", "muted"],
-  "designer/downarrow2.png": ["caret-down", "brand"],
+  "designer/downarrow2.png": ["caret-down", "accent"],
   "designer/downarrow2_m.png": ["caret-down", "muted"],
   "designer/uparrow2_m.png": ["caret-up", "muted"],
   "designer/rightarrow1.png": ["caret-right", "muted"],
-  "designer/rightarrow2.png": ["caret-right", "brand"],
+  "designer/rightarrow2.png": ["caret-right", "accent"],
   "designer/exec.png": ["player-play", "success"],
   "designer/exec_small.png": ["player-play", "success"],
   "designer/exitFullscreen.png": ["zoom-out-area", "muted"],
@@ -236,7 +236,7 @@ const files = {
   "designer/minus.png": ["square-minus", "muted"],
   "designer/plus.png": ["square-plus", "muted"],
   "designer/other_table.png": ["table", "muted"],
-  "designer/table.png": ["table", "cobalt"],
+  "designer/table.png": ["table", "accent"],
   "designer/page_add.png": ["file-plus", "success"],
   "designer/page_delete.png": ["file-x", "danger"],
   "designer/page_edit.png": ["file-pencil", "muted"],
@@ -434,16 +434,13 @@ const classFiles = {
 for (const [file, cls] of Object.entries(classFiles)) files[file] = classes[cls].slice(0, 2);
 
 function svgFile(name, tone) {
-  const [, light, dark] = tones[tone];
   const d = paths(resolve(name)).map((p) => `<path d="${p}"/>`).join("");
   return `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24">`
-    + `<style>path{fill:${light}}@media (prefers-color-scheme:dark){path{fill:${dark}}}</style>${d}</svg>\n`;
+    + `<g fill="${tones[tone][1]}">${d}</g></svg>\n`;
 }
 
 function pngFile(name, tone, width, height) {
-  // Raster files cannot follow the colour scheme: use the dark-mode tone,
-  // which keeps enough contrast on both grounds, at the original pixel size.
-  const colour = tone === "muted" ? tones.subtle[1] : tones[tone][2];
+  const colour = tones[tone][1];
   const size = Math.min(width, height, 16);
   const scale = size / 24;
   const d = paths(resolve(name)).map((p) => `<path d="${p}"/>`).join("");
@@ -469,7 +466,7 @@ for (const [file, [name, tone]] of Object.entries(files)) {
 }
 
 // 2. Mask sources.
-// jQuery UI glyphs in _feasibly.scss also mask with these.
+// jQuery UI glyphs in tailwind/components.css also mask with these.
 const used = new Set([...Object.values(classes).map(([name]) => resolve(name)), "x", "check"]);
 const maskDir = path.join(imgDir, "tabler");
 fs.rmSync(maskDir, { recursive: true, force: true });
@@ -478,7 +475,7 @@ for (const name of [...used].sort()) fs.writeFileSync(path.join(maskDir, `${name
 
 // 3. Icon classes.
 const byTone = {};
-let scss = `// Generated by tools/icons.mjs from Tabler filled icons: do not edit.
+let css = `/* Generated by tools/icons.mjs from Tabler filled icons: do not edit. */
 
 .icon {
   display: inline-block;
@@ -498,7 +495,7 @@ a:hover > .icon,
 button:hover > .icon,
 .nav-link:hover > .icon,
 .nav-item.active .icon {
-  background-color: var(--fs-brand);
+  background-color: var(--color-fg);
 }
 
 .icon_fulltext {
@@ -513,17 +510,17 @@ button:hover > .icon,
 `;
 for (const [cls, [name, tone, state]] of Object.entries(classes)) {
   const size = sizes[cls];
-  scss += `\n.ic_${cls} {\n  mask-image: url("../img/tabler/${resolve(name)}.svg");\n`;
-  if (size) scss += `  width: ${size[0]}px;\n  height: ${size[1]}px;\n  mask-size: contain;\n`;
-  if (state === "disabled") scss += "  opacity: 0.35;\n";
-  scss += "}\n";
+  css += `\n.ic_${cls} {\n  mask-image: url("../img/tabler/${resolve(name)}.svg");\n`;
+  if (size) css += `  width: ${size[0]}px;\n  height: ${size[1]}px;\n  mask-size: contain;\n`;
+  if (state === "disabled") css += "  opacity: 0.35;\n";
+  css += "}\n";
   if (tone !== "muted") (byTone[tone] ??= []).push(cls);
 }
 // Tinted icons keep their meaning on hover: the doubled class outranks the
 // hover rule above.
 for (const [tone, list] of Object.entries(byTone)) {
-  scss += `\n${list.map((cls) => `.icon.ic_${cls}.ic_${cls}`).join(",\n")} {\n  background-color: ${tones[tone][0]};\n}\n`;
+  css += `\n${list.map((cls) => `.icon.ic_${cls}.ic_${cls}`).join(",\n")} {\n  background-color: ${tones[tone][0]};\n}\n`;
 }
-fs.writeFileSync(path.join(root, "scss/_icons.scss"), scss);
+fs.writeFileSync(path.join(root, "tailwind/base/icons.css"), css);
 
 console.log(`${Object.keys(classes).length} classes, ${used.size} masks, ${Object.keys(files).length} files`);
