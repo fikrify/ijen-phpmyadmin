@@ -1817,24 +1817,34 @@ form[name="displayOptionsForm"] > .mb-3:has(> [data-bs-toggle="collapse"]) {
 }
 
 /* Table and database Structure: the Print / Move columns / Normalize /
-   Data dictionary links under the grid as a ghost toolbar, and the
-   Add-columns row as a field row. */
+   Data dictionary links under the grid, and the Monitor's and Processes'
+   `.tabLinks` row, as a row of filled 30px keys, as the other secondary
+   buttons; Structure's Add-columns row as a field row. The link and the
+   `.btn-link` Print button differ in border and line height, so the box
+   is set outright. `.tabLinks` is a Bootstrap `.row`: no gutters. */
 #structure-action-links,
-#page_content p:has(> .jsPrintButton) {
-  @apply mb-2 flex flex-wrap items-center gap-1;
+#page_content p:has(> .jsPrintButton),
+#page_content .tabLinks {
+  @apply mx-0 mt-4 mb-3 flex flex-wrap items-center gap-1.5;
 
   > :is(a, button) {
-    @apply inline-flex h-7 items-center rounded-md text-ui font-medium text-fg-2 no-underline;
+    @apply m-0 inline-flex h-[30px] w-auto items-center gap-1.5 rounded-md border-0 bg-field text-ui leading-none font-medium text-fg no-underline;
 
-    padding: 0 8px !important;
-    transition: background-color 0.14s var(--ease-out), color 0.14s var(--ease-out), scale 0.14s var(--ease-out);
+    padding: 0 10px !important;
+    transition: background-color 0.14s var(--ease-out), scale 0.14s var(--ease-out);
 
     &:hover {
-      @apply bg-hover text-fg;
+      @apply bg-field-hover text-fg;
     }
 
     &:active {
       scale: 0.97;
+    }
+
+    &:focus-visible {
+      @apply outline-none;
+
+      box-shadow: var(--shadow-focus);
     }
 
     .text-nowrap {
@@ -1844,8 +1854,33 @@ form[name="displayOptionsForm"] > .mb-3:has(> [data-bs-toggle="collapse"]) {
     .icon {
       @apply m-0;
 
-      background-color: var(--color-fg-3) !important;
+      background-color: var(--color-fg-2) !important;
+      transition: background-color 0.14s var(--ease-out);
     }
+
+    &:hover .icon {
+      background-color: var(--color-fg) !important;
+    }
+  }
+}
+
+/* The Monitor's and Processes' toolbar sits 16px under the status pills
+   and over the chart grid. Its "Done dragging" key is `.hide` until
+   monitor.js shows it with an inline `display: inline`. */
+#page_content .tabLinks {
+  @apply mt-0 mb-4;
+
+  > .hide {
+    display: none;
+  }
+
+  > [style*="display: inline"] {
+    display: inline-flex !important;
+  }
+
+  /* Processes' refresh rate, a labelled field before its key. */
+  > label {
+    @apply m-0 mr-1.5 flex w-auto items-center gap-2 px-0 text-ui text-fg-2;
   }
 }
 

@@ -623,20 +623,6 @@ table#chartGrid {
   }
 }
 
-div.tabLinks {
-  float: left;
-  padding: 5px 0;
-
-  a,
-  label {
-    margin-right: 7px;
-  }
-
-  .icon {
-    margin: -0.2em 0.3em 0 0;
-  }
-}
-
 .popupContent {
   display: none;
   position: absolute;
@@ -983,10 +969,6 @@ select.invalid_value,
   opacity: 1;
   z-index: 1000;
   overflow: hidden;
-}
-
-#structure-action-links a {
-  margin-right: 1em;
 }
 
 #addColumns input[type=radio] {
