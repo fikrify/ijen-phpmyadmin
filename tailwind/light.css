@@ -164,6 +164,18 @@
     background-color: var(--color-field-hover);
   }
 
+  /* Links keep 4.5:1 on every wash. */
+  .alert {
+    --alert-ground: var(--color-card);
+    --bs-link-color-rgb: 8, 94, 174;
+    --bs-link-hover-color-rgb: 8, 94, 174;
+  }
+
+  /* Without an edge, white on near-white needs a tighter shadow. */
+  #page_content .ajax_notification {
+    box-shadow: 0 1px 3px #00000024, 0 10px 28px -8px #00000038;
+  }
+
   #color_mode_toggle > .icon {
     mask-image: url("../img/tabler/moon.svg");
   }

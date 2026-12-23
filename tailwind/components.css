@@ -1671,19 +1671,23 @@ textarea.sql {
   @apply font-mono;
 }
 
-/* Status: cards tinted and edged in the colour of their purpose, behind one
-   glyph. Only some of phpMyAdmin's messages bring a glyph, so it is drawn here
-   and theirs hidden; long messages wrap beside it. */
-
+/* Status: a wash in the colour of its purpose, behind one glyph and without an
+   edge. In dark mode it is translucent, so it lifts off the page, cards and
+   modals alike; light mode mixes it into white, as grey would muddy it. The
+   transparent border shows only in forced colours. Only some of phpMyAdmin's
+   messages bring a glyph, so it is drawn here and theirs hidden; long messages
+   wrap beside it. */
 .alert {
   --tone: var(--color-fg-3);
   --glyph: url("../img/tabler/info-circle.svg");
   --bs-alert-color: var(--color-fg);
-  --bs-alert-bg: color-mix(in srgb, var(--tone) 7%, var(--color-card));
-  --bs-alert-border-color: color-mix(in srgb, var(--tone) 22%, transparent);
+  --bs-alert-bg: color-mix(in srgb, var(--tone) 11%, var(--alert-ground, transparent));
+  --bs-alert-border-color: transparent;
   --bs-alert-link-color: var(--color-blue-text);
 
   @apply block ps-[38px] text-ui;
+
+  text-wrap: pretty;
 
   &::before {
     @apply absolute start-3.5 size-4;
@@ -1743,13 +1747,16 @@ textarea.sql {
   }
 
   > h1 {
-    @apply flex items-center gap-2 font-sans text-body font-semibold tracking-normal text-red;
+    @apply flex items-center gap-2 font-sans text-body font-semibold tracking-normal;
+
+    /* Plain red drops below 4.5:1 on light mode's wash. */
+    color: color-mix(in srgb, var(--color-red) 82%, var(--color-fg));
 
     &::before {
       @apply size-4 shrink-0;
 
       content: "";
-      background: currentColor;
+      background: var(--tone);
       mask: var(--glyph) center / contain no-repeat;
     }
   }
@@ -3437,13 +3444,25 @@ form[name="displayOptionsForm"] > .mb-3:has(> [data-bs-toggle="collapse"]) {
 
 /* Toasts take the colour of their purpose, as the page alerts do: blue
    while loading or informing, green on success, yellow on warning, red on
-   error. The tint is mixed into the popover so the pill stays opaque over
-   the page. */
+   error. A fainter tint on a raised, opaque surface tells the pill from an
+   alert of its colour under it. "Loading" shows on every click and so appears
+   at once; a result eases in, and gives when pressed to dismiss it. */
 #page_content .ajax_notification {
   --toast: var(--color-blue);
 
-  border-color: color-mix(in srgb, var(--toast) 40%, transparent);
-  background-color: color-mix(in srgb, var(--toast) 14%, var(--color-popover));
+  @apply border-transparent;
+
+  background-color: color-mix(in srgb, var(--toast) 7%, var(--color-tab));
+
+  &.dismissable {
+    transform-origin: top;
+    transition: scale 0.14s var(--ease-out);
+    animation: cx-pop 150ms var(--ease-out) backwards;
+
+    &:active {
+      scale: 0.97;
+    }
+  }
 
   &:has(> .alert-success) {
     --toast: var(--color-green);
@@ -4156,7 +4175,7 @@ body#loginform {
 }
 
 /* Motion: only occasional surfaces move. Modals scale up from 0.96 at the
-   centre, menus and popovers from 0.97 at their trigger's edge; page
+   centre, menus, popovers and result toasts from 0.97 at their near edge; page
    content, alerts and row hovers appear instantly. jQuery UI dialogs only
    fade: jQuery UI measures them as they open, and a scale would place them
    off centre. Reduced motion keeps only the fades. */
@@ -4202,10 +4221,12 @@ body#loginform {
   .pma_quick_warp .drop_list:hover ul,
   .popupContent,
   .cList,
-  .ui-tooltip.tooltip {
+  .ui-tooltip.tooltip,
+  #page_content .ajax_notification.dismissable {
     animation-name: cx-fade;
   }
 
+  #page_content .ajax_notification.dismissable:active,
   .btn:active,
   .btn.active,
   button.mult_submit:active {
