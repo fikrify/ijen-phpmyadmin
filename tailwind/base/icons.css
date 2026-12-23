@@ -520,7 +520,7 @@ button:hover > .icon,
 }
 
 .ic_s_fulltext {
-  mask-image: url("../img/tabler/arrow-autofit-width.svg");
+  mask-image: url("../img/tabler/article.svg");
 }
 
 .ic_s_host {
@@ -556,7 +556,7 @@ button:hover > .icon,
 }
 
 .ic_s_partialtext {
-  mask-image: url("../img/tabler/arrow-autofit-content.svg");
+  mask-image: url("../img/tabler/align-box-left-middle.svg");
 }
 
 .ic_s_passwd {

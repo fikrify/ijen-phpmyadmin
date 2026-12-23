@@ -67,6 +67,8 @@
   --color-shadow-lg: #0000001f;
 
   --color-track: #e9e9ec;
+  --color-track-popover: #e9e9ec;
+  --color-track-panel: #e9e9ec;
   --color-switch: #b4b4b9;
   --color-switch-thumb: #fff;
   --color-switch-thumb-hover: #fff;
@@ -177,7 +179,7 @@
 
   /* Image files carry the dark tones; darken them for white grounds. The
      designer links its field icons from pmahomme and icons.css swaps them. */
-  img:is([src*="/ijen/img/"], [src*="/img/designer/"]):not(#imLogo, #imgpmalogo, [src$="ajax_clock_small.gif"]) {
+  img:is([src*="/ijen/img/"], [src*="/img/designer/"]):not(#imLogo, #imgpmalogo, [src$="ajax_clock_small.gif"], [src$="/s_fulltext.png"], [src$="/s_partialtext.png"]) {
     filter: brightness(0.6);
   }
 }

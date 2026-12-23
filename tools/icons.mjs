@@ -156,7 +156,7 @@ const classes = {
   s_db: ["database", "mysql"],
   s_desc: ["caret-down", "muted"],
   s_error: ["alert-circle", "danger"],
-  s_fulltext: ["arrow-autofit-width", "muted"],
+  s_fulltext: ["article", "muted"],
   s_host: ["server", "muted"],
   s_info: ["info-circle", "accent"],
   s_lang: ["message-language", "muted"],
@@ -165,7 +165,7 @@ const classes = {
   s_loggoff: ["logout", "muted"],
   s_notice: ["info-square-rounded", "warning"],
   s_okay: ["circle-check", "success"],
-  s_partialtext: ["arrow-autofit-content", "muted"],
+  s_partialtext: ["align-box-left-middle", "muted"],
   s_passwd: ["lock-square-rounded", "muted"],
   s_process: ["settings-automation", "muted"],
   s_really: ["alert-octagon", "danger"],
@@ -475,9 +475,10 @@ for (const [file, [name, tone]] of Object.entries(files)) {
 }
 
 // 2. Mask sources.
-// jQuery UI, the designer's card toggle, the sidebar toggle, Copy to
-// clipboard, Binary log and the colour mode toggle (sun, moon) also use masks.
-const used = new Set([...Object.values(classes).map(([name]) => name), "x", "check", "chevron-down", "layout-sidebar", "copy", "align-box-left-top", "sun", "moon"]);
+// jQuery UI (arrow-autofit-content is its resize grip), the designer's card
+// toggle, the sidebar toggle, Copy to clipboard, Binary log and the colour mode
+// toggle (sun, moon) also use masks.
+const used = new Set([...Object.values(classes).map(([name]) => name), "x", "check", "arrow-autofit-content", "chevron-down", "layout-sidebar", "copy", "align-box-left-top", "sun", "moon"]);
 const maskDir = path.join(imgDir, "tabler");
 fs.rmSync(maskDir, { recursive: true, force: true });
 fs.mkdirSync(maskDir);

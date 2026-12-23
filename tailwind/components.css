@@ -2111,10 +2111,7 @@ button.mult_submit[value="copy"] .icon.ic_b_insrow {
 
 /* Binary log: the grid's first header row holds the page arrows and the
    full/truncated queries toggle, split by raw " - " text that
-   `font-size: 0` drops. Each is a 28px key on one centre line. The toggle's
-   image is a 50x19 raster with the glyph in its middle; its own pixels are
-   pushed out of the box and the Tabler glyph drawn as a mask in their
-   place, so the alt text stays. */
+   `font-size: 0` drops. Each is a 28px key on one centre line. */
 #binlogTable > thead > tr:first-child > td {
   @apply py-1.5;
 
@@ -2129,18 +2126,30 @@ button.mult_submit[value="copy"] .icon.ic_b_insrow {
       @apply bg-hover text-fg;
     }
   }
+}
 
-  img {
-    @apply size-4;
+/* The full and partial texts toggles of results and the binary log. Each
+   image is a 50x19 raster with the glyph in its middle; its own pixels are
+   pushed out of the box and the Tabler glyph drawn as a mask in their
+   place, so the alt text stays. */
+img:is([src$="/s_fulltext.png"], [src$="/s_partialtext.png"]) {
+  @apply size-4;
 
-    object-position: 100px 0;
-    background: currentColor;
-    mask: url("../img/tabler/arrow-autofit-width.svg") center / contain no-repeat;
-  }
+  object-position: 100px 0;
+  background: currentColor;
+  mask: url("../img/tabler/article.svg") center / contain no-repeat;
+}
 
-  img[src$="s_partialtext.png"] {
-    mask-image: url("../img/tabler/arrow-autofit-content.svg");
-  }
+img[src$="/s_partialtext.png"] {
+  mask-image: url("../img/tabler/align-box-left-middle.svg");
+}
+
+/* In results it is a 28px key that keeps the header row's height, its glyph
+   in line with the checkboxes below. */
+.table_results th.column_action > a {
+  @apply -my-1.5 -ms-1.5 inline-flex size-7 items-center justify-center rounded-md align-middle hover:bg-hover;
+
+  transition: background-color 0.14s var(--ease-out), color 0.14s var(--ease-out);
 }
 
 /* Help marks trail the name they explain. */
@@ -3096,9 +3105,9 @@ div.sqlvalidate {
 }
 
 /* Tabs span the modal and share its width out between them, on a track in
-   the modal header's colour. */
+   the modal header's colour; light mode's is white, so its track stays grey. */
 :is(.modal-body, .ui-dialog-content) .nav-tabs {
-  @apply mb-3 flex w-full bg-popover;
+  @apply mb-3 flex w-full bg-track-popover;
 
   > .nav-item {
     @apply flex-auto;
@@ -3469,7 +3478,7 @@ a.ui-button:active,
 
   /* These dialogs' header is darker than other modals': their tabs follow. */
   .nav-tabs {
-    @apply bg-panel;
+    @apply bg-track-panel;
   }
 
   > .ui-dialog-titlebar {

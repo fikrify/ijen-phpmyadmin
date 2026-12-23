@@ -103,6 +103,8 @@
 
   /* Roles that part ways in light mode */
   --color-track: #0a0a0a;
+  --color-track-popover: #171717;
+  --color-track-panel: #111;
   --color-switch: #333;
   --color-switch-thumb: #a6a6a6;
   --color-switch-thumb-hover: #fff;
