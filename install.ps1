@@ -1,11 +1,12 @@
-# Installs Feasibly into phpMyAdmin on Windows, or restores it after an upgrade:
+# Installs the Ijen theme into phpMyAdmin on Windows, or restores it after an
+# upgrade:
 #
-#   irm https://raw.githubusercontent.com/fikrify/feasibly-phpmyadmin/main/install.ps1 | iex
+#   irm https://raw.githubusercontent.com/fikrify/ijen-phpmyadmin/main/install.ps1 | iex
 #
 # Looks for XAMPP in C:\xampp. Pass phpMyAdmin's directory if it is somewhere
 # else:
 #
-#   & ([scriptblock]::Create((irm https://raw.githubusercontent.com/fikrify/feasibly-phpmyadmin/main/install.ps1))) D:\xampp\phpMyAdmin
+#   & ([scriptblock]::Create((irm https://raw.githubusercontent.com/fikrify/ijen-phpmyadmin/main/install.ps1))) D:\xampp\phpMyAdmin
 #
 # Safe to run again: a theme that is already there is left as it is. install.sh
 # does the same on macOS and Linux; keep the two in step.
@@ -21,7 +22,7 @@ param([string]$PhpMyAdmin = 'C:\xampp\phpMyAdmin')
     }
 
     $pma = (Resolve-Path -LiteralPath $PhpMyAdmin).ProviderPath
-    $theme = Join-Path $pma 'themes\feasibly'
+    $theme = Join-Path $pma 'themes\ijen'
     $header = Join-Path $pma 'templates\header.twig'
 
     if (Test-Path -LiteralPath $theme) {
@@ -31,7 +32,7 @@ param([string]$PhpMyAdmin = 'C:\xampp\phpMyAdmin')
             throw 'Git not found: install it from https://git-scm.com/downloads, then open a new PowerShell window'
         }
 
-        git clone https://github.com/fikrify/feasibly-phpmyadmin.git $theme
+        git clone https://github.com/fikrify/ijen-phpmyadmin.git $theme
         if ($LASTEXITCODE -ne 0) {
             throw "Cannot clone the theme into $theme"
         }
@@ -51,7 +52,7 @@ param([string]$PhpMyAdmin = 'C:\xampp\phpMyAdmin')
     }
 
     $script = @'
-  {% if theme_path ends with '/feasibly' %}<script src="{{ theme_path }}/js/color-mode.js?{{ version }}"></script>{% endif %}
+  {% if theme_path ends with '/ijen' %}<script src="{{ theme_path }}/js/color-mode.js?{{ version }}"></script>{% endif %}
 '@
     $newline = if ($html.Contains("`r`n")) { "`r`n" } else { "`n" }
     $lineStart = $html.LastIndexOf("`n", $link) + 1

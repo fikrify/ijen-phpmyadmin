@@ -1,4 +1,4 @@
-# Feasibly
+# Ijen phpMyAdmin
 
 A theme for phpMyAdmin 5.2 with a dark and a light mode. A button in the top
 toolbar switches between them, and your browser remembers the choice.
@@ -16,7 +16,7 @@ You need [Git](https://git-scm.com/downloads).
 ### macOS and Linux
 
 ```sh
-curl -fsSL https://raw.githubusercontent.com/fikrify/feasibly-phpmyadmin/main/install.sh | sh
+curl -fsSL https://raw.githubusercontent.com/fikrify/ijen-phpmyadmin/main/install.sh | sh
 ```
 
 The script finds phpMyAdmin in these places:
@@ -30,7 +30,7 @@ The script finds phpMyAdmin in these places:
 If phpMyAdmin is somewhere else, or you have more than one, add its directory:
 
 ```sh
-curl -fsSL https://raw.githubusercontent.com/fikrify/feasibly-phpmyadmin/main/install.sh | sh -s /path/to/phpmyadmin
+curl -fsSL https://raw.githubusercontent.com/fikrify/ijen-phpmyadmin/main/install.sh | sh -s /path/to/phpmyadmin
 ```
 
 If you see "Permission denied", use `sudo sh` in place of `sh`.
@@ -40,46 +40,46 @@ If you see "Permission denied", use `sudo sh` in place of `sh`.
 In PowerShell:
 
 ```powershell
-irm https://raw.githubusercontent.com/fikrify/feasibly-phpmyadmin/main/install.ps1 | iex
+irm https://raw.githubusercontent.com/fikrify/ijen-phpmyadmin/main/install.ps1 | iex
 ```
 
 The script looks for XAMPP's phpMyAdmin in `C:\xampp\phpMyAdmin`. If it is
 somewhere else, add its directory:
 
 ```powershell
-& ([scriptblock]::Create((irm https://raw.githubusercontent.com/fikrify/feasibly-phpmyadmin/main/install.ps1))) D:\xampp\phpMyAdmin
+& ([scriptblock]::Create((irm https://raw.githubusercontent.com/fikrify/ijen-phpmyadmin/main/install.ps1))) D:\xampp\phpMyAdmin
 ```
 
 If access is denied, open PowerShell as an administrator.
 
 ### Choose the theme
 
-Open phpMyAdmin and choose **Feasibly** under **Appearance settings** on
+Open phpMyAdmin and choose **Ijen phpMyAdmin** under **Appearance settings** on
 the home page. To make it the default for everyone, add this to
 `config.inc.php`:
 
 ```php
-$cfg['ThemeDefault'] = 'feasibly';
+$cfg['ThemeDefault'] = 'ijen';
 ```
 
 ### By hand
 
-1. Clone this repository into phpMyAdmin's `themes` directory as `feasibly`:
+1. Clone this repository into phpMyAdmin's `themes` directory as `ijen`:
 
    ```sh
-   git clone https://github.com/fikrify/feasibly-phpmyadmin.git themes/feasibly
+   git clone https://github.com/fikrify/ijen-phpmyadmin.git themes/ijen
    ```
 
 2. In phpMyAdmin's `templates/header.twig`, add this line above the one that
    links `jquery-ui.css`. Without it the theme works, but stays dark:
 
    ```twig
-   {% if theme_path ends with '/feasibly' %}<script src="{{ theme_path }}/js/color-mode.js?{{ version }}"></script>{% endif %}
+   {% if theme_path ends with '/ijen' %}<script src="{{ theme_path }}/js/color-mode.js?{{ version }}"></script>{% endif %}
    ```
 
 ## Update
 
-Run `git pull` in `themes/feasibly`, the way you installed it: with `sudo`, or
+Run `git pull` in `themes/ijen`, the way you installed it: with `sudo`, or
 as an administrator, if you needed that. Then
 reload phpMyAdmin with <kbd>Ctrl</kbd>/<kbd>Cmd</kbd> + <kbd>Shift</kbd> +
 <kbd>R</kbd>.
@@ -101,6 +101,6 @@ edit `css/` or `tailwind/base/icons.css` by hand.
 
 ## License
 
-Feasibly is licensed under the [GNU General Public License v2.0](LICENSE), as
+Ijen phpMyAdmin is licensed under the [GNU General Public License v2.0](LICENSE), as
 phpMyAdmin is. The fonts, icons and libraries it includes keep their own
 licenses, listed in [THIRD-PARTY-LICENSES](THIRD-PARTY-LICENSES).

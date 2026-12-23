@@ -1,4 +1,4 @@
-// Generates the Feasibly icon set from Tabler, preferring filled glyphs.
+// Generates the Ijen icon set from Tabler, preferring filled glyphs.
 //
 // - tailwind/base/icons.css: every phpMyAdmin `.ic_*` icon class as a CSS mask, so
 //   icons take their colour from the theme tokens in light and dark mode.

@@ -177,7 +177,7 @@
 
   /* Image files carry the dark tones; darken them for white grounds. The
      designer links its field icons from pmahomme and icons.css swaps them. */
-  img:is([src*="/feasibly/img/"], [src*="/img/designer/"]):not(#imLogo, #imgpmalogo, [src$="ajax_clock_small.gif"]) {
+  img:is([src*="/ijen/img/"], [src*="/img/designer/"]):not(#imLogo, #imgpmalogo, [src$="ajax_clock_small.gif"]) {
     filter: brightness(0.6);
   }
 }

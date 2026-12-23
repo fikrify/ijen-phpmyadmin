@@ -1,7 +1,7 @@
 #!/bin/sh
-# Installs Feasibly into phpMyAdmin, or restores it after an upgrade:
+# Installs the Ijen theme into phpMyAdmin, or restores it after an upgrade:
 #
-#   curl -fsSL https://raw.githubusercontent.com/fikrify/feasibly-phpmyadmin/main/install.sh | sh
+#   curl -fsSL https://raw.githubusercontent.com/fikrify/ijen-phpmyadmin/main/install.sh | sh
 #
 # Finds phpMyAdmin from Homebrew or XAMPP. Pass its directory if it is
 # somewhere else:
@@ -32,7 +32,7 @@ if [ $# -eq 0 ]; then
 fi
 
 pma=$1
-theme="$pma/themes/feasibly"
+theme="$pma/themes/ijen"
 header="$pma/templates/header.twig"
 
 if [ ! -f "$header" ]; then
@@ -43,7 +43,7 @@ fi
 if [ -e "$theme" ]; then
   echo "Theme already in $theme"
 else
-  git clone https://github.com/fikrify/feasibly-phpmyadmin.git "$theme"
+  git clone https://github.com/fikrify/ijen-phpmyadmin.git "$theme"
 fi
 
 # A theme can only ship CSS, so phpMyAdmin's page header has to load the script
@@ -61,7 +61,7 @@ fi
 patched=$(mktemp)
 trap 'rm -f "$patched"' EXIT
 script=$(cat <<'TWIG'
-  {% if theme_path ends with '/feasibly' %}<script src="{{ theme_path }}/js/color-mode.js?{{ version }}"></script>{% endif %}
+  {% if theme_path ends with '/ijen' %}<script src="{{ theme_path }}/js/color-mode.js?{{ version }}"></script>{% endif %}
 TWIG
 )
 script=$script awk '/\/jquery\/jquery-ui\.css/ && !done { print ENVIRON["script"]; done = 1 } { print }' "$header" > "$patched"
