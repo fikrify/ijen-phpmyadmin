@@ -107,14 +107,10 @@ const classes = {
   centralColumns_add: ["table-column", "success"],
   centralColumns_delete: ["table-column", "danger"],
   console: ["terminal-2", "muted"],
-  database: ["database", "mysql"],
   db_drop: ["database", "danger"],
   eye: ["eye", "muted"],
   eye_grey: ["eye", "subtle"],
   hide: ["eyeglass", "subtle"],
-  item: ["point", "subtle"],
-  lightbulb: ["bulb", "warning"],
-  more: ["dots", "muted"],
   normalize: ["wand", "muted"],
   pause: ["player-pause", "muted"],
   play: ["player-play", "muted"],
@@ -156,9 +152,6 @@ const classes = {
 // Disabled twins (`bd_*`) reuse their base glyph at reduced opacity.
 const disabled = ["browse", "drop", "edit", "empty", "export", "ftext", "index", "nextpage", "primary", "select", "spatial", "unique"];
 for (const name of disabled) classes[`bd_${name}`] = [...classes[`b_${name}`], "disabled"];
-
-// Sizes the original sheet gave a few icons.
-const sizes = { item: [9, 9], more: [13, 16] };
 
 // Image files phpMyAdmin references by path (templates and JS) => [Tabler
 // filled icon, tone].
@@ -259,10 +252,6 @@ function pngSize(file) {
 let designerCss = "";
 for (const [file, [name, tone]] of Object.entries(files)) {
   const target = path.join(imgDir, file);
-  if (file.endsWith(".svg")) {
-    fs.writeFileSync(target, svgFile(name, tone));
-    continue;
-  }
   const [w, h] = pngSize(target);
   fs.writeFileSync(target, pngFile(name, tone, w, h));
   if (file.startsWith("designer/")) {
@@ -314,9 +303,7 @@ button:hover > .icon,
 }
 `;
 for (const [cls, [name, tone, state]] of Object.entries(classes)) {
-  const size = sizes[cls];
   css += `\n.ic_${cls} {\n  mask-image: url("../img/tabler/${name}.svg");\n`;
-  if (size) css += `  width: ${size[0]}px;\n  height: ${size[1]}px;\n  mask-size: contain;\n`;
   if (state === "disabled") css += "  opacity: 0.35;\n";
   css += "}\n";
   if (tone !== "muted") (byTone[tone] ??= []).push(cls);

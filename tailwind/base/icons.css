@@ -314,10 +314,6 @@ button:hover > .icon,
   mask-image: url("../img/tabler/terminal-2.svg");
 }
 
-.ic_database {
-  mask-image: url("../img/tabler/database.svg");
-}
-
 .ic_db_drop {
   mask-image: url("../img/tabler/database.svg");
 }
@@ -332,24 +328,6 @@ button:hover > .icon,
 
 .ic_hide {
   mask-image: url("../img/tabler/eyeglass.svg");
-}
-
-.ic_item {
-  mask-image: url("../img/tabler/point.svg");
-  width: 9px;
-  height: 9px;
-  mask-size: contain;
-}
-
-.ic_lightbulb {
-  mask-image: url("../img/tabler/bulb.svg");
-}
-
-.ic_more {
-  mask-image: url("../img/tabler/dots.svg");
-  width: 13px;
-  height: 16px;
-  mask-size: contain;
 }
 
 .ic_normalize {
@@ -595,7 +573,6 @@ button:hover > .icon,
 
 .icon.ic_b_favorite.ic_b_favorite,
 .icon.ic_b_primary.ic_b_primary,
-.icon.ic_lightbulb.ic_lightbulb,
 .icon.ic_s_attention.ic_s_attention,
 .icon.ic_s_notice.ic_s_notice,
 .icon.ic_bd_primary.ic_bd_primary {
@@ -606,8 +583,7 @@ button:hover > .icon,
 .icon.ic_b_no_favorite.ic_b_no_favorite,
 .icon.ic_b_plus.ic_b_plus,
 .icon.ic_eye_grey.ic_eye_grey,
-.icon.ic_hide.ic_hide,
-.icon.ic_item.ic_item {
+.icon.ic_hide.ic_hide {
   background-color: var(--color-fg-3);
 }
 
@@ -615,7 +591,6 @@ button:hover > .icon,
   background-color: var(--color-pink);
 }
 
-.icon.ic_database.ic_database,
 .icon.ic_s_db.ic_s_db {
   background-color: var(--color-brand-mysql);
 }
