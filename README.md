@@ -54,9 +54,8 @@ If access is denied, open PowerShell as an administrator.
 
 ### Choose the theme
 
-Open phpMyAdmin and choose **Ijen phpMyAdmin** under **Appearance settings** on
-the home page. To make it the default for everyone, add this to
-`config.inc.php`:
+Open phpMyAdmin and choose **Ijen** under **Appearance settings** on the home
+page. To make it the default for everyone, add this to `config.inc.php`:
 
 ```php
 $cfg['ThemeDefault'] = 'ijen';
