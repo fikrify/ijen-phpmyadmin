@@ -98,3 +98,9 @@ pnpm run build:css
 
 `pnpm run build:icons` redraws the icons in `img/` from Tabler Icons. Do not
 edit `css/` or `tailwind/base/icons.css` by hand.
+
+## License
+
+Feasibly is licensed under the [GNU General Public License v2.0](LICENSE), as
+phpMyAdmin is. The fonts, icons and libraries it includes keep their own
+licenses, listed in [THIRD-PARTY-LICENSES](THIRD-PARTY-LICENSES).
