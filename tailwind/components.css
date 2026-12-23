@@ -1,5 +1,5 @@
 /*
- * Ijen components on phpMyAdmin markup: a panel toolbar over a canvas of
+ * Ranu components on phpMyAdmin markup: a panel toolbar over a canvas of
  * bordered cards, filled borderless fields, a flat blue primary button with a
  * lit top edge, mono result grids with 28px rows and soft status pills.
  */
@@ -380,7 +380,7 @@ hr {
   @apply text-caption text-fg-3;
 }
 
-/* Toolbar: the breadcrumb is Ijen's 48px panel toolbar; the menu below
+/* Toolbar: the breadcrumb is Ranu's 48px panel toolbar; the menu below
    it is the row of open tabs on the canvas. */
 
 #floating_menubar {
@@ -1477,7 +1477,7 @@ input[type="radio"]:checked:not(.form-switch *) {
   background-size: auto;
 }
 
-/* Ijen fields have no steppers. */
+/* Ranu fields have no steppers. */
 input[type="number"] {
   appearance: textfield;
 }
@@ -4129,7 +4129,7 @@ form[action*="two-factor"] label.d-block:has(> input[type="radio"]) {
 }
 
 /* Login: one card centred on the canvas under the phpMyAdmin logo. Cards are
-   darker than the canvas they sit on, as elsewhere in Ijen. */
+   darker than the canvas they sit on, as elsewhere in Ranu. */
 
 body#loginform {
   @apply bg-canvas pt-16;

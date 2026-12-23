@@ -1,7 +1,7 @@
 {
-  "name": "phpmyadmin-theme-ijen",
+  "name": "phpmyadmin-theme-ranu",
   "version": "1.0.9",
-  "description": "Ijen theme for phpMyAdmin, dark and light",
+  "description": "Ranu theme for phpMyAdmin, dark and light",
   "private": true,
   "license": "GPL-2.0",
   "type": "module",

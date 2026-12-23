@@ -1,11 +1,11 @@
 /*
- * Bootstrap 5.3 from its precompiled build, themed for Ijen.
+ * Bootstrap 5.3 from its precompiled build, themed for Ranu.
  *
  * The rules after the import restate the theme's Bootstrap settings over the
- * stock light build: Ijen's dark palette as the default colour mode
+ * stock light build: Ranu's dark palette as the default colour mode
  * (../light.css restates it for light), Inter at 14px with a 1.4 line height,
  * 8px radii, 30px buttons and filled, borderless 30px fields, 28px table
- * rows, and Ijen badges and alerts.
+ * rows, and Ranu badges and alerts.
  * Every runtime token lives in ../theme.css; ../components.css styles the
  * components on top of this.
  */

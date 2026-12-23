@@ -1,5 +1,5 @@
 /*
- * Light mode: Ijen's light theme over the dark tokens.
+ * Light mode: Ranu's light theme over the dark tokens.
  * js/color-mode.js sets `data-bs-theme="light"` on the page's root.
  */
 
@@ -177,7 +177,7 @@
 
   /* Image files carry the dark tones; darken them for white grounds. The
      designer links its field icons from pmahomme and icons.css swaps them. */
-  img:is([src*="/ijen/img/"], [src*="/img/designer/"]):not(#imLogo, #imgpmalogo, [src$="ajax_clock_small.gif"], [src$="/s_fulltext.png"], [src$="/s_partialtext.png"]) {
+  img:is([src*="/ranu/img/"], [src*="/img/designer/"]):not(#imLogo, #imgpmalogo, [src$="ajax_clock_small.gif"], [src$="/s_fulltext.png"], [src$="/s_partialtext.png"]) {
     filter: brightness(0.6);
   }
 }

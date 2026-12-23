@@ -2,7 +2,7 @@
 // mode applies before the first paint.
 (function () {
   const root = document.documentElement;
-  const storageKey = 'ijen-color-mode';
+  const storageKey = 'ranu-color-mode';
   const isLight = () => root.dataset.bsTheme === 'light';
 
   if (localStorage.getItem(storageKey) === 'light') {

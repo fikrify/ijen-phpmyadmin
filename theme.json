@@ -1,8 +1,8 @@
 {
-    "name": "Ijen",
+    "name": "Ranu",
     "version": "5.2",
-    "description": "Ijen look in dark and light, built with Tailwind CSS",
+    "description": "Ranu look in dark and light, built with Tailwind CSS",
     "author": "fikrifyanto",
-    "url": "https://github.com/fikrify/ijen-phpmyadmin",
+    "url": "https://github.com/fikrify/ranu-phpmyadmin",
     "supports": ["5.2"]
 }

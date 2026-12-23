@@ -1,4 +1,4 @@
-# Ijen phpMyAdmin
+# Ranu phpMyAdmin
 
 A theme for phpMyAdmin 5.2 with a dark and a light mode. A button in the top
 toolbar switches between them, and your browser remembers the choice.
@@ -16,7 +16,7 @@ You need [Git](https://git-scm.com/downloads).
 ### macOS and Linux
 
 ```sh
-curl -fsSL https://raw.githubusercontent.com/fikrify/ijen-phpmyadmin/main/install.sh | sh
+curl -fsSL https://raw.githubusercontent.com/fikrify/ranu-phpmyadmin/main/install.sh | sh
 ```
 
 The script finds phpMyAdmin in these places:
@@ -30,7 +30,7 @@ The script finds phpMyAdmin in these places:
 If phpMyAdmin is somewhere else, or you have more than one, add its directory:
 
 ```sh
-curl -fsSL https://raw.githubusercontent.com/fikrify/ijen-phpmyadmin/main/install.sh | sh -s /path/to/phpmyadmin
+curl -fsSL https://raw.githubusercontent.com/fikrify/ranu-phpmyadmin/main/install.sh | sh -s /path/to/phpmyadmin
 ```
 
 If you see "Permission denied", use `sudo sh` in place of `sh`.
@@ -40,46 +40,46 @@ If you see "Permission denied", use `sudo sh` in place of `sh`.
 In PowerShell:
 
 ```powershell
-irm https://raw.githubusercontent.com/fikrify/ijen-phpmyadmin/main/install.ps1 | iex
+irm https://raw.githubusercontent.com/fikrify/ranu-phpmyadmin/main/install.ps1 | iex
 ```
 
 The script looks for XAMPP's phpMyAdmin in `C:\xampp\phpMyAdmin`. If it is
 somewhere else, add its directory:
 
 ```powershell
-& ([scriptblock]::Create((irm https://raw.githubusercontent.com/fikrify/ijen-phpmyadmin/main/install.ps1))) D:\xampp\phpMyAdmin
+& ([scriptblock]::Create((irm https://raw.githubusercontent.com/fikrify/ranu-phpmyadmin/main/install.ps1))) D:\xampp\phpMyAdmin
 ```
 
 If access is denied, open PowerShell as an administrator.
 
 ### Choose the theme
 
-Open phpMyAdmin and choose **Ijen** under **Appearance settings** on the home
+Open phpMyAdmin and choose **Ranu** under **Appearance settings** on the home
 page. To make it the default for everyone, add this to `config.inc.php`:
 
 ```php
-$cfg['ThemeDefault'] = 'ijen';
+$cfg['ThemeDefault'] = 'ranu';
 ```
 
 ### By hand
 
-1. Clone this repository into phpMyAdmin's `themes` directory as `ijen`:
+1. Clone this repository into phpMyAdmin's `themes` directory as `ranu`:
 
    ```sh
-   git clone https://github.com/fikrify/ijen-phpmyadmin.git themes/ijen
+   git clone https://github.com/fikrify/ranu-phpmyadmin.git themes/ranu
    ```
 
 2. In phpMyAdmin's `templates/header.twig`, add this line above the one that
    links `jquery-ui.css`. Without it the theme works, but stays dark:
 
    ```twig
-   {% if theme_path ends with '/ijen' %}<script src="{{ theme_path }}/js/color-mode.js?{{ version }}"></script>{% endif %}
+   {% if theme_path ends with '/ranu' %}<script src="{{ theme_path }}/js/color-mode.js?{{ version }}"></script>{% endif %}
    ```
 
 ## Update
 
-Delete `themes/ijen` and run the install command again to get the latest
-release. If you cloned the theme by hand, run `git pull` in `themes/ijen`
+Delete `themes/ranu` and run the install command again to get the latest
+release. If you cloned the theme by hand, run `git pull` in `themes/ranu`
 instead; that follows `main`, which can be ahead of the latest release. Use
 `sudo`, or an administrator's PowerShell, if you needed it to install. Then
 reload phpMyAdmin with <kbd>Ctrl</kbd>/<kbd>Cmd</kbd> + <kbd>Shift</kbd> +
@@ -87,6 +87,10 @@ reload phpMyAdmin with <kbd>Ctrl</kbd>/<kbd>Cmd</kbd> + <kbd>Shift</kbd> +
 
 Upgrading phpMyAdmin itself can remove the theme. Run the install command again
 to bring it back.
+
+Ranu was called Ijen before. To move from Ijen, delete `themes/ijen`, run the
+install command, and choose **Ranu** in phpMyAdmin. If `config.inc.php` sets
+`ThemeDefault` to `ijen`, change it to `ranu`.
 
 ## Development
 
@@ -102,6 +106,6 @@ edit `css/` or `tailwind/base/icons.css` by hand.
 
 ## License
 
-Ijen phpMyAdmin is licensed under the [GNU General Public License v2.0](LICENSE), as
+Ranu phpMyAdmin is licensed under the [GNU General Public License v2.0](LICENSE), as
 phpMyAdmin is. The fonts, icons and libraries it includes keep their own
 licenses, listed in [THIRD-PARTY-LICENSES](THIRD-PARTY-LICENSES).
