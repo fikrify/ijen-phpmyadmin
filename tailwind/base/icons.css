@@ -35,7 +35,7 @@ button:hover > .icon,
 }
 
 .ic_b_browse {
-  mask-image: url("../img/tabler/eye-table.svg");
+  mask-image: url("../img/tabler/compass.svg");
 }
 
 .ic_b_calendar {
@@ -639,7 +639,7 @@ button:hover > .icon,
 }
 
 .ic_bd_browse {
-  mask-image: url("../img/tabler/eye-table.svg");
+  mask-image: url("../img/tabler/compass.svg");
   opacity: 0.35;
 }
 

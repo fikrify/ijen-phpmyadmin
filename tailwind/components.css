@@ -2058,6 +2058,20 @@ button.mult_submit[value="copy"] .icon.ic_b_insrow {
   background-color: var(--color-fg-2);
 }
 
+/* The sidebar draws a table with Structure's icon and its Tables group with
+   Browse's: both are tables. */
+#pma_navigation_tree .nav_node_table > .block.second .icon.ic_b_props,
+#pma_navigation_tree .tableContainer > .fst-italic > .block.second .icon.ic_b_browse {
+  mask-image: url("../img/tabler/table.svg");
+}
+
+/* Binary log borrows the table icon in its tab and its heading: a log has its
+   own. */
+#topmenu .nav-link[href*="/server/binlog"] .icon.ic_s_tbl,
+#page_content h2:has(+ form[action*="/server/binlog"]) .icon.ic_s_tbl {
+  mask-image: url("../img/tabler/align-box-left-top.svg");
+}
+
 /* Create table: the name and column count bar is a card above the grid,
    and the table options under the grid join its action bar. */
 #table_name_col_no {

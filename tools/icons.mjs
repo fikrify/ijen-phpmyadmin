@@ -37,7 +37,7 @@ const tones = {
 const classes = {
   asc_order: ["caret-up", "muted"],
   b_bookmark: ["bookmark", "accent"],
-  b_browse: ["eye-table", "muted"],
+  b_browse: ["compass", "muted"],
   b_calendar: ["calendar", "muted"],
   b_chart: ["chart-pie", "muted"],
   b_close: ["square-rounded-x", "muted"],
@@ -476,8 +476,8 @@ for (const [file, [name, tone]] of Object.entries(files)) {
 
 // 2. Mask sources.
 // jQuery UI, the designer's card toggle, the sidebar toggle, Copy to
-// clipboard and the colour mode toggle (sun, moon) also use masks.
-const used = new Set([...Object.values(classes).map(([name]) => name), "x", "check", "chevron-down", "layout-sidebar", "copy", "sun", "moon"]);
+// clipboard, Binary log and the colour mode toggle (sun, moon) also use masks.
+const used = new Set([...Object.values(classes).map(([name]) => name), "x", "check", "chevron-down", "layout-sidebar", "copy", "align-box-left-top", "sun", "moon"]);
 const maskDir = path.join(imgDir, "tabler");
 fs.rmSync(maskDir, { recursive: true, force: true });
 fs.mkdirSync(maskDir);
