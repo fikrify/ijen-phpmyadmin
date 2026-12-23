@@ -3477,7 +3477,7 @@ form[name="displayOptionsForm"] > .mb-3:has(> [data-bs-toggle="collapse"]) {
 
   /* A failed query */
   &:has(> h1) {
-    @apply items-stretch py-3;
+    @apply items-stretch py-[5px];
   }
 }
 
