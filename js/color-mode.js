@@ -42,4 +42,15 @@
     label();
     toolbar.append(toggle);
   });
+
+  // Designer: picking a table in the tables list scrolls the window to it, but
+  // in this theme the board scrolls instead. Here because phpMyAdmin's header
+  // loads no other script of the theme.
+  document.addEventListener('click', function (event) {
+    const name = event.target.closest('.designer_Tabs, .designer_Tabs2');
+    if (name) {
+      document.getElementById(name.getAttribute('designer_url_table_name'))
+        ?.scrollIntoView({ block: 'center', inline: 'center' });
+    }
+  });
 }());

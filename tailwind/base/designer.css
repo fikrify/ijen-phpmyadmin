@@ -7,24 +7,80 @@
 
 .content_fullscreen {
   position: relative;
-  overflow: auto;
+  overflow: hidden;
   background: var(--color-panel);
 }
 
-#canvas_outer {
-  position: relative;
-  width: 100%;
-  display: block;
+/* The page: one card between the tabs and the console, the page name as its
+   header and the board under it. The board scrolls, the page does not.
+   `--board-top` is where the board starts: 95px of toolbar and tabs, the 16px
+   margin and the 35px header, which the query builder does without.
+
+   The script puts a left margin inline. Keyed to the board rather than
+   `#designer_body`: phpMyAdmin keeps that body id after an AJAX navigation
+   away from the designer, which left the next page without its margins. */
+#page_content:has(> #canvas_outer) {
+  --board-top: 111px;
+  --board-bottom: 56px;
+  --board-inset: 16px;
+  --board-radius: var(--radius-xl);
+
+  margin: 0 !important;
+  padding-block: var(--board-inset) 0;
+
+  &:has(> #name-panel) {
+    --board-top: 146px;
+  }
+
+  /* Edge to edge */
+  &.content_fullscreen {
+    --board-top: 0px;
+    --board-bottom: 0px;
+    --board-inset: 0px;
+    --board-radius: 0px;
+
+    &:has(> #name-panel) {
+      --board-top: 35px;
+    }
+  }
 }
 
-/* The board's dots sit under the transparent canvas the relation lines are
-   drawn on. */
-#osn_tab {
-  position: absolute;
+/* The dots are the scrolling box's own, so they fill it and move with the
+   tables whatever size the script gives the canvas. */
+#canvas_outer {
+  position: relative;
+  display: block;
+  height: calc(100dvh - var(--board-top) - var(--board-bottom));
+  min-height: 240px;
+  margin: 0 var(--board-inset) var(--board-inset);
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-color: var(--color-line-2) transparent;
+  scrollbar-width: thin;
+  border-radius: var(--board-radius);
   background-color: var(--color-panel);
   background-image: radial-gradient(var(--color-line-2) 1px, transparent 1px);
+  background-position: left top;
   background-size: 20px 20px;
+  background-attachment: local;
+  box-shadow: 0 0 0 1px var(--color-line);
+}
+
+#name-panel ~ #canvas_outer {
+  border-top-left-radius: 0;
+  border-top-right-radius: 0;
+}
+
+#osn_tab {
+  position: absolute;
   color: var(--color-fg);
+}
+
+/* The script makes the canvas's box as large as the screen, which would
+   scroll the board by the height of the header. */
+.content_fullscreen #osn_tab {
+  width: auto !important;
+  height: auto !important;
 }
 
 #canvas {
@@ -148,17 +204,19 @@ canvas.designer {
   font-weight: 500;
 }
 
-/* The board runs edge to edge. Keyed to the board itself rather than
-   `#designer_body`: phpMyAdmin keeps that body id after an AJAX navigation
-   away from the designer, which left the next page without its margins. */
-#page_content:has(> #canvas_outer) {
-  margin: 0;
+/* The tool rail floats 8px inside the board, and scrolls when the window is
+   too short for it. */
+#page_content > #side_menu {
+  max-height: calc(100dvh - var(--board-top) - var(--board-bottom) - 16px);
+  margin: 8px calc(var(--board-inset) + 8px);
+  overflow: hidden auto;
+  scrollbar-width: none;
 }
 
 .scroll_tab {
   overflow: auto;
   width: 100%;
-  height: 500px;
+  max-height: min(500px, 100dvh - var(--board-top) - var(--board-bottom) - 120px);
 
   /* The script appends the rows straight into the table, without a tbody,
      so the grid's row rules reach one level too deep: they would pad the
@@ -357,10 +415,14 @@ a {
   }
 }
 
+/* The tables list stays put while the board scrolls under it. The script
+   writes an inline `top`, and `.float-start` when it swaps the list with the
+   tool rail. */
 #layer_menu {
   z-index: 98;
-  position: relative;
-  float: right;
+  position: fixed;
+  top: var(--board-top) !important;
+  right: var(--board-inset);
   margin: 8px;
   padding: 6px;
   border: 1px solid var(--color-line-2);
@@ -369,6 +431,10 @@ a {
   box-shadow: var(--shadow-pop);
   color: var(--color-fg-2);
   font-size: var(--text-caption);
+
+  &.float-start {
+    right: auto;
+  }
 }
 
 #layer_upd_relation {
@@ -392,6 +458,7 @@ a {
 
   .icon {
     margin: 0;
+    background: none;
   }
 }
 
@@ -508,14 +575,18 @@ a {
   }
 }
 
-/* The page name bar over the board */
+/* The page name: the card's header, which stays put over the board */
 #name-panel {
   box-sizing: border-box;
-  width: 100%;
+  height: 35px;
+  margin-inline: var(--board-inset);
   padding: 8px 16px;
-  border-bottom: 1px solid var(--color-line);
+  border-radius: var(--board-radius) var(--board-radius) 0 0;
   background: var(--color-panel);
+  box-shadow: 0 0 0 1px var(--color-line);
   color: var(--color-fg);
+  text-overflow: ellipsis;
+  white-space: nowrap;
   font-size: var(--text-ui);
   font-weight: 600;
   text-align: center;
