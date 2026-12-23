@@ -835,18 +835,18 @@ div {
     }
   }
 
-  .slider {
-    width: 10em;
-    margin: 0.6em;
-    float: left;
+  .add_more {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px 24px;
+    margin-top: 12px;
   }
 
-  .add_fields {
-    float: left;
-
-    input {
-      margin-left: 1em;
-    }
+  .slider {
+    flex: 1 1 140px;
+    max-width: 200px;
+    margin: 0 8px;
   }
 
   input {
@@ -1402,16 +1402,37 @@ input#auto_increment_opt {
   }
 
   dl {
-    text-align: left;
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: center;
+    gap: 8px 12px;
+    margin: 8px 4px;
 
     dt {
-      height: 25px;
-      margin-bottom: -25px;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--color-fg-2);
     }
 
     dd {
-      margin: 0 10px 10px 85px;
+      margin: 0;
     }
+  }
+
+  .ui-slider {
+    margin: 0 8px;
+  }
+
+  .ui_tpicker_time_input,
+  .ui_tpicker_timezone select {
+    width: 100%;
+    margin: 0;
+  }
+
+  /* Room for microseconds */
+  .ui_tpicker_time_input {
+    padding-inline: 8px;
+    font-size: 12px;
   }
 
   td {
@@ -1424,18 +1445,6 @@ input#auto_increment_opt {
   border: none;
   margin: 0;
   padding: 0;
-}
-
-.ui-timepicker-rtl {
-  direction: rtl;
-
-  dl {
-    text-align: right;
-
-    dd {
-      margin: 0 65px 10px 10px;
-    }
-  }
 }
 
 body .ui-widget {
@@ -2409,24 +2418,6 @@ body .ui-dialog {
 
 #filterQueryText {
   vertical-align: baseline;
-}
-
-.ui_tpicker_hour_slider,
-.ui_tpicker_minute_slider,
-.ui_tpicker_second_slider,
-.ui_tpicker_millisec_slider,
-.ui_tpicker_microsec_slider {
-  margin-left: 40px;
-  margin-top: 4px;
-  height: 0.75rem;
-}
-
-.ui-timepicker-div dl .ui_tpicker_timezone select {
-  margin-left: 50px;
-}
-
-.ui_tpicker_time_input {
-  width: 100%;
 }
 
 /* Extra large devices (large desktops, 1200px and up) */

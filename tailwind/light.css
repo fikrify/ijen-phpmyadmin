@@ -164,10 +164,6 @@
     background-color: var(--color-field-hover);
   }
 
-  .ui-slider .ui-slider-handle {
-    background-color: var(--color-switch);
-  }
-
   #color_mode_toggle > .icon {
     mask-image: url("../img/tabler/moon.svg");
   }

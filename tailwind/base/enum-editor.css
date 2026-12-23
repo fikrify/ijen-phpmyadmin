@@ -17,13 +17,25 @@ p.enum_notice {
   }
 
   .add {
-    width: 100%;
+    margin: 0;
+    border: 0;
+
+    tr {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+    }
 
     td {
-      vertical-align: middle;
-      width: 50%;
-      padding: 0 0 0;
-      padding-left: 1em;
+      padding: 0;
+    }
+
+    td:has(> .slider) {
+      flex: 0 1 216px;
+    }
+
+    .slider {
+      margin: 0 8px;
     }
   }
 

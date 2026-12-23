@@ -186,6 +186,87 @@ a:has(.icon) {
   }
 }
 
+/* Browse's cell editor sits inside that scrolling card, which would clip the
+   options (NULL, ENUM values, keys) and the date picker under the cell. Fixed
+   boxes escape it, and anchors keep them on the cell. makegrid.js sets inline
+   offsets, hence `!important`; insets can't be tried in @position-try over
+   that, so the placement is all `position-area`. The larger block margins
+   hold them clear of the Console button and the sticky tabs. */
+@supports (anchor-scope: --cell) and (position-area: block-end) {
+  .cEdit {
+    anchor-scope: --cell, --cell-options;
+
+    .edit_box {
+      anchor-name: --cell;
+    }
+
+    > :is(.edit_area, .ui-datepicker) {
+      @apply rounded-md border-line-2 shadow-pop;
+
+      position: fixed !important;
+      inset: auto !important;
+      margin: 6px 0 40px;
+      position-area: block-end span-inline-end;
+    }
+
+    > .edit_area {
+      anchor-name: --cell-options;
+      position-anchor: --cell;
+      position-try-fallbacks: flip-inline, --cell-above, --cell-above flip-inline;
+    }
+
+    > .ui-datepicker {
+      position-anchor: --cell-options;
+      position-try-fallbacks: flip-inline, --cell-above, --cell-above flip-inline, --cell-beside, --cell-beside flip-inline;
+    }
+
+    /* The picker takes the room above, so its options stay level with the
+       cell, and at least as wide: the picker goes beside both. */
+    &:has(> .ui-datepicker[style*="display: block"]) > .edit_area {
+      min-width: max(10em, anchor-size(--cell width));
+      position-try-fallbacks: flip-inline, --cell-end, --cell-end flip-inline;
+    }
+
+    /* Too narrow for the picker beside the cell: it takes the taller side and
+       scrolls in what is left there. `span-all` centres it on the cell, as far
+       as the window's edges allow. */
+    @media (max-width: 767.98px) {
+      > .ui-datepicker {
+        max-height: calc(100% - 46px);
+        margin-inline: 8px;
+        overflow: hidden auto;
+        position-area: block-end span-all;
+        position-try: most-block-size --cell-above-capped;
+      }
+    }
+  }
+}
+
+@position-try --cell-above {
+  position-anchor: --cell;
+  position-area: block-start span-inline-end;
+  margin: 100px 0 6px;
+}
+
+@position-try --cell-above-capped {
+  position-anchor: --cell;
+  position-area: block-start span-all;
+  max-height: calc(100% - 106px);
+  margin: 100px 8px 6px;
+}
+
+@position-try --cell-beside {
+  position-anchor: --cell-options;
+  position-area: inline-end span-all;
+  margin: 100px 6px clamp(6px, 100dvh - 550px, 40px);
+}
+
+@position-try --cell-end {
+  position-anchor: --cell;
+  position-area: inline-end span-block-start;
+  margin: 0 6px;
+}
+
 /* A card's padding is its inset: the first and last blocks drop their
    margins, also through the plain wrapper divs and forms phpMyAdmin puts
    around them (Structure's `.no_indexes_defined` around its alert), and
@@ -3899,8 +3980,18 @@ form[action*="two-factor"] label.d-block:has(> input[type="radio"]) {
   mask-image: url("../img/tabler/arrow-autofit-content.svg");
 }
 
+/* As wide as its calendar needs: some languages (Arabic) head the columns
+   with whole weekday names. */
 .ui-datepicker {
-  @apply p-2;
+  @apply w-max p-2;
+
+  min-width: 17em;
+  max-width: calc(100vw - 16px);
+
+  .ui-timepicker-div,
+  .note {
+    contain: inline-size;
+  }
 
   .ui-datepicker-header {
     @apply rounded-md bg-field-2;
@@ -3909,6 +4000,16 @@ form[action*="two-factor"] label.d-block:has(> input[type="radio"]) {
   .ui-datepicker-prev,
   .ui-datepicker-next {
     @apply cursor-pointer border-0 bg-none;
+  }
+
+  .ui-datepicker-title {
+    @apply mx-7 flex flex-wrap items-center justify-center gap-x-1.5;
+  }
+
+  .ui-datepicker-title select {
+    @apply w-auto pr-6 pl-2;
+
+    background-position: right 7px center;
   }
 
   th {
@@ -3922,6 +4023,83 @@ form[action*="two-factor"] label.d-block:has(> input[type="radio"]) {
 
   .ui-datepicker-buttonpane button {
     @apply rounded-md;
+  }
+}
+
+/* Sliders: a thin track, blue up to the thumb. jQuery UI places the thumb's
+   centre with an inline `left`, even in RTL, and only draws a range where
+   asked, so the fill is anchored to the thumb instead. The track runs half a
+   thumb past both ends, which keeps the thumb on it; owners leave 8px of
+   margin for that. RTLCSS would flip `left` and `right`, so the thumb's
+   margins are symmetric and the fill's edges use the `inset` shorthand. */
+.ui-slider.ui-widget-content {
+  @apply h-4 cursor-pointer rounded-full border-0 bg-transparent;
+
+  anchor-scope: --slider-thumb;
+
+  &::before,
+  &::after {
+    @apply pointer-events-none absolute h-1 rounded-full;
+
+    content: "";
+  }
+
+  &::before {
+    @apply -inset-x-2 top-1.5 bg-line-2;
+  }
+
+  &::after {
+    @apply hidden bg-blue;
+  }
+
+  .ui-slider-range {
+    @apply top-1.5 -mx-2 h-1 rounded-full bg-blue;
+  }
+
+  .ui-slider-handle {
+    @apply top-0 -mx-2 size-4 cursor-grab rounded-full border-0 bg-on-accent;
+
+    anchor-name: --slider-thumb;
+    box-shadow: 0 0 0 1px var(--color-line-2), var(--shadow-thumb);
+    transition: box-shadow 0.14s var(--ease-out);
+
+    /* A finger needs more to hold than the thumb shows. */
+    &::after {
+      @apply absolute -inset-2;
+
+      content: "";
+    }
+
+    &:focus-visible {
+      outline: none;
+      box-shadow: var(--shadow-focus);
+    }
+
+    &.ui-state-active {
+      @apply cursor-grabbing;
+
+      box-shadow: 0 0 0 5px var(--color-blue-soft), var(--shadow-thumb);
+    }
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .ui-slider.ui-widget-content .ui-slider-handle:hover:not(:focus-visible, .ui-state-active) {
+    box-shadow: 0 0 0 4px var(--color-blue-soft), var(--shadow-thumb);
+  }
+}
+
+@supports (anchor-scope: --slider-thumb) and (right: anchor(--slider-thumb center)) {
+  .ui-slider.ui-widget-content {
+    &::after {
+      @apply block;
+
+      inset: 6px anchor(--slider-thumb center) auto -8px;
+    }
+
+    .ui-slider-range {
+      @apply hidden;
+    }
   }
 }
 
