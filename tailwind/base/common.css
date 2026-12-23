@@ -2429,35 +2429,37 @@ meter {
 }
 
 /* styles for sortable tables created with tablesorter jquery plugin */
-th {
-  &.header {
-    cursor: pointer;
-    color: var(--color-blue-text);
+.tablesorter-header-inner {
+  display: inline-block;
+}
 
-    &:hover {
-      text-decoration: underline;
-    }
+.tablesorter-header:not(.sorter-false) {
+  cursor: pointer;
 
-    .sorticon {
-      width: 16px;
-      height: 16px;
-      display: inline-table;
-      vertical-align: middle;
-      float: right;
-    }
+  &:hover {
+    color: var(--color-fg);
   }
 
-  &:is(.headerSortUp, .headerSortDown) .sorticon {
+  /* Unsorted columns keep the arrow's room, so sorting moves nothing. */
+  .sorticon {
+    display: inline-block;
+    width: 16px;
+    height: 16px;
+    margin-block: -4px;
+    vertical-align: calc(4px - 0.2em);
+  }
+
+  /* The arrow hangs in the padding: the label stays flush with its numbers. */
+  &.text-end .sorticon {
+    margin-inline-end: -16px;
+  }
+
+  &:is(.tablesorter-headerAsc, .tablesorter-headerDesc) .sorticon {
     background-color: var(--color-fg-2);
-    mask: url("../img/tabler/caret-down.svg") right center / 16px no-repeat;
+    mask: url("../img/tabler/caret-up.svg") center / 16px no-repeat;
   }
 
-  &.headerSortDown .sorticon,
-  &.headerSortUp:hover .sorticon {
-    mask-image: url("../img/tabler/caret-up.svg");
-  }
-
-  &.headerSortDown:hover .sorticon {
+  &.tablesorter-headerDesc .sorticon {
     mask-image: url("../img/tabler/caret-down.svg");
   }
 }

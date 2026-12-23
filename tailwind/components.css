@@ -347,6 +347,19 @@ hr {
     @apply mr-4;
   }
 
+  /* menu_resizer.js reads these widths once after an in-app navigation: More's
+     while it is hidden, and each tab's just after it becomes a menu item. Both
+     must match what the bar shows, or More runs off the window's edge. */
+  > .dropdown.d-none {
+    @apply invisible absolute top-0 left-0;
+
+    display: block !important;
+  }
+
+  > .dropdown-item {
+    @apply w-auto p-0;
+  }
+
   .nav-link {
     @apply flex h-[30px] items-center gap-1.5 rounded-md px-2.5 text-ui font-medium whitespace-nowrap text-fg-2;
 
