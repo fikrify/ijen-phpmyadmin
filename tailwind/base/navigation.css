@@ -212,12 +212,6 @@
   /* The row gutter sits inside the scroller, so the scrollbar runs along the
      panel's edge. */
   padding-inline-end: 8px;
-
-  a.hover_show_full {
-    position: relative;
-    z-index: 100;
-    vertical-align: sub;
-  }
 }
 
 #pma_navigation_tree {
@@ -254,19 +248,77 @@
     }
   }
 
-  li {
-    margin-bottom: 0;
-    border-radius: var(--radius-md);
+  /* A row is its item's first 28px, above any expanded children. It is made
+     of: the expander's and the icon's 20px columns; the label, whose link
+     covers the row; phpMyAdmin's empty `.clearfloat`, which paints the fill;
+     and `::before`, which keeps a long name's ellipsis off the row's end.
+     Labels stay inline and unclipped themselves: navigation.js compares their
+     width with the item's to show a long name in full. */
+  li:not(.fast_filter, #navigation_controls_outer) {
+    position: relative;
+    isolation: isolate;
+    margin: 0 0 1px;
+    overflow: clip;
+    color: var(--color-fg-2);
+    line-height: 28px;
+    text-overflow: ellipsis;
 
-    &.activePointer {
-      color: var(--color-fg);
-      background-color: var(--color-hover);
+    &::before {
+      content: "";
+      float: right;
+      width: 8px;
+      height: 28px;
     }
 
-    /* The open item is Ijen's selected row: solid blue, white label. The
-       fill covers the item's own 28px row, not its expanded children. */
+    > .clearfloat {
+      position: absolute;
+      inset: 0 0 auto;
+      z-index: -1;
+      height: 28px;
+      border-radius: var(--radius-md);
+    }
+
+    > .fst-italic {
+      overflow: clip;
+      text-overflow: ellipsis;
+    }
+
+    > a::after,
+    > .fst-italic > a::after,
+    &.navGroup > .block > .expander::after {
+      content: "";
+      position: absolute;
+      inset: 0 0 auto;
+      height: 28px;
+    }
+
+    /* Keyboard focus rings the row the link covers, drawn inside it, as the
+       item clips its overflow. */
+    > a:focus-visible,
+    > .fst-italic > a:focus-visible {
+      outline: none;
+
+      &::after {
+        border-radius: var(--radius-md);
+        box-shadow: inset 0 0 0 2px var(--color-blue-text);
+      }
+    }
+
+    .block a:focus-visible {
+      outline-offset: -4px;
+      border-radius: var(--radius-md);
+    }
+
+    /* The open item is Ijen's selected row: solid blue, white label. */
     &.selected {
-      background: linear-gradient(var(--color-blue), var(--color-blue)) no-repeat 0 0 / 100% 28px;
+      > a:focus-visible::after,
+      > .fst-italic > a:focus-visible::after {
+        box-shadow: inset 0 0 0 2px var(--color-on-accent);
+      }
+
+      > .clearfloat {
+        background: var(--color-blue);
+      }
 
       > a,
       > .fst-italic > a,
@@ -282,23 +334,84 @@
       }
     }
 
+    /* Hide, and a database's Show hidden items, at the row's end */
+    .navItemControls,
     .dbItemControls {
-      padding-right: 4px;
-      float: right;
+      position: absolute;
+      top: 2px;
+      right: 2px;
+      z-index: 1;
+
+      a {
+        display: grid;
+        place-items: center;
+        width: 24px;
+        height: 24px;
+        border-radius: var(--radius-sm);
+      }
+
+      .icon {
+        margin: 0;
+        background-color: var(--color-fg-3);
+      }
+
+      a:hover .icon {
+        background-color: var(--color-fg);
+      }
     }
 
     .navItemControls {
       display: none;
-      padding-right: 4px;
-      float: right;
     }
 
-    &.activePointer .navItemControls {
-      display: block;
-      opacity: 0.5;
+    &:has(> .dbItemControls)::before {
+      width: 30px;
+    }
 
-      &:hover {
-        opacity: 1;
+    &.selected > .navItemControls .icon,
+    &.selected > .fst-italic > .navItemControls .icon {
+      background-color: var(--color-on-accent);
+    }
+  }
+
+  /* phpMyAdmin marks only rows without open children as hovered; every row
+     answers here, unless the pointer is on one of its children. Like all row
+     hovers it is instant: the pointer crosses many on its way. */
+  @media (hover: hover) {
+    li:not(.fast_filter, #navigation_controls_outer):hover:not(:has(> .list_container:hover)) {
+      &:not(.selected) {
+        color: var(--color-fg);
+
+        > .clearfloat {
+          background: var(--color-hover);
+        }
+
+        > a,
+        > .fst-italic > a {
+          color: var(--color-fg);
+        }
+      }
+
+      > .navItemControls,
+      > .fst-italic > .navItemControls {
+        display: block;
+      }
+
+      &:has(> .navItemControls, > .fst-italic > .navItemControls)::before {
+        width: 30px;
+      }
+    }
+  }
+
+  @media (hover: none) {
+    li.activePointer {
+      > .navItemControls,
+      > .fst-italic > .navItemControls {
+        display: block;
+      }
+
+      &::before {
+        width: 30px;
       }
     }
   }
@@ -307,12 +420,6 @@
     white-space: nowrap;
     clear: both;
     min-height: 16px;
-
-    &.fast_filter {
-      white-space: nowrap;
-      clear: both;
-      min-height: 16px;
-    }
   }
 
   img {
@@ -325,14 +432,19 @@
 
   div {
     &.block {
-      position: relative;
-      width: 1.5em;
+      display: flex;
+      width: 20px;
       height: 28px;
-      min-width: 16px;
+      margin-left: 2px;
       float: left;
 
+      &.second {
+        margin-left: 0;
+        margin-right: 6px;
+      }
+
       &.double {
-        width: 2.5em;
+        width: 40px;
       }
 
       /* Ijen's tree shows depth by indent alone, without connector lines. */
@@ -343,62 +455,69 @@
 
       a,
       u {
-        position: absolute;
-        left: 50%;
-        top: 50%;
-        z-index: 10;
+        flex: 1;
+        display: grid;
+        place-items: center;
       }
 
-      a + a {
-        left: 100%;
-      }
-
-      &.double {
-        a,
-        u {
-          left: 33%;
-        }
-
-        a + a {
-          left: 85%;
-        }
-      }
-
-      img {
+      /* Above the label's link, which covers the row. Some expanders carry
+         `.container`, which Bootstrap pads. */
+      a {
         position: relative;
-        top: -0.6em;
-        left: 0;
-        margin-left: -7px;
+        z-index: 1;
+        padding: 0;
+      }
+
+      .icon {
+        margin: 0;
       }
     }
 
-    &.throbber img {
-      top: 2px;
-      left: 2px;
+    /* A non-breaking space follows a group's icon. */
+    &.fst-italic > .block.second {
+      margin-right: 2px;
     }
   }
 
-  li {
-    &.last > ul {
-      background: none;
-    }
+  /* A group's name is no link, so its expander covers the row. */
+  li.navGroup > .block > .expander {
+    position: static;
+  }
 
-    > a,
-    > i {
-      line-height: 28px;
-      height: 28px;
-      padding-left: 0.3em;
+  .expander .icon {
+    transition: scale 0.14s var(--ease-out);
+  }
+
+  .expander:active .icon {
+    scale: 0.88;
+  }
+
+  @media (hover: hover) {
+    li:not(.selected) > .block > .expander:hover .icon {
+      background-color: var(--color-fg);
     }
   }
 
   .list_container {
-    margin-left: 0.75em;
-    padding-left: 0.5em;
+    padding: 1px 0 0 16px;
 
     li.last.database {
       /* Revert the effect of the rule that is applied on all the tree */
       margin-bottom: 0 !important;
     }
+  }
+
+  /* A long list's filter and pages take the width of its rows. */
+  li.fast_filter:not(.db_fast_filter) {
+    margin: 0;
+    padding: 3px 0 4px;
+    line-height: 1.5;
+  }
+
+  .list_container div.pageselector {
+    margin: 0 0 4px;
+    border: 0;
+    line-height: 1.5;
   }
 }
 
