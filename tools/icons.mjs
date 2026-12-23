@@ -200,7 +200,7 @@ const files = {
   "designer/page_edit.png": ["file-pencil", "muted"],
   "designer/query_builder.png": ["filter", "muted"],
   "designer/relation.png": ["relation-one-to-many", "muted"],
-  "designer/reload.png": ["exchange", "muted"],
+  "designer/reload.png": ["refresh", "muted"],
   "designer/resize.png": ["arrow-autofit-content", "subtle"],
   "designer/resizeright.png": ["arrow-autofit-width", "subtle"],
   "designer/save.png": ["device-floppy", "muted"],
@@ -241,8 +241,11 @@ function pngFile(name, tone, width, height) {
   const size = Math.min(width, height, 16);
   const scale = size / 24;
   const d = paths(name).map((p) => `<path d="${p}"/>`).join("");
+  const paint = outlineIcons.has(name)
+    ? `fill="none" stroke="${colour}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"`
+    : `fill="${colour}"`;
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}">`
-    + `<g fill="${colour}" transform="translate(${(width - size) / 2} ${(height - size) / 2}) scale(${scale})">${d}</g></svg>`;
+    + `<g ${paint} transform="translate(${(width - size) / 2} ${(height - size) / 2}) scale(${scale})">${d}</g></svg>`;
   return new Resvg(svg, { fitTo: { mode: "original" }, font: { loadSystemFonts: false } }).render().asPng();
 }
 
