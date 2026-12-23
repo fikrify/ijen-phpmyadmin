@@ -62,7 +62,8 @@
   /* Text */
   --color-fg: #fff;
   --color-fg-2: #a6a6a6;
-  --color-fg-3: #737373;
+  /* krakatoa's #737373 is about 3.5:1 on fields; this is 4.5:1 there. */
+  --color-fg-3: #878787;
   --color-fg-4: #5c5c5c;
   --color-gutter: #4d4d4d;
 
@@ -107,7 +108,7 @@
   --color-switch-thumb-hover: #fff;
   --color-field-canvas: #2a2a2a;
   --color-field-canvas-hover: #333;
-  --color-placeholder: #737373;
+  --color-placeholder: #9c9c9c;
   --color-on-tooltip: #fff;
   --color-on-tooltip-2: #a6a6a6;
 

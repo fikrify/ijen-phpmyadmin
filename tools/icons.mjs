@@ -24,7 +24,7 @@ const tablerPath = (name) => path.join(tablerDir, outlineIcons.has(name) ? "outl
 // files, which cannot read CSS variables. [mask colour, file colour]
 const tones = {
   muted: ["var(--color-fg-2)", "#a6a6a6"],
-  subtle: ["var(--color-fg-3)", "#737373"],
+  subtle: ["var(--color-fg-3)", "#878787"],
   accent: ["var(--color-blue-text)", "#47b5ff"],
   mysql: ["var(--color-brand-mysql)", "#3e9bd2"],
   pink: ["var(--color-pink)", "#ff5caa"],
