@@ -280,7 +280,8 @@
 
       > .icon,
       > a > .icon,
-      > div.block .icon {
+      > div.block .icon,
+      > .fst-italic > div.block .icon {
         background-color: var(--color-on-accent) !important;
       }
     }
