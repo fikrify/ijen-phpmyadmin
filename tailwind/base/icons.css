@@ -99,7 +99,7 @@ button:hover > .icon,
 }
 
 .ic_b_export {
-  mask-image: url("../img/tabler/file-download.svg");
+  mask-image: url("../img/tabler/file-upload.svg");
 }
 
 .ic_b_favorite {
@@ -135,7 +135,7 @@ button:hover > .icon,
 }
 
 .ic_b_import {
-  mask-image: url("../img/tabler/file-upload.svg");
+  mask-image: url("../img/tabler/file-download.svg");
 }
 
 .ic_b_index {
@@ -298,11 +298,11 @@ button:hover > .icon,
 }
 
 .ic_b_tblexport {
-  mask-image: url("../img/tabler/file-download.svg");
+  mask-image: url("../img/tabler/file-upload.svg");
 }
 
 .ic_b_tblimport {
-  mask-image: url("../img/tabler/file-upload.svg");
+  mask-image: url("../img/tabler/file-download.svg");
 }
 
 .ic_b_tblops {
@@ -664,7 +664,7 @@ button:hover > .icon,
 }
 
 .ic_bd_export {
-  mask-image: url("../img/tabler/file-download.svg");
+  mask-image: url("../img/tabler/file-upload.svg");
   opacity: 0.35;
 }
 
