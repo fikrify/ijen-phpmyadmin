@@ -11,7 +11,9 @@ toolbar switches between them, and your browser remembers the choice.
 
 ## Install
 
-You need [Git](https://git-scm.com/downloads). Then run:
+You need [Git](https://git-scm.com/downloads).
+
+### macOS and Linux
 
 ```sh
 curl -fsSL https://raw.githubusercontent.com/fikrify/feasibly-phpmyadmin/main/install.sh | sh
@@ -19,23 +21,40 @@ curl -fsSL https://raw.githubusercontent.com/fikrify/feasibly-phpmyadmin/main/in
 
 The script finds phpMyAdmin in these places:
 
-| Setup | Directory | Where to run it |
-| --- | --- | --- |
-| Homebrew | `$(brew --prefix)/opt/phpmyadmin/share/phpmyadmin` | Terminal |
-| XAMPP on macOS | `/Applications/XAMPP/xamppfiles/phpmyadmin` | Terminal |
-| XAMPP on Linux | `/opt/lampp/phpmyadmin` | Terminal |
-| XAMPP on Windows | `C:\xampp\phpMyAdmin` | Git Bash, which comes with Git for Windows |
+| Setup | Directory |
+| --- | --- |
+| Homebrew | `$(brew --prefix)/opt/phpmyadmin/share/phpmyadmin` |
+| XAMPP on macOS | `/Applications/XAMPP/xamppfiles/phpmyadmin` |
+| XAMPP on Linux | `/opt/lampp/phpmyadmin` |
 
-If you see "Permission denied", replace `| sh` with `| sudo sh`.
-
-If phpMyAdmin is somewhere else, or you have more than one, add its directory.
-In Git Bash, write `D:\xampp\phpMyAdmin` as `/d/xampp/phpMyAdmin`:
+If phpMyAdmin is somewhere else, or you have more than one, add its directory:
 
 ```sh
 curl -fsSL https://raw.githubusercontent.com/fikrify/feasibly-phpmyadmin/main/install.sh | sh -s /path/to/phpmyadmin
 ```
 
-Then open phpMyAdmin and choose **Feasibly** under **Appearance settings** on
+If you see "Permission denied", use `sudo sh` in place of `sh`.
+
+### Windows
+
+In PowerShell:
+
+```powershell
+irm https://raw.githubusercontent.com/fikrify/feasibly-phpmyadmin/main/install.ps1 | iex
+```
+
+The script looks for XAMPP's phpMyAdmin in `C:\xampp\phpMyAdmin`. If it is
+somewhere else, add its directory:
+
+```powershell
+& ([scriptblock]::Create((irm https://raw.githubusercontent.com/fikrify/feasibly-phpmyadmin/main/install.ps1))) D:\xampp\phpMyAdmin
+```
+
+If access is denied, open PowerShell as an administrator.
+
+### Choose the theme
+
+Open phpMyAdmin and choose **Feasibly** under **Appearance settings** on
 the home page. To make it the default for everyone, add this to
 `config.inc.php`:
 
@@ -60,7 +79,8 @@ $cfg['ThemeDefault'] = 'feasibly';
 
 ## Update
 
-Run `git pull` in `themes/feasibly`, with `sudo` if you installed with it. Then
+Run `git pull` in `themes/feasibly`, the way you installed it: with `sudo`, or
+as an administrator, if you needed that. Then
 reload phpMyAdmin with <kbd>Ctrl</kbd>/<kbd>Cmd</kbd> + <kbd>Shift</kbd> +
 <kbd>R</kbd>.
 

@@ -8,8 +8,8 @@
 #
 #   sh install.sh /var/www/phpmyadmin
 #
-# On Windows, run it in Git Bash. Safe to run again: a theme that is already
-# there is left as it is.
+# On Windows, run it in Git Bash, or install.ps1 in PowerShell; keep the two in
+# step. Safe to run again: a theme that is already there is left as it is.
 set -eu
 
 if [ $# -eq 0 ]; then
