@@ -379,8 +379,6 @@ hr {
   .nav-item.active > .nav-link {
     @apply bg-tab text-fg;
 
-    box-shadow: 0 0 0 1px var(--color-line);
-
     .icon {
       @apply bg-blue-text;
     }
