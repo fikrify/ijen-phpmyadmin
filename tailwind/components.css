@@ -3444,25 +3444,13 @@ form[name="displayOptionsForm"] > .mb-3:has(> [data-bs-toggle="collapse"]) {
 
 /* Toasts take the colour of their purpose, as the page alerts do: blue
    while loading or informing, green on success, yellow on warning, red on
-   error. A fainter tint on a raised, opaque surface tells the pill from an
-   alert of its colour under it. "Loading" shows on every click and so appears
-   at once; a result eases in, and gives when pressed to dismiss it. */
+   error. The tint is mixed into the popover so the pill stays opaque over
+   the page. */
 #page_content .ajax_notification {
   --toast: var(--color-blue);
 
-  @apply border-transparent;
-
-  background-color: color-mix(in srgb, var(--toast) 7%, var(--color-tab));
-
-  &.dismissable {
-    transform-origin: top;
-    transition: scale 0.14s var(--ease-out);
-    animation: cx-pop 150ms var(--ease-out) backwards;
-
-    &:active {
-      scale: 0.97;
-    }
-  }
+  border-color: color-mix(in srgb, var(--toast) 40%, transparent);
+  background-color: color-mix(in srgb, var(--toast) 14%, var(--color-popover));
 
   &:has(> .alert-success) {
     --toast: var(--color-green);
@@ -4175,7 +4163,7 @@ body#loginform {
 }
 
 /* Motion: only occasional surfaces move. Modals scale up from 0.96 at the
-   centre, menus, popovers and result toasts from 0.97 at their near edge; page
+   centre, menus and popovers from 0.97 at their trigger's edge; page
    content, alerts and row hovers appear instantly. jQuery UI dialogs only
    fade: jQuery UI measures them as they open, and a scale would place them
    off centre. Reduced motion keeps only the fades. */
@@ -4221,12 +4209,10 @@ body#loginform {
   .pma_quick_warp .drop_list:hover ul,
   .popupContent,
   .cList,
-  .ui-tooltip.tooltip,
-  #page_content .ajax_notification.dismissable {
+  .ui-tooltip.tooltip {
     animation-name: cx-fade;
   }
 
-  #page_content .ajax_notification.dismissable:active,
   .btn:active,
   .btn.active,
   button.mult_submit:active {
