@@ -232,8 +232,11 @@ a:has(.icon) {
   }
 }
 
-/* `.hide` loses to the icon's own `display`. */
-.icon.hide {
+/* `.hide` loses to the icon's and the alert's own `display`. phpMyAdmin
+   unhides its alert about settings saved in the browser only when there are
+   some; otherwise the alert's links do nothing. */
+.icon.hide,
+.alert.hide {
   display: none;
 }
 
