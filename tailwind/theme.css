@@ -31,8 +31,9 @@
 @import "./base/print.css";
 @import "./components.css";
 @import "./base/loading.css";
+@import "./light.css";
 
-/* ClientX's dark theme (krakatoa/*), the only one Feasibly ships. */
+/* ClientX's dark theme (krakatoa/*), the default; light.css holds the light one. */
 @theme static {
   --color-*: initial;
   --color-white: #fff;
@@ -99,6 +100,16 @@
   --color-approval-bg: #251b0a;
   --color-approval-line: #ffc23352;
 
+  /* Roles that part ways in light mode */
+  --color-track: #0a0a0a;
+  --color-switch: #333;
+  --color-switch-thumb: #a6a6a6;
+  --color-switch-thumb-hover: #fff;
+  --color-field-canvas: #2a2a2a;
+  --color-field-canvas-hover: #333;
+  --color-on-tooltip: #fff;
+  --color-on-tooltip-2: #a6a6a6;
+
   /* SQL syntax, as the query editor colours it */
   --color-syntax-keyword: var(--color-pink);
   --color-syntax-string: #ffb066;
@@ -150,4 +161,6 @@
 
 :root {
   color-scheme: dark;
+
+  --cx-logo: url("../img/logo.svg");
 }

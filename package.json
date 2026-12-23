@@ -1,7 +1,7 @@
 {
   "name": "phpmyadmin-theme-feasibly",
   "version": "2.0.0",
-  "description": "phpMyAdmin theme after the ClientX design, dark only",
+  "description": "phpMyAdmin theme after the ClientX design, dark and light",
   "private": true,
   "license": "GPL-2.0",
   "type": "module",

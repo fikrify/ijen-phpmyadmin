@@ -71,7 +71,7 @@
       height: 28px;
       padding-left: 132px;
       overflow: hidden;
-      background: url("../img/logo.svg") no-repeat 0 0 / contain;
+      background: var(--cx-logo) no-repeat 0 0 / contain;
     }
 
     h1 {

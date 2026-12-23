@@ -207,7 +207,7 @@ span {
   border-radius: var(--radius-md);
   background: var(--color-tooltip);
   box-shadow: var(--shadow-pop);
-  color: var(--color-fg);
+  color: var(--color-on-tooltip);
   font-family: inherit;
   font-size: var(--text-caption);
   font-weight: 500;

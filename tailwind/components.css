@@ -426,11 +426,20 @@ hr {
   }
 }
 
-/* Tabs and the standalone navigation pills share one look: a dark track with
-   a raised grey thumb on the selected item. */
+/* js/color-mode.js adds this switch: a sun in dark mode, a moon in light. */
+#color_mode_toggle {
+  @apply cursor-pointer border-0 bg-transparent p-0;
+
+  > .icon {
+    mask-image: url("../img/tabler/sun.svg");
+  }
+}
+
+/* Tabs and the standalone navigation pills share one look: a sunken track
+   with a raised thumb on the selected item. */
 .nav-tabs,
 .nav-pills {
-  @apply inline-flex flex-wrap gap-0.5 rounded-md border-0 bg-card p-[3px];
+  @apply inline-flex flex-wrap gap-0.5 rounded-md border-0 bg-track p-[3px];
 
   .nav-link > .icon {
     @apply m-0 size-3.5 shrink-0;
@@ -1043,9 +1052,9 @@ input:is([type="checkbox"], [type="radio"]):not(.form-switch *) {
    inline sizes, so the picture is hidden and the pill drawn in its place. */
 .form-switch .form-check-input,
 .toggleButton .toggle-container::before {
-  @apply h-[18px] w-8 shrink-0 cursor-pointer rounded-full border-0 bg-thumb;
+  @apply h-[18px] w-8 shrink-0 cursor-pointer rounded-full border-0 bg-switch;
 
-  background-image: radial-gradient(circle, var(--switch-thumb, var(--color-fg-2)) 0 6.5px, transparent 7px);
+  background-image: radial-gradient(circle, var(--switch-thumb, var(--color-switch-thumb)) 0 6.5px, transparent 7px);
   background-position: left center;
   background-repeat: no-repeat;
   background-size: 18px 18px;
@@ -1064,7 +1073,7 @@ input:is([type="checkbox"], [type="radio"]):not(.form-switch *) {
 @media (hover: hover) and (pointer: fine) {
   .form-switch .form-check-input:not(:checked, :disabled):hover,
   .toggleButton .toggle-container.off:hover::before {
-    --switch-thumb: var(--color-fg);
+    --switch-thumb: var(--color-switch-thumb-hover);
   }
 }
 
@@ -1364,10 +1373,10 @@ input[type="number"]::-webkit-outer-spin-button {
 /* The field fill is tuned for cards and vanishes on the canvas, so fields
    placed straight on the canvas sit one step up, as the open tab does. */
 #page_content :where(input:not([type="hidden"], [type="checkbox"], [type="radio"], [type="submit"], [type="button"], [type="reset"], [type="file"], [type="image"], [type="range"], [type="color"]), select, textarea):not(:disabled):not(:where(.pma-fieldset, .card, .navigation, .table, .modal, .ui-dialog, .tools, .tblFooters, .CodeMirror, .input-group) *) {
-  @apply bg-tab;
+  @apply bg-field-canvas;
 
   &:hover:not(:focus) {
-    @apply bg-thumb;
+    @apply bg-field-canvas-hover;
   }
 }
 
@@ -3783,7 +3792,7 @@ form[action*="two-factor"] label.d-block:has(> input[type="radio"]) {
    the cursor, so they only fade and settle in from their top-left corner. */
 .ui-tooltip.tooltip,
 #TooltipContainer {
-  @apply max-w-72 rounded-md border border-line-2 bg-tooltip px-2.5 py-1.5 text-caption/[1.45] font-medium text-fg shadow-pop;
+  @apply max-w-72 rounded-md border border-line-2 bg-tooltip px-2.5 py-1.5 text-caption/[1.45] font-medium text-on-tooltip shadow-pop;
 
   opacity: 1;
   text-wrap: pretty;
@@ -3827,7 +3836,7 @@ body#loginform {
 #imLogo {
   @apply box-border h-11 w-52 overflow-hidden pl-52;
 
-  background: url("../img/logo.svg") no-repeat 0 0 / contain;
+  background: var(--cx-logo) no-repeat 0 0 / contain;
 }
 
 /* Motion: only occasional surfaces move. Modals scale up from 0.96 at the

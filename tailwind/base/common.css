@@ -1299,7 +1299,8 @@ input#auto_increment_opt {
   width: 10px;
   margin-top: -10px;
   margin-left: -5px;
-  background: url("../img/col_pointer.png");
+  background: var(--color-blue-text);
+  mask: url("../img/tabler/caret-down.svg") center / 10px no-repeat;
   position: absolute;
 }
 
@@ -2402,9 +2403,8 @@ table.show_create {
 
 span.drag_icon {
   display: inline-block;
-  background-image: url("../img/s_sortable.png");
-  background-position: center center;
-  background-repeat: no-repeat;
+  background-color: var(--color-fg-2);
+  mask: url("../img/tabler/caret-up-down.svg") center / contain no-repeat;
   width: 1em;
   height: 3em;
   cursor: move;
@@ -2441,30 +2441,24 @@ th {
     .sorticon {
       width: 16px;
       height: 16px;
-      background-repeat: no-repeat;
-      background-position: right center;
       display: inline-table;
       vertical-align: middle;
       float: right;
     }
   }
 
-  &.headerSortUp .sorticon {
-    background-image: url("../img/sort-desc.svg");
+  &:is(.headerSortUp, .headerSortDown) .sorticon {
+    background-color: var(--color-fg-2);
+    mask: url("../img/tabler/caret-down.svg") right center / 16px no-repeat;
   }
 
-  &.headerSortDown {
-    &:hover .sorticon {
-      background-image: url("../img/sort-desc.svg");
-    }
-
-    .sorticon {
-      background-image: url("../img/sort-asc.svg");
-    }
-  }
-
+  &.headerSortDown .sorticon,
   &.headerSortUp:hover .sorticon {
-    background-image: url("../img/sort-asc.svg");
+    mask-image: url("../img/tabler/caret-up.svg");
+  }
+
+  &.headerSortDown:hover .sorticon {
+    mask-image: url("../img/tabler/caret-down.svg");
   }
 }
 
@@ -2564,7 +2558,7 @@ body .ui-dialog {
 
 /* The monitor's tooltip body sits inside the themed jqPlot tooltip. */
 #tooltip_editor {
-  color: var(--color-fg-2);
+  color: var(--color-on-tooltip-2);
   font-variant-numeric: tabular-nums;
   line-height: 1.5;
 }

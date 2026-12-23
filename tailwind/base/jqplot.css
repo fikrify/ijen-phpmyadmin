@@ -235,7 +235,7 @@ table.jqplot-cursor-tooltip {
   border: 1px solid var(--color-line-2);
   border-radius: var(--radius-sm);
   background: var(--color-tooltip);
-  color: var(--color-fg);
+  color: var(--color-on-tooltip);
   font-size: var(--text-caption);
   white-space: nowrap;
   box-shadow: var(--shadow-pop);

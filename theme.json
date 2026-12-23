@@ -1,7 +1,7 @@
 {
     "name": "Feasibly",
     "version": "5.2",
-    "description": "ClientX dark look, built with Tailwind CSS",
+    "description": "ClientX look in dark and light, built with Tailwind CSS",
     "author": "fikrifyanto",
     "url": "https://app.wonder.so/fikrify/files/01a181e0-445d-769e-86aa-39da99348a2f",
     "supports": ["5.2"]
