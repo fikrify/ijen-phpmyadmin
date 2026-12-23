@@ -26,7 +26,8 @@
 
   --color-fg: #3d3d45;
   --color-fg-2: #686871;
-  --color-fg-3: #95959c;
+  /* ClientX's #95959c is about 3:1 on white; this is 4.5:1 on cards and fields. */
+  --color-fg-3: #6e6e77;
   --color-fg-4: #b3b3b9;
   --color-gutter: #b4b4b9;
 
@@ -71,6 +72,7 @@
   --color-switch-thumb-hover: #fff;
   --color-field-canvas: #e9e9ec;
   --color-field-canvas-hover: #e5e5e8;
+  --color-placeholder: #65656e;
   --color-on-tooltip: #fff;
   --color-on-tooltip-2: #ffffffb3;
 
@@ -124,8 +126,8 @@
   --bs-secondary-color-rgb: 104, 104, 113;
   --bs-secondary-bg: #f2f2f4;
   --bs-secondary-bg-rgb: 242, 242, 244;
-  --bs-tertiary-color: #95959c;
-  --bs-tertiary-color-rgb: 149, 149, 156;
+  --bs-tertiary-color: #6e6e77;
+  --bs-tertiary-color-rgb: 110, 110, 119;
   --bs-tertiary-bg: #fafafb;
   --bs-tertiary-bg-rgb: 250, 250, 251;
   --bs-heading-color: #3d3d45;

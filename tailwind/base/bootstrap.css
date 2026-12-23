@@ -295,7 +295,7 @@ caption {
 }
 
 .form-control::placeholder {
-  color: var(--color-fg-3);
+  color: var(--color-placeholder);
 }
 
 .form-control:disabled {
