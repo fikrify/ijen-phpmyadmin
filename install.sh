@@ -3,14 +3,35 @@
 #
 #   curl -fsSL https://raw.githubusercontent.com/fikrify/feasibly-phpmyadmin/main/install.sh | sh
 #
-# Pass phpMyAdmin's directory if it does not come from Homebrew:
+# Finds phpMyAdmin from Homebrew or XAMPP. Pass its directory if it is
+# somewhere else:
 #
 #   sh install.sh /var/www/phpmyadmin
 #
-# Safe to run again: a theme that is already there is left as it is.
+# On Windows, run it in Git Bash. Safe to run again: a theme that is already
+# there is left as it is.
 set -eu
 
-pma=${1:-$(brew --prefix phpmyadmin)/share/phpmyadmin}
+if [ $# -eq 0 ]; then
+  # Homebrew, then XAMPP on macOS, Linux and Windows
+  for pma in \
+    "$(brew --prefix 2>/dev/null)/opt/phpmyadmin/share/phpmyadmin" \
+    /Applications/XAMPP/xamppfiles/phpmyadmin \
+    /opt/lampp/phpmyadmin \
+    /c/xampp/phpMyAdmin; do
+    if [ -f "$pma/templates/header.twig" ]; then
+      set -- "$pma"
+      break
+    fi
+  done
+fi
+
+if [ $# -eq 0 ]; then
+  echo "phpMyAdmin not found: pass its directory, as in: sh install.sh /var/www/phpmyadmin" >&2
+  exit 1
+fi
+
+pma=$1
 theme="$pma/themes/feasibly"
 header="$pma/templates/header.twig"
 

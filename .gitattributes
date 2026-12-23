@@ -1,0 +1,2 @@
+# Git for Windows checks text out with CRLF, which sh cannot run.
+install.sh text eol=lf
