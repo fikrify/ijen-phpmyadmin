@@ -1,5 +1,6 @@
 #!/bin/sh
-# Installs the Ijen theme into phpMyAdmin, or restores it after an upgrade:
+# Installs the latest release of the Ijen theme into phpMyAdmin, or restores it
+# after an upgrade:
 #
 #   curl -fsSL https://raw.githubusercontent.com/fikrify/ijen-phpmyadmin/main/install.sh | sh
 #
@@ -9,7 +10,8 @@
 #   sh install.sh /var/www/phpmyadmin
 #
 # On Windows, run it in Git Bash, or install.ps1 in PowerShell; keep the two in
-# step. Safe to run again: a theme that is already there is left as it is.
+# step. Safe to run again: a theme that is already there is left as it is, so
+# delete it first to update.
 set -eu
 
 if [ $# -eq 0 ]; then
@@ -43,7 +45,9 @@ fi
 if [ -e "$theme" ]; then
   echo "Theme already in $theme"
 else
-  git clone https://github.com/fikrify/ijen-phpmyadmin.git "$theme"
+  # Redirects to the release's page, whose address ends in its tag.
+  release=$(curl -fsSLo /dev/null -w '%{url_effective}' https://github.com/fikrify/ijen-phpmyadmin/releases/latest)
+  git -c advice.detachedHead=false clone --branch "${release##*/}" https://github.com/fikrify/ijen-phpmyadmin.git "$theme"
 fi
 
 # A theme can only ship CSS, so phpMyAdmin's page header has to load the script

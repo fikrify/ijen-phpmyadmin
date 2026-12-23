@@ -1,5 +1,5 @@
-# Installs the Ijen theme into phpMyAdmin on Windows, or restores it after an
-# upgrade:
+# Installs the latest release of the Ijen theme into phpMyAdmin on Windows, or
+# restores it after an upgrade:
 #
 #   irm https://raw.githubusercontent.com/fikrify/ijen-phpmyadmin/main/install.ps1 | iex
 #
@@ -8,8 +8,9 @@
 #
 #   & ([scriptblock]::Create((irm https://raw.githubusercontent.com/fikrify/ijen-phpmyadmin/main/install.ps1))) D:\xampp\phpMyAdmin
 #
-# Safe to run again: a theme that is already there is left as it is. install.sh
-# does the same on macOS and Linux; keep the two in step.
+# Safe to run again: a theme that is already there is left as it is, so delete it
+# first to update. install.sh does the same on macOS and Linux; keep the two in
+# step.
 param([string]$PhpMyAdmin = 'C:\xampp\phpMyAdmin')
 
 # A scope of its own, so `iex` leaves the session's preferences alone. Errors are
@@ -32,7 +33,8 @@ param([string]$PhpMyAdmin = 'C:\xampp\phpMyAdmin')
             throw 'Git not found: install it from https://git-scm.com/downloads, then open a new PowerShell window'
         }
 
-        git clone https://github.com/fikrify/ijen-phpmyadmin.git $theme
+        $tag = (Invoke-RestMethod https://api.github.com/repos/fikrify/ijen-phpmyadmin/releases/latest).tag_name
+        git -c advice.detachedHead=false clone --branch $tag https://github.com/fikrify/ijen-phpmyadmin.git $theme
         if ($LASTEXITCODE -ne 0) {
             throw "Cannot clone the theme into $theme"
         }

@@ -78,8 +78,10 @@ $cfg['ThemeDefault'] = 'ijen';
 
 ## Update
 
-Run `git pull` in `themes/ijen`, the way you installed it: with `sudo`, or
-as an administrator, if you needed that. Then
+Delete `themes/ijen` and run the install command again to get the latest
+release. If you cloned the theme by hand, run `git pull` in `themes/ijen`
+instead; that follows `main`, which can be ahead of the latest release. Use
+`sudo`, or an administrator's PowerShell, if you needed it to install. Then
 reload phpMyAdmin with <kbd>Ctrl</kbd>/<kbd>Cmd</kbd> + <kbd>Shift</kbd> +
 <kbd>R</kbd>.
 
