@@ -40,8 +40,10 @@ a:has(.icon) {
   @apply no-underline;
 }
 
+/* Every page starts 16px under the tabs: the margin collapses with that of
+   the page's first block, which may be smaller or missing. */
 #page_content {
-  @apply mx-4 pb-6;
+  @apply mx-4 mt-4 pb-6;
 }
 
 #page_content :is(.container, .container-fluid) {
@@ -64,6 +66,26 @@ a:has(.icon) {
 
 #page_content h2 .icon {
   @apply m-0 size-4 bg-fg-3;
+}
+
+/* What opens a page, after the hidden elements phpMyAdmin puts before it,
+   adds nothing to those 16px: a title drops its larger margin, Tracking its
+   line breaks, and a row of cards, whose margins do not collapse, moves up. */
+#page_content :is(h2, br, .row:has(> [class*="col"] > .card)):not(
+  #page_content :not(.modal, .hide, #page_settings_modal, script, style, br, [type="hidden"], div:empty) ~ *,
+  #page_content :not(.modal, .hide, #page_settings_modal, script, style, br, [type="hidden"], div:empty) ~ * *
+) {
+  &:is(h2) {
+    margin-top: 16px !important;
+  }
+
+  &:is(br) {
+    display: none;
+  }
+
+  &:is(.row) {
+    margin-top: -16px;
+  }
 }
 
 /* Rhythm: unrelated blocks sit 16px apart, a heading 24px above its
@@ -2307,42 +2329,75 @@ img[src$="/s_partialtext.png"] {
   --bs-btn-hover-color: var(--color-fg);
   --bs-btn-active-color: var(--color-fg);
 
-  @apply text-fg-2 no-underline hover:text-fg;
+  @apply gap-1.5 no-underline;
+
+  &::after {
+    margin: 0;
+  }
 }
 
 /* Each action is its own small key with a hover fill, so Edit, Copy and
-   Delete read as three targets rather than one run of text. The negative
-   margin keeps the row height. */
-#page_content .table td a:has(.icon) {
-  @apply -my-1 inline-flex items-center rounded-md px-1.5 py-1 text-fg-2;
+   Delete read as three targets rather than one run of text. The fill is a
+   step up from the hovered row's. The negative margin keeps the row height.
+   The rows of More's menu are not keys. */
+#page_content .table td :is(a:has(.icon):not(.dropdown-item), .btn-link:has(.icon), .dropdown-toggle) {
+  @apply -my-1 inline-flex h-[26px] items-center rounded-md align-middle text-fg-2;
 
+  padding: 0 6px !important;
   transition: background-color 0.14s var(--ease-out), color 0.14s var(--ease-out);
+
+  &:is(:hover, .show) {
+    @apply bg-hover-2 text-fg no-underline;
+  }
+
+  &:has(.ic_b_drop, .ic_b_empty, .ic_b_deltbl, .ic_b_usrdrop):hover {
+    @apply bg-red-soft text-red;
+  }
 }
 
-#page_content .table td a:has(.icon):hover {
-  @apply bg-hover text-fg no-underline;
+/* More's menu: the index types, those the column cannot have dimmed in
+   place, then what is not an index under a hairline. */
+#page_content .table td .dropdown-menu {
+  > li > .dropdown-item-text {
+    @apply flex min-h-7 cursor-default items-center px-2 py-0 text-ui text-fg-4;
+  }
+
+  /* The label starts with a non-breaking space. */
+  > li .text-nowrap {
+    @apply flex items-center gap-1;
+  }
+
+  > li .icon {
+    @apply m-0;
+  }
+
+  > .fulltext + li {
+    @apply mt-1 border-t border-line pt-1;
+  }
 }
 
 /* Browse's action cells hold one key each: half the cell padding sets the
-   keys 8px apart, label to next icon 20px, icon to its label 8px. */
+   keys 8px apart, label to next icon 20px, icon to its label 8px. The grid
+   clips each cell's text to its line, which would cut the key's fill. */
 #page_content .table_results td.d-print-none:has(a .icon) {
   @apply px-1;
+
+  > span {
+    overflow: visible;
+  }
 }
 
 #page_content .table td :is(a, button) .icon {
   background-color: var(--color-fg-3) !important;
+  transition: background-color 0.14s var(--ease-out);
 }
 
 #page_content .table td :is(a, button):hover .icon {
   background-color: var(--color-fg) !important;
 }
 
-#page_content .table td a:has(:is(.ic_b_drop, .ic_b_empty, .ic_b_deltbl, .ic_b_usrdrop)):hover {
-  @apply text-red;
-
-  .icon {
-    background-color: var(--color-red) !important;
-  }
+#page_content .table td :is(a, .btn-link):has(:is(.ic_b_drop, .ic_b_empty, .ic_b_deltbl, .ic_b_usrdrop)):hover .icon {
+  background-color: var(--color-red) !important;
 }
 
 /* Server variables: names and values read left to right as pairs. Fixed

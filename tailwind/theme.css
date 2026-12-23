@@ -55,6 +55,8 @@
   --color-field-2: #161616;
   --color-field-hover: #282828;
   --color-hover: #ffffff0d;
+  /* A control on a row that already carries the hover fill */
+  --color-hover-2: #ffffff1a;
   --color-editor-line: #ffffff08;
 
   /* Text */

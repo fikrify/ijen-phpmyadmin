@@ -1501,10 +1501,10 @@ table.show_create {
   font-size: smaller;
 }
 
-/* Console styles */
+/* Console styles: open or closed, in line with the page's 16px margins */
 #pma_console_container {
   position: fixed;
-  inset: auto 0 0;
+  inset: auto 16px 0;
   margin-inline-start: -1px;
   z-index: 100;
   pointer-events: none;
@@ -1559,11 +1559,9 @@ table.show_create {
     border-radius: var(--radius-lg) var(--radius-lg) 0 0;
     cursor: ns-resize;
 
-    /* In line with the page's 16px margin */
     &.collapsed {
       display: inline-flex;
-      max-width: calc(100% - 32px);
-      margin-inline-start: 16px;
+      max-width: 100%;
       vertical-align: bottom;
       cursor: default;
       box-shadow: var(--shadow-pop);
@@ -1916,7 +1914,7 @@ table.show_create {
     inset-inline-start: 6%;
     top: 0;
     border: 1px solid var(--color-line-2);
-    border-radius: var(--radius-lg) 0 0 0;
+    border-radius: var(--radius-lg) var(--radius-lg) 0 0;
     overflow: hidden;
     background: var(--color-popover);
     box-shadow: var(--shadow-pop);
