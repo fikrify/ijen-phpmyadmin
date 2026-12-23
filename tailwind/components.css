@@ -2145,8 +2145,8 @@ img[src$="/s_partialtext.png"] {
 }
 
 /* In results it is a 28px key that keeps the header row's height, its glyph
-   in line with the checkboxes below. */
-.table_results th.column_action > a {
+   in line with the checkboxes below. js/makegrid.js wraps the link in a span. */
+.table_results th.column_action a:has(> .fulltext) {
   @apply -my-1.5 -ms-1.5 inline-flex size-7 items-center justify-center rounded-md align-middle hover:bg-hover;
 
   transition: background-color 0.14s var(--ease-out), color 0.14s var(--ease-out);
