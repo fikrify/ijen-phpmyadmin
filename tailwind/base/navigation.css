@@ -19,8 +19,7 @@
   }
 
   select {
-    &#select_server,
-    &#lightm_db {
+    &#select_server {
       width: 100%;
     }
   }
@@ -37,8 +36,6 @@
   #pmalogo,
   #serverChoice,
   #navipanellinks,
-  #recentTableList,
-  #favoriteTableList,
   #databaseList,
   div.pageselector.dbselector {
     text-align: center;
@@ -67,9 +64,9 @@
 
     #imgpmalogo {
       box-sizing: border-box;
-      width: 132px;
+      width: 141px;
       height: 28px;
-      padding-left: 132px;
+      padding-left: 141px;
       overflow: hidden;
       background: var(--cx-logo) no-repeat 0 0 / contain;
     }
@@ -116,7 +113,6 @@
     width: 200px;
   }
 
-  #favoriteTableList select,
   #serverChoice select {
     width: 80%;
   }

@@ -1,11 +1,11 @@
 :root {
-  --loading-glyph: url("../img/loading-ascii.svg");
+  --loading-glyph: url("../img/loading-braille.svg");
 }
 
 /* Select motion in the page, not in the external SVG image. */
 @media (prefers-reduced-motion: no-preference) {
   :root {
-    --loading-glyph: url("../img/loading-ascii.svg#spin");
+    --loading-glyph: url("../img/loading-braille.svg#spin");
   }
 }
 

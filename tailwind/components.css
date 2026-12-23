@@ -1,7 +1,7 @@
 /*
  * Ijen components on phpMyAdmin markup: a panel toolbar over a canvas of
- * bordered cards, filled borderless fields, a blue split-tone primary button,
- * mono result grids with 28px rows and soft status pills.
+ * bordered cards, filled borderless fields, a flat blue primary button with a
+ * lit top edge, mono result grids with 28px rows and soft status pills.
  */
 
 /* Page */
@@ -847,7 +847,7 @@ div.tools {
 .btn-primary,
 .btn-danger,
 .btn-success,
-:is(#createViewModalGoButton, #enumEditorGoButton, #designerModalGoButton, #designerModalYesButton, #buildQuerySubmitButton, #previewSQLConfirmOkButton, #addChartButton) {
+:is(#createViewModalGoButton, #enumEditorGoButton, #designerModalGoButton, #designerModalYesButton, #buildQuerySubmitButton, #previewSQLConfirmOkButton, #addChartButton, #saveAndCloseBtn, #rangeSearchModalGo, #dataPointSaveButton) {
   --bs-btn-color: var(--color-on-accent);
   --bs-btn-hover-color: var(--color-on-accent);
   --bs-btn-active-color: var(--color-on-accent);
@@ -1609,6 +1609,66 @@ textarea.sql {
   --bs-alert-bg: var(--color-field-2);
 }
 
+/* A failed query: a small red title, the query in a box of its own and the
+   server's answer. phpMyAdmin titles it with an `h1` and leaves an empty code
+   block, empty paragraphs and a line break around the query. */
+.alert:has(> h1) {
+  --bs-alert-bg: color-mix(in srgb, var(--color-red) 7%, var(--color-card));
+  --bs-alert-border-color: color-mix(in srgb, var(--color-red) 22%, transparent);
+
+  @apply flex flex-col gap-2 px-4 py-3.5;
+
+  > * {
+    @apply m-0;
+  }
+
+  > h1 {
+    @apply flex items-center gap-2 font-sans text-body font-semibold tracking-normal text-red;
+
+    &::before {
+      @apply size-4 shrink-0;
+
+      content: "";
+      background: currentColor;
+      mask: url("../img/tabler/alert-circle.svg") center / contain no-repeat;
+    }
+  }
+
+  > p {
+    @apply flex flex-wrap items-center gap-x-2 text-caption text-fg-2;
+
+    strong {
+      @apply font-medium;
+    }
+
+    .icon {
+      @apply m-0;
+    }
+  }
+
+  > ol {
+    @apply ps-5 text-ui;
+  }
+
+  /* A query that cannot be parsed comes as a bare paragraph. */
+  > pre,
+  > p:has(> .copyQueryBtn) + p {
+    @apply block rounded-lg border border-line bg-card px-3 py-2.5 font-mono text-ui wrap-anywhere text-fg;
+  }
+
+  > pre > code {
+    @apply p-0 whitespace-pre-wrap;
+  }
+
+  > code {
+    @apply text-ui font-medium wrap-anywhere text-fg;
+  }
+
+  > :is(p:empty, p:has(> code:empty), br) {
+    @apply hidden;
+  }
+}
+
 .badge {
   @apply rounded-xs font-medium;
 }
@@ -1829,7 +1889,7 @@ div.pageselector {
   content: "No rows";
   display: table-caption;
   caption-side: bottom;
-  background-image: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%235c5c5c' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'><rect x='3' y='4' width='18' height='16' rx='2'/><path d='M3 10h18M10 10v10'/></svg>");
+  background-image: var(--cx-no-rows);
   background-position: center top 24px;
   background-repeat: no-repeat;
   background-size: 20px;
@@ -2137,11 +2197,11 @@ img:is([src$="/s_fulltext.png"], [src$="/s_partialtext.png"]) {
 
   object-position: 100px 0;
   background: currentColor;
-  mask: url("../img/tabler/article.svg") center / contain no-repeat;
+  mask: url("../img/tabler/arrow-autofit-width.svg") center / contain no-repeat;
 }
 
 img[src$="/s_partialtext.png"] {
-  mask-image: url("../img/tabler/align-box-left-middle.svg");
+  mask-image: url("../img/tabler/arrow-autofit-content.svg");
 }
 
 /* In results it is a 28px key that keeps the header row's height, its glyph
@@ -2814,10 +2874,6 @@ button.mult_submit .icon {
     }
   }
 
-  input.edit_mode_active {
-    @apply bg-blue-soft text-blue-text;
-  }
-
   /* Page keys: phpMyAdmin's "<<", "<", "&nbsp;>" and "&nbsp;>>" values hide
      under the form's chevron. Text-mode captions keep their words. */
   input[name="navig"]:is([value="<<"], [value="<"], [value="\a0>"], [value="\a0>>"]) {
@@ -2955,8 +3011,7 @@ form[name="displayOptionsForm"] > .mb-3:has(> [data-bs-toggle="collapse"]) {
 
 /* The executed query, as the query card's editor */
 .result_query div.sqlOuter,
-#PMA_slidingMessage code.sql,
-div.sqlvalidate {
+#PMA_slidingMessage code.sql {
   @apply rounded-lg border border-line bg-card px-3 py-2 font-mono text-ui;
 }
 
@@ -2987,8 +3042,7 @@ div.sqlvalidate {
 .modal-content,
 .dropdown-menu,
 .popupContent,
-.cList,
-#TooltipContainer {
+.cList {
   @apply shadow-pop;
 }
 
@@ -3081,7 +3135,7 @@ div.sqlvalidate {
     @apply m-0;
   }
 
-  > :is(.btn-primary, .btn-danger, #createViewModalGoButton, #enumEditorGoButton, #designerModalGoButton, #designerModalYesButton, #buildQuerySubmitButton, #previewSQLConfirmOkButton, #addChartButton) {
+  > :is(.btn-primary, .btn-danger, #createViewModalGoButton, #enumEditorGoButton, #designerModalGoButton, #designerModalYesButton, #buildQuerySubmitButton, #previewSQLConfirmOkButton, #addChartButton, #saveAndCloseBtn, #rangeSearchModalGo, #dataPointSaveButton) {
     order: 1;
   }
 }
@@ -3105,7 +3159,8 @@ div.sqlvalidate {
 }
 
 /* Tabs span the modal and share its width out between them, on a track in
-   the modal header's colour; light mode's is white, so its track stays grey. */
+   the modal header's colour; light mode's is white, so its track takes the
+   input fields' colour. */
 :is(.modal-body, .ui-dialog-content) .nav-tabs {
   @apply mb-3 flex w-full bg-track-popover;
 
@@ -3277,6 +3332,15 @@ div.sqlvalidate {
   mask-image: url("../img/tabler/alert-circle.svg");
 }
 
+/* A failed query brings its own title and glyph. */
+#page_content .ajax_notification > .alert:has(> h1) {
+  @apply items-stretch py-3;
+
+  &::before {
+    content: none;
+  }
+}
+
 .ui-widget,
 .ui-widget input,
 .ui-widget select,
@@ -3419,16 +3483,6 @@ a.ui-button:active,
     @apply mt-0 border-t border-line px-4 py-2.5;
   }
 
-  .ui-dialog-buttonpane button {
-    @apply h-7 px-3 py-0 text-ui font-medium;
-  }
-
-  .ui-dialog-buttonpane button:first-child {
-    @apply font-semibold text-on-accent shadow-button;
-
-    background: linear-gradient(180deg, var(--color-blue) 0 49%, var(--color-blue-lower) 50% 100%);
-  }
-
   .ui-dialog-titlebar-close {
     @apply -mt-3 size-6 rounded-sm border-0 bg-transparent p-0 text-fg-2;
 
@@ -3510,10 +3564,6 @@ a.ui-button:active,
       border-color: var(--color-blue-text);
       box-shadow: none;
     }
-  }
-
-  > .ui-dialog-buttonpane button {
-    @apply h-8;
   }
 }
 
@@ -3827,8 +3877,7 @@ form[action*="two-factor"] label.d-block:has(> input[type="radio"]) {
    Bootstrap's `.tooltip`, which holds them at opacity 0, and jQuery UI's
    widget box, whose popover fill and 1em text this outranks. They follow
    the cursor, so they only fade and settle in from their top-left corner. */
-.ui-tooltip.tooltip,
-#TooltipContainer {
+.ui-tooltip.tooltip {
   @apply max-w-72 rounded-md border border-line-2 bg-tooltip px-2.5 py-1.5 text-caption/[1.45] font-medium text-on-tooltip shadow-pop;
 
   opacity: 1;
@@ -3923,8 +3972,7 @@ body#loginform {
   .pma_quick_warp .drop_list:hover ul,
   .popupContent,
   .cList,
-  .ui-tooltip.tooltip,
-  #TooltipContainer {
+  .ui-tooltip.tooltip {
     animation-name: cx-fade;
   }
 
