@@ -1,5 +1,5 @@
 /*
- * Light mode: ClientX's light theme (krakatoa-light/*) over the dark tokens.
+ * Light mode: Ijen's light theme over the dark tokens.
  * js/color-mode.js sets `data-bs-theme="light"` on the page's root.
  */
 
@@ -26,7 +26,7 @@
 
   --color-fg: #3d3d45;
   --color-fg-2: #686871;
-  /* ClientX's #95959c is about 3:1 on white; this is 4.5:1 on cards and fields. */
+  /* Any lighter drops below 4.5:1 on cards and fields. */
   --color-fg-3: #6e6e77;
   --color-fg-4: #b3b3b9;
   --color-gutter: #b4b4b9;

@@ -1,7 +1,7 @@
 {
   "name": "phpmyadmin-theme-ijen",
   "version": "1.0.0",
-  "description": "phpMyAdmin theme after the ClientX design, dark and light",
+  "description": "Ijen theme for phpMyAdmin, dark and light",
   "private": true,
   "license": "GPL-2.0",
   "type": "module",

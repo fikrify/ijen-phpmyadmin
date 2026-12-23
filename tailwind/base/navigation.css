@@ -1,4 +1,4 @@
-/* Navigation panel: ClientX's left panel. */
+/* Navigation panel: Ijen's left panel. */
 #pma_navigation {
   width: 264px;
   position: fixed;
@@ -267,7 +267,7 @@
       background-color: var(--color-hover);
     }
 
-    /* The open item is ClientX's selected row: solid blue, white label. The
+    /* The open item is Ijen's selected row: solid blue, white label. The
        fill covers the item's own 28px row, not its expanded children. */
     &.selected {
       background: linear-gradient(var(--color-blue), var(--color-blue)) no-repeat 0 0 / 100% 28px;
@@ -339,7 +339,7 @@
         width: 2.5em;
       }
 
-      /* ClientX's tree shows depth by indent alone, without connector lines. */
+      /* Ijen's tree shows depth by indent alone, without connector lines. */
       i,
       b {
         display: none;
@@ -406,7 +406,7 @@
   }
 }
 
-/* Fast filter: ClientX's filled search field, its clear key inside the
+/* Fast filter: Ijen's filled search field, its clear key inside the
    field's right edge as the same X glyph dialogs close with. */
 li.fast_filter {
   padding: 4px 12px 4px 0.75em;

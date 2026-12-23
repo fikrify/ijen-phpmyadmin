@@ -1,8 +1,8 @@
 {
     "name": "Ijen",
     "version": "5.2",
-    "description": "ClientX look in dark and light, built with Tailwind CSS",
+    "description": "Ijen look in dark and light, built with Tailwind CSS",
     "author": "fikrifyanto",
-    "url": "https://app.wonder.so/fikrify/files/01a181e0-445d-769e-86aa-39da99348a2f",
+    "url": "https://github.com/fikrify/ijen-phpmyadmin",
     "supports": ["5.2"]
 }
