@@ -1568,14 +1568,33 @@ textarea.sql {
   @apply font-mono;
 }
 
-/* Status: soft tints with a matching label colour */
+/* Status: cards tinted and edged in the colour of their purpose, behind one
+   glyph. Only some of phpMyAdmin's messages bring a glyph, so it is drawn here
+   and theirs hidden; long messages wrap beside it. */
 
 .alert {
+  --tone: var(--color-fg-3);
+  --glyph: url("../img/tabler/info-circle.svg");
   --bs-alert-color: var(--color-fg);
-  --bs-alert-border-color: transparent;
+  --bs-alert-bg: color-mix(in srgb, var(--tone) 7%, var(--color-card));
+  --bs-alert-border-color: color-mix(in srgb, var(--tone) 22%, transparent);
   --bs-alert-link-color: var(--color-blue-text);
 
-  @apply block text-ui;
+  @apply block ps-[38px] text-ui;
+
+  &::before {
+    @apply absolute start-3.5 size-4;
+
+    content: "";
+    top: calc(var(--bs-alert-padding-y) + (1lh - 16px) / 2);
+    background: var(--tone);
+    mask: var(--glyph) center / contain no-repeat;
+  }
+
+  > :is(.ic_s_success, .ic_s_okay, .ic_s_notice, .ic_s_info, .ic_s_attention, .ic_s_error):first-child,
+  > .text-nowrap:first-child > .ic_s_notice:first-child {
+    @apply hidden;
+  }
 
   .icon {
     @apply m-0 mr-2 align-[-3px];
@@ -1588,35 +1607,33 @@ textarea.sql {
 
 .alert-primary,
 .alert-info {
-  --bs-alert-bg: var(--color-blue-tint);
+  --tone: var(--color-blue);
 }
 
 .alert-success {
-  --bs-alert-bg: var(--color-green-soft);
+  --tone: var(--color-green);
+  --glyph: url("../img/tabler/circle-check.svg");
 }
 
 .alert-warning {
-  --bs-alert-bg: var(--color-yellow-soft);
+  --tone: var(--color-yellow);
+  --glyph: url("../img/tabler/alert-triangle.svg");
 }
 
 .alert-danger {
-  --bs-alert-bg: var(--color-red-soft);
-}
-
-.alert-secondary,
-.alert-light,
-.alert-dark {
-  --bs-alert-bg: var(--color-field-2);
+  --tone: var(--color-red);
+  --glyph: url("../img/tabler/alert-circle.svg");
 }
 
 /* A failed query: a small red title, the query in a box of its own and the
    server's answer. phpMyAdmin titles it with an `h1` and leaves an empty code
    block, empty paragraphs and a line break around the query. */
 .alert:has(> h1) {
-  --bs-alert-bg: color-mix(in srgb, var(--color-red) 7%, var(--color-card));
-  --bs-alert-border-color: color-mix(in srgb, var(--color-red) 22%, transparent);
-
   @apply flex flex-col gap-2 px-4 py-3.5;
+
+  &::before {
+    content: none;
+  }
 
   > * {
     @apply m-0;
@@ -1630,7 +1647,7 @@ textarea.sql {
 
       content: "";
       background: currentColor;
-      mask: url("../img/tabler/alert-circle.svg") center / contain no-repeat;
+      mask: var(--glyph) center / contain no-repeat;
     }
   }
 
@@ -3305,39 +3322,19 @@ form[name="displayOptionsForm"] > .mb-3:has(> [data-bs-toggle="collapse"]) {
   }
 }
 
-/* The alert inside a toast is reduced to text behind a status glyph. */
+/* The alert inside a toast is reduced to text behind its glyph. */
 #page_content .ajax_notification > .alert {
   --bs-alert-bg: transparent;
 
   @apply m-0 inline-flex items-center gap-2 border-0 p-0 text-ui font-medium text-fg;
 
   &::before {
-    @apply size-4 shrink-0;
-
-    content: "";
-    background: var(--toast);
-    mask: url("../img/tabler/info-circle.svg") center / contain no-repeat;
+    @apply static shrink-0;
   }
-}
 
-#page_content .ajax_notification > .alert-success::before {
-  mask-image: url("../img/tabler/circle-check.svg");
-}
-
-#page_content .ajax_notification > .alert-warning::before {
-  mask-image: url("../img/tabler/alert-triangle.svg");
-}
-
-#page_content .ajax_notification > .alert-danger::before {
-  mask-image: url("../img/tabler/alert-circle.svg");
-}
-
-/* A failed query brings its own title and glyph. */
-#page_content .ajax_notification > .alert:has(> h1) {
-  @apply items-stretch py-3;
-
-  &::before {
-    content: none;
+  /* A failed query */
+  &:has(> h1) {
+    @apply items-stretch py-3;
   }
 }
 
