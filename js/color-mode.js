@@ -154,10 +154,13 @@
     toolbar.append(toggle);
   });
 
-  // Designer: picking a table in the tables list scrolls the window to it, but
-  // in this theme the board scrolls instead. Here because phpMyAdmin's header
-  // loads no other script of the theme.
   document.addEventListener('click', function (event) {
+    // phpMyAdmin scrolls the document; standalone Browse scrolls its card.
+    if (!event.ctrlKey && !event.metaKey && event.target.closest('#goto_pagetop, #server-breadcrumb')) {
+      document.querySelector('#page_content:has(> .sqlqueryresults .table_results)')?.scrollTo({ top: 0 });
+    }
+
+    // Designer's table list likewise targets a scroller inside the page.
     const name = event.target.closest('.designer_Tabs, .designer_Tabs2');
     if (name) {
       document.getElementById(name.getAttribute('designer_url_table_name'))

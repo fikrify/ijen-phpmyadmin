@@ -59,23 +59,77 @@
 
     .navbar {
       block-size: 48px;
-      padding-inline: 12px;
+      /* Center the menu toggle under the database drawer toggle. */
+      padding-inline: 6px;
     }
 
     .navbar-toggler {
-      inline-size: 40px;
-      block-size: 40px;
+      display: grid;
+      place-items: center;
+      inline-size: 44px;
+      block-size: 44px;
       padding: 0;
+      background: transparent;
+      color: var(--color-fg-2);
+
+      /* The visual highlight is smaller than the touch target. */
+      &::before {
+        content: "";
+        grid-area: 1 / 1;
+        inline-size: 32px;
+        block-size: 32px;
+        border-radius: var(--radius-md);
+        background: var(--menu-toggle-fill, transparent);
+      }
+
+      &:focus {
+        box-shadow: none;
+      }
+
+      &:focus-visible::before {
+        outline: 2px solid var(--color-blue-text);
+        outline-offset: 1px;
+      }
+
+      &:active {
+        --menu-toggle-fill: var(--color-hover);
+        color: var(--color-fg);
+      }
+
+      @media (hover: hover) and (pointer: fine) {
+        &:hover {
+          --menu-toggle-fill: var(--color-hover);
+          color: var(--color-fg);
+        }
+      }
+
+      &[aria-expanded="true"] {
+        --menu-toggle-fill: var(--color-blue-soft);
+        color: var(--color-blue-text);
+
+        .navbar-toggler-icon {
+          mask-image: url("../img/tabler/x.svg");
+        }
+      }
+
+      .navbar-toggler-icon {
+        grid-area: 1 / 1;
+        inline-size: 18px;
+        block-size: 18px;
+        background: currentColor;
+        mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'%3E%3Cpath d='M3 5h12M3 9h12M3 13h12' stroke='black' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E") center / contain no-repeat;
+      }
     }
   }
 
   #navbarNav {
     position: absolute;
-    inset-block-start: 100%;
-    inset-inline: 0;
+    inset-block-start: calc(100% + 4px);
+    inset-inline: 8px;
     inline-size: auto !important;
     background: var(--color-panel);
-    border-block: 1px solid var(--color-line);
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius-xl);
     box-shadow: var(--shadow-pop);
 
     &.collapsing {
