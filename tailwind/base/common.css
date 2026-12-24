@@ -2395,10 +2395,6 @@ body .ui-dialog {
     width: 96% !important;
   }
 
-  #page_nav_icons {
-    display: none;
-  }
-
   .tdblock tr td {
     display: block;
   }

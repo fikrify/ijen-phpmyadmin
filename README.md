@@ -3,6 +3,9 @@
 A theme for phpMyAdmin 5.2 with a dark and a light mode. A button in the top
 toolbar switches between them, and your browser remembers the choice.
 
+On phones, the database tree opens over the page, and a separate menu holds
+the page tabs. Wide result tables scroll inside their own panels.
+
 | Dark | Light |
 | --- | --- |
 | ![Browsing a table in dark mode](screenshots/browse-dark.webp) | ![Browsing a table in light mode](screenshots/browse-light.webp) |
@@ -70,7 +73,9 @@ $cfg['ThemeDefault'] = 'ranu';
    ```
 
 2. In phpMyAdmin's `templates/header.twig`, add this line above the one that
-   links `jquery-ui.css`. Without it the theme works, but stays dark:
+   links `jquery-ui.css`. It enables the color switch and the keyboard-accessible
+   mobile drawer. Without it, Ranu stays dark and uses phpMyAdmin's built-in
+   navigation toggle:
 
    ```twig
    {% if theme_path ends with '/ranu' %}<script src="{{ theme_path }}/js/color-mode.js?{{ version }}"></script>{% endif %}

@@ -32,6 +32,7 @@
 @import "./components.css";
 @import "./base/loading.css";
 @import "./light.css";
+@import "./responsive.css";
 
 /* Ranu's dark theme, the default; light.css holds the light one. */
 @theme static {

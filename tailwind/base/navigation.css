@@ -635,8 +635,13 @@ li.fast_filter {
   z-index: 801;
 }
 
-/* phpMyAdmin updates the toggle's arrow text and title on resize. */
-#pma_navigation_collapser {
+#ranu_mobile_navigation_toggle {
+  display: none;
+}
+
+/* phpMyAdmin updates the native toggle's arrow text and title on resize. */
+#pma_navigation_collapser,
+#ranu_mobile_navigation_toggle {
   width: 26px;
   height: 26px;
   margin: 11px 0 0 8px;
