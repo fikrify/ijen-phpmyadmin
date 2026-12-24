@@ -173,16 +173,32 @@ a:has(.icon) {
 
   max-height: calc(100dvh - 128px);
 
+  /* Keep the grid flush with the border after makegrid.js moves .data. */
+  > .data:has(> .table_results) {
+    @apply mb-0;
+  }
+
+  /* The wrapper paints the rounded background, even when its overflow is
+     visible so the outer scroller can keep the header sticky. */
   .table_results {
-    @apply mb-0 rounded-none border-0;
+    @apply mb-0 rounded-none border-0 bg-transparent;
 
     > thead th.position-sticky {
       top: 0;
     }
+
+    /* Left-side actions leave a trailing spacer in the headers but not in
+       the data rows. It must not reserve width past the row highlight. */
+    &:has(> thead > tr > td.d-print-none:last-child) {
+      > thead > tr > td.d-print-none:last-child,
+      > tbody > .repeating_header_row > th:last-child {
+        display: none;
+      }
+    }
   }
 
   .table_results::after {
-    @apply rounded-none border-0;
+    @apply rounded-none border-0 bg-transparent;
   }
 }
 
@@ -2002,14 +2018,15 @@ div.pageselector {
     @apply m-0 mr-1;
   }
 
-  /* Captions and column groups precede the first painted row. */
-  > thead:first-of-type > tr:first-child,
-  &:not(:has(> thead)) > tbody:first-of-type > tr:first-child {
-    > :nth-child(1 of :not(.hide, [hidden])) {
+  /* Captions and column groups precede the first painted row.
+     Designer cards clip their rows at the card border instead. */
+  &:not(:where(.designer_tab)) > thead:first-of-type > tr:first-child,
+  &:not(:where(.designer_tab), :has(> thead)) > tbody:first-of-type > tr:first-child {
+    > :nth-child(1 of :not(.hide, [hidden], [style*="display: none"])) {
       @apply rounded-ss-xl;
     }
 
-    > :nth-last-child(1 of :not(.hide, [hidden])) {
+    > :nth-last-child(1 of :not(.hide, [hidden], [style*="display: none"], :where(.table_results > thead > tr > td.d-print-none:last-child))) {
       @apply rounded-se-xl;
     }
   }
@@ -2019,12 +2036,14 @@ div.pageselector {
       @apply border-b-0;
     }
 
-    > :last-child > :last-child > :first-child {
-      @apply rounded-bl-xl;
-    }
+    &:not(:where(.designer_tab)) > :last-child > :last-child {
+      > :nth-child(1 of :not(.hide, [hidden], [style*="display: none"])) {
+        @apply rounded-es-xl;
+      }
 
-    > :last-child > :last-child > :last-child {
-      @apply rounded-br-xl;
+      > :nth-last-child(1 of :not(.hide, [hidden], [style*="display: none"])) {
+        @apply rounded-ee-xl;
+      }
     }
   }
 
@@ -2294,6 +2313,11 @@ button.mult_submit[value="copy"] .icon.ic_b_insrow {
 #topmenu .nav-link[href*="/server/binlog"] .icon.ic_s_tbl,
 #page_content h2:has(+ form[action*="/server/binlog"]) .icon.ic_s_tbl {
   mask-image: url("../img/tabler/align-box-left-top.svg");
+}
+
+/* Designer shares its icon class with Relation view. */
+#topmenu .nav-link[href*="/database/designer"] .icon.ic_b_relations {
+  mask-image: url("../img/tabler/triangle-square-circle.svg");
 }
 
 /* Create table: the name and column count bar is a card above the grid,

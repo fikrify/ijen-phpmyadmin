@@ -265,8 +265,8 @@ for (const [file, [name, tone]] of Object.entries(files)) {
 // 2. Mask sources.
 // jQuery UI (carets, and arrow-autofit-content as its resize grip), sortable
 // headers, the designer's card toggle, the sidebar toggle, Copy to clipboard,
-// Binary log and the colour mode toggle (sun, moon) also use masks.
-const used = new Set([...Object.values(classes).map(([name]) => name), "x", "check", "arrow-autofit-content", "caret-left", "caret-right", "caret-up-down", "chevron-down", "layout-sidebar", "copy", "align-box-left-top", "sun", "moon"]);
+// Binary log, the Designer tab and the colour mode toggle also use masks.
+const used = new Set([...Object.values(classes).map(([name]) => name), "x", "check", "arrow-autofit-content", "caret-left", "caret-right", "caret-up-down", "chevron-down", "layout-sidebar", "copy", "align-box-left-top", "triangle-square-circle", "sun", "moon"]);
 const maskDir = path.join(imgDir, "tabler");
 fs.rmSync(maskDir, { recursive: true, force: true });
 fs.mkdirSync(maskDir);

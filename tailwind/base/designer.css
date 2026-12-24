@@ -58,12 +58,16 @@
   scrollbar-color: var(--color-line-2) transparent;
   scrollbar-width: thin;
   border-radius: var(--board-radius);
-  background-color: var(--color-panel);
+  background-color: var(--color-bg);
   background-image: radial-gradient(var(--color-line-2) 1px, transparent 1px);
   background-position: left top;
   background-size: 20px 20px;
   background-attachment: local;
   box-shadow: 0 0 0 1px var(--color-line);
+
+  :root[data-bs-theme="light"] & {
+    background-color: var(--color-panel);
+  }
 }
 
 #name-panel ~ #canvas_outer {
@@ -100,6 +104,7 @@ canvas.designer {
 
   border-color: var(--color-line-2);
   border-radius: var(--radius-lg);
+  overflow: hidden;
   background: var(--color-popover);
   box-shadow: 0 8px 24px -8px var(--color-shadow-lg);
   font-size: var(--text-caption);
@@ -127,22 +132,6 @@ canvas.designer {
 
   > tbody > tr:last-child > * {
     padding-bottom: 6px;
-  }
-
-  > :first-child > :first-child > :first-child {
-    border-top-left-radius: var(--radius-lg);
-  }
-
-  > :first-child > :first-child > :last-child {
-    border-top-right-radius: var(--radius-lg);
-  }
-
-  > :last-child > :last-child > :first-child {
-    border-bottom-left-radius: var(--radius-lg);
-  }
-
-  > :last-child > :last-child > :last-child {
-    border-bottom-right-radius: var(--radius-lg);
   }
 
   img {
@@ -185,7 +174,7 @@ canvas.designer {
 
 /* The display field */
 .table.designer_tab > tbody > tr.tab_field_3 > * {
-  background: var(--color-yellow-soft);
+  background: var(--color-blue-soft);
   color: var(--color-fg);
 }
 
