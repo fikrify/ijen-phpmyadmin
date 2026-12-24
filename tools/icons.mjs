@@ -17,7 +17,7 @@ import { Resvg } from "@resvg/resvg-js";
 const root = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
 const tablerDir = path.join(root, "node_modules/@tabler/icons/icons");
 const imgDir = path.join(root, "img");
-const outlineIcons = new Set(["refresh"]);
+const outlineIcons = new Set(["link-plus", "refresh"]);
 const tablerPath = (name) => path.join(tablerDir, outlineIcons.has(name) ? "outline" : "filled", `${name}.svg`);
 
 // Tones map to theme tokens for masks and to the same fixed colours for image
@@ -192,7 +192,7 @@ const files = {
   "designer/page_delete.png": ["file-x", "danger"],
   "designer/page_edit.png": ["file-pencil", "muted"],
   "designer/query_builder.png": ["filter", "muted"],
-  "designer/relation.png": ["relation-one-to-many", "muted"],
+  "designer/relation.png": ["link-plus", "muted"],
   "designer/reload.png": ["refresh", "muted"],
   "designer/resize.png": ["arrow-autofit-content", "subtle"],
   "designer/resizeright.png": ["arrow-autofit-width", "subtle"],
