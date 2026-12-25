@@ -13,6 +13,7 @@ positioning; other browsers use page scrolling.
 | ![Browsing a table in dark mode](screenshots/browse-dark.webp) | ![Browsing a table in light mode](screenshots/browse-light.webp) |
 | ![Table structure in dark mode](screenshots/structure-dark.webp) | ![Table structure in light mode](screenshots/structure-light.webp) |
 | ![The SQL editor in dark mode](screenshots/sql-dark.webp) | ![The SQL editor in light mode](screenshots/sql-light.webp) |
+| ![The designer in dark mode](screenshots/designer-dark.webp) | ![The designer in light mode](screenshots/designer-light.webp) |
 
 ## Install
 
