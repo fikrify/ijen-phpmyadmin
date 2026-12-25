@@ -203,9 +203,7 @@ canvas.designer {
 }
 
 .scroll_tab {
-  overflow: auto;
   width: 100%;
-  max-height: min(500px, 100dvh - var(--board-top) - var(--board-bottom) - 120px);
 
   /* The script appends the rows straight into the table, without a tbody,
      so the grid's row rules reach one level too deep: they would pad the
@@ -414,6 +412,8 @@ a {
   right: var(--board-inset);
   margin: 8px;
   padding: 6px;
+  max-block-size: min(500px, 100dvh - var(--board-top) - var(--board-bottom) - 16px);
+  overflow: auto;
   border: 1px solid var(--color-line-2);
   border-radius: var(--radius-lg);
   background-color: var(--color-popover);

@@ -8,9 +8,8 @@
 #
 #   & ([scriptblock]::Create((irm https://raw.githubusercontent.com/fikrify/ranu-phpmyadmin/main/install.ps1))) D:\xampp\phpMyAdmin
 #
-# Safe to run again: a theme that is already there is left as it is, so delete it
-# first to update. install.sh does the same on macOS and Linux; keep the two in
-# step.
+# Safe to run again: a theme that already has a manifest is left as it is, so
+# delete it first to update. install.sh does the same on macOS and Linux.
 param([string]$PhpMyAdmin = 'C:\xampp\phpMyAdmin')
 
 # A scope of its own, so `iex` leaves the session's preferences alone. Errors are
@@ -26,9 +25,18 @@ param([string]$PhpMyAdmin = 'C:\xampp\phpMyAdmin')
     $theme = Join-Path $pma 'themes\ranu'
     $header = Join-Path $pma 'templates\header.twig'
 
-    if (Test-Path -LiteralPath $theme) {
+    if (Test-Path -LiteralPath (Join-Path $theme 'theme.json') -PathType Leaf) {
         Write-Host "Theme already in $theme"
     } else {
+        if (Test-Path -LiteralPath $theme) {
+            if (-not (Test-Path -LiteralPath $theme -PathType Container)) {
+                throw "Cannot install into ${theme}: expected a directory"
+            }
+            if (Get-ChildItem -LiteralPath $theme -Force | Select-Object -First 1) {
+                throw "Incomplete theme in ${theme}: move it aside before reinstalling"
+            }
+        }
+
         if (-not (Get-Command git -ErrorAction SilentlyContinue)) {
             throw 'Git not found: install it from https://git-scm.com/downloads, then open a new PowerShell window'
         }

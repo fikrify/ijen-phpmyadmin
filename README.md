@@ -3,8 +3,10 @@
 A theme for phpMyAdmin 5.2 with a dark and a light mode. A button in the top
 toolbar switches between them, and your browser remembers the choice.
 
-On phones, the database tree opens over the page, and a separate menu holds
-the page tabs. Wide result tables scroll inside their own panels.
+The latest release (`v1.1.0`) does not include the mobile drawer, separate
+page-tab menu, or Browse scroll panels. To use those features now, follow the
+[manual install](#by-hand) from `main`. Browse uses page scrolling on browsers
+that do not support CSS anchor positioning.
 
 | Dark | Light |
 | --- | --- |
@@ -14,7 +16,10 @@ the page tabs. Wide result tables scroll inside their own panels.
 
 ## Install
 
-You need [Git](https://git-scm.com/downloads).
+You need [Git](https://git-scm.com/downloads). The scripts install the latest
+published release into a new or empty `themes/ranu` directory. If that
+directory exists without `theme.json` and is not empty, move it aside before
+rerunning the installer.
 
 ### macOS and Linux
 

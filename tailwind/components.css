@@ -206,32 +206,34 @@ a:has(.icon) {
    card. phpMyAdmin already reserves the toolbar, sidebar and Console with
    body padding and margins; the viewport insets let those size the card. */
 @media screen {
-  body:has(> #page_content > .sqlqueryresults .table_results) {
-    position: fixed;
-    inset: 0;
-    display: flex;
-    flex-direction: column;
-  }
-
-  #page_content:has(> .sqlqueryresults .table_results) {
-    @apply min-h-0 flex-1 overflow-auto overscroll-contain rounded-xl border border-line bg-panel;
-
-    margin-block-end: 12px;
-    padding: 0 12px 12px;
-    scrollbar-color: var(--color-line-2) transparent;
-    scrollbar-width: thin;
-
-    /* Let the card own both axes so the grid headings stick to it. */
-    > .sqlqueryresults :is(.table-responsive, [class*="table-responsive-"]):has(.table_results) {
-      max-block-size: none;
-      overflow: visible;
+  @supports (anchor-scope: --cell) and (position-area: block-end) {
+    body:has(> #page_content > .sqlqueryresults .table_results) {
+      position: fixed;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
     }
 
-    /* Keep the non-grid controls along the visible edge when panning columns. */
-    > .sqlqueryresults > :is(.result_query, .navigation, .pma-fieldset, form[name="displayOptionsForm"]),
-    > .sqlqueryresults > form[name="resultsForm"] > .d-print-none {
-      position: sticky;
-      inset-inline-start: 0;
+    #page_content:has(> .sqlqueryresults .table_results) {
+      @apply min-h-0 flex-1 overflow-auto overscroll-contain rounded-xl border border-line bg-panel;
+
+      margin-block-end: 12px;
+      padding: 0 12px 12px;
+      scrollbar-color: var(--color-line-2) transparent;
+      scrollbar-width: thin;
+
+      /* Let the card own both axes so the grid headings stick to it. */
+      > .sqlqueryresults :is(.table-responsive, [class*="table-responsive-"]):has(.table_results) {
+        max-block-size: none;
+        overflow: visible;
+      }
+
+      /* Keep the non-grid controls along the visible edge when panning columns. */
+      > .sqlqueryresults > :is(.result_query, .navigation, .pma-fieldset, form[name="displayOptionsForm"]),
+      > .sqlqueryresults > form[name="resultsForm"] > .d-print-none {
+        position: sticky;
+        inset-inline-start: 0;
+      }
     }
   }
 }
@@ -1001,10 +1003,10 @@ div.tools {
 .btn-danger,
 .btn-success,
 :is(#createViewModalGoButton, #enumEditorGoButton, #designerModalGoButton, #designerModalYesButton, #buildQuerySubmitButton, #previewSQLConfirmOkButton, #addChartButton, #saveAndCloseBtn, #rangeSearchModalGo, #dataPointSaveButton) {
-  --bs-btn-color: var(--color-on-accent);
-  --bs-btn-hover-color: var(--color-on-accent);
-  --bs-btn-active-color: var(--color-on-accent);
-  --bs-btn-disabled-color: var(--color-on-accent);
+  --bs-btn-color: var(--cx-btn-fg);
+  --bs-btn-hover-color: var(--cx-btn-fg);
+  --bs-btn-active-color: var(--cx-btn-fg);
+  --bs-btn-disabled-color: var(--cx-btn-fg);
   --bs-btn-border-color: transparent;
   --bs-btn-hover-border-color: transparent;
   --bs-btn-active-border-color: transparent;
@@ -1014,6 +1016,8 @@ div.tools {
   --bs-btn-active-bg: var(--cx-btn);
   --bs-btn-disabled-bg: var(--cx-btn);
   --cx-btn: var(--color-blue);
+  --cx-btn-fg: #000;
+  --cx-btn-hover-wash: color-mix(in srgb, #fff 10%, transparent);
   --cx-btn-lit: inset 0 1px 0 color-mix(in srgb, #fff 20%, transparent);
   --cx-btn-drop: 0 0 1px color-mix(in srgb, #000 3%, transparent), 0 1px 2px color-mix(in srgb, #000 6%, transparent);
 
@@ -1023,7 +1027,7 @@ div.tools {
   transition: box-shadow 0.14s var(--ease-out), scale 0.14s var(--ease-out);
 
   &:hover {
-    box-shadow: var(--cx-btn-lit), inset 0 0 0 999px color-mix(in srgb, #fff 10%, transparent), var(--cx-btn-drop);
+    box-shadow: var(--cx-btn-lit), inset 0 0 0 999px var(--cx-btn-hover-wash), var(--cx-btn-drop);
   }
 
   &:active,
@@ -1036,12 +1040,17 @@ div.tools {
   }
 
   .icon {
-    background-color: var(--color-on-accent) !important;
+    background-color: var(--cx-btn-fg) !important;
   }
 }
 
 .btn-danger {
   --cx-btn: var(--color-red);
+
+  :root[data-bs-theme="light"] & {
+    --cx-btn-fg: #fff;
+    --cx-btn-hover-wash: color-mix(in srgb, #000 5%, transparent);
+  }
 }
 
 .btn-success {

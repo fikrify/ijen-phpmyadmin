@@ -10,8 +10,8 @@
 #   sh install.sh /var/www/phpmyadmin
 #
 # On Windows, run it in Git Bash, or install.ps1 in PowerShell; keep the two in
-# step. Safe to run again: a theme that is already there is left as it is, so
-# delete it first to update.
+# step. Safe to run again: a theme that already has a manifest is left as it
+# is, so delete it first to update.
 set -eu
 
 if [ $# -eq 0 ]; then
@@ -42,9 +42,21 @@ if [ ! -f "$header" ]; then
   exit 1
 fi
 
-if [ -e "$theme" ]; then
+if [ -f "$theme/theme.json" ]; then
   echo "Theme already in $theme"
 else
+  if [ -e "$theme" ] || [ -L "$theme" ]; then
+    if [ ! -d "$theme" ]; then
+      echo "Cannot install into $theme: expected a directory" >&2
+      exit 1
+    fi
+    entries=$(ls -A -- "$theme")
+    if [ -n "$entries" ]; then
+      echo "Incomplete theme in $theme: move it aside before reinstalling" >&2
+      exit 1
+    fi
+  fi
+
   # Redirects to the release's page, whose address ends in its tag.
   release=$(curl -fsSLo /dev/null -w '%{url_effective}' https://github.com/fikrify/ranu-phpmyadmin/releases/latest)
   git -c advice.detachedHead=false clone --branch "${release##*/}" https://github.com/fikrify/ranu-phpmyadmin.git "$theme"

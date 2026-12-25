@@ -5,7 +5,15 @@
   const storageKey = 'ranu-color-mode';
   const isLight = () => root.dataset.bsTheme === 'light';
 
-  if (localStorage.getItem(storageKey) === 'light') {
+  function readPreference(key) {
+    try {
+      return localStorage.getItem(key);
+    } catch {
+      return null;
+    }
+  }
+
+  if (readPreference(storageKey) === 'light') {
     root.dataset.bsTheme = 'light';
   }
 
@@ -17,7 +25,7 @@
     }
 
     const phone = window.matchMedia('(max-width: 768px)');
-    let restoreOnDesktop = phone.matches;
+    let loadedOnPhone = phone.matches;
     const toggle = document.createElement('button');
     toggle.type = 'button';
     toggle.id = 'ranu_mobile_navigation_toggle';
@@ -25,6 +33,7 @@
     toggle.setAttribute('aria-label', toggle.title);
     toggle.setAttribute('aria-controls', panel.id);
     toggle.setAttribute('aria-expanded', 'false');
+    panel.inert = phone.matches;
     panel.before(toggle);
 
     const isOpen = () => phone.matches && toggle.getAttribute('aria-expanded') === 'true';
@@ -34,24 +43,29 @@
       if (returnFocus) {
         toggle.focus();
       }
+      panel.inert = phone.matches;
     };
 
     phone.addEventListener('change', function () {
       close(false);
-      if (phone.matches || !restoreOnDesktop) {
+      if (phone.matches) {
         return;
       }
-      restoreOnDesktop = false;
 
-      // A phone load applies the saved width as a full-screen overlay.
-      // Restore the native desktop offsets without saving a new preference.
-      const saved = localStorage.getItem('NavigationWidth');
+      const side = root.dir === 'rtl' ? 'right' : 'left';
+      const margin = side === 'right' ? 'marginRight' : 'marginLeft';
+      // Native sizing can run on mobile even after a desktop load if the
+      // saved width arrives after the viewport changes.
+      if (!loadedOnPhone && navigation.style.width === document.body.style[margin]) {
+        return;
+      }
+      loadedOnPhone = false;
+
+      const saved = readPreference('NavigationWidth');
       const configured = navigation.dataset.configNavigationWidth;
       const preferred = /^\d+$/.test(saved) ? Number(saved) :
         /^\d+$/.test(configured) ? Number(configured) : 240;
       const width = Math.min(preferred, root.clientWidth - 100);
-      const side = root.dir === 'rtl' ? 'right' : 'left';
-      const margin = side === 'right' ? 'marginRight' : 'marginLeft';
       const resizer = document.getElementById('pma_navigation_resizer');
       const collapser = document.getElementById('pma_navigation_collapser');
 
@@ -77,6 +91,7 @@
         close(false);
       } else if (phone.matches) {
         toggle.setAttribute('aria-expanded', 'true');
+        panel.inert = false;
         resize();
       }
     });
@@ -146,8 +161,12 @@
       } else {
         root.dataset.bsTheme = 'light';
       }
-      localStorage.setItem(storageKey, isLight() ? 'light' : 'dark');
       label();
+      try {
+        localStorage.setItem(storageKey, isLight() ? 'light' : 'dark');
+      } catch {
+        // The switch still works on this page when storage is unavailable.
+      }
     });
 
     label();

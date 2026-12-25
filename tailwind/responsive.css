@@ -186,6 +186,15 @@
     height: 100dvh;
     pointer-events: none;
 
+    > :is(.pma_drop_handler, .pma_sql_import_status) {
+      pointer-events: auto;
+    }
+
+    > .pma_sql_import_status {
+      max-inline-size: calc(100% - 50px);
+      z-index: 3;
+    }
+
     > #pma_navigation_resizer {
       display: none !important;
       width: 0 !important;
@@ -232,15 +241,19 @@
       padding-block-start: 48px;
     }
 
+    /* phpMyAdmin tracks expanded branches using jQuery :visible, which
+       needs layout boxes even while the drawer is closed. */
     &:not([style*="width:"]) > #pma_navigation_content,
     &[style*="width: 0px"] > #pma_navigation_content,
     > #ranu_mobile_navigation_toggle[aria-expanded="false"] + #pma_navigation_content {
-      display: none;
+      visibility: hidden;
+      opacity: 0;
+      pointer-events: none;
     }
 
     > #ranu_mobile_navigation_toggle[aria-expanded="true"] + #pma_navigation_content {
-      display: block;
       visibility: visible;
+      opacity: 1;
       pointer-events: auto;
     }
 
@@ -428,5 +441,16 @@
     max-block-size: max(0px, calc(100dvh - var(--board-top) - var(--board-bottom) - 8px));
     margin-inline: auto;
     overflow: auto;
+  }
+}
+
+/* Without anchors, phpMyAdmin positions the inline editor inside the grid.
+   Let the document scroll so the editor and date picker are not clipped. */
+@media screen {
+  @supports not ((anchor-scope: --cell) and (position-area: block-end)) {
+    #page_content :is(.table-responsive, [class*="table-responsive-"]):has(.table_results) {
+      max-block-size: none;
+      overflow: visible;
+    }
   }
 }
