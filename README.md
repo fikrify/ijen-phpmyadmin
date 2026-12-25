@@ -143,6 +143,11 @@ Do not edit the generated CSS or `tailwind/base/icons.css` by hand.
 
 ## Submit to phpMyAdmin
 
+Ranu Light and Ranu Dark 1.3.0 were submitted in
+[phpmyadmin/themes#124](https://github.com/phpmyadmin/themes/pull/124).
+
+For future submissions:
+
 1. Build both themes with `pnpm run build`. Their `theme.json` versions come
    from `package.json`; `supports` lists the phpMyAdmin series separately.
 2. Fork [phpmyadmin/themes](https://github.com/phpmyadmin/themes/fork) and
