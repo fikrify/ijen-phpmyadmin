@@ -11,8 +11,8 @@ positioning; other browsers use page scrolling.
 | Dark | Light |
 | --- | --- |
 | ![Browsing a table in dark mode](screenshots/browse-dark.webp) | ![Browsing a table in light mode](screenshots/browse-light.webp) |
+| ![Table structure in dark mode](screenshots/structure-dark.webp) | ![Table structure in light mode](screenshots/structure-light.webp) |
 | ![The SQL editor in dark mode](screenshots/sql-dark.webp) | ![The SQL editor in light mode](screenshots/sql-light.webp) |
-| ![The designer in dark mode](screenshots/designer-dark.webp) | ![The designer in light mode](screenshots/designer-light.webp) |
 
 ## Install
 
@@ -45,7 +45,7 @@ variant directories.
 
 The original **Ranu** theme is still available for installations where you
 can edit phpMyAdmin's header. It includes the toolbar mode switch and the
-keyboard-accessible mobile drawer. The screenshots above show this version.
+keyboard-accessible mobile drawer.
 
 You need [Git](https://git-scm.com/downloads). The scripts install the latest
 published release into a new or empty `themes/ranu` directory. If that
