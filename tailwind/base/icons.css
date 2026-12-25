@@ -179,7 +179,7 @@ button:hover > .icon,
 }
 
 .ic_b_relations {
-  mask-image: url("../img/tabler/relation-one-to-many.svg");
+  mask-image: url("../img/tabler/link.svg");
 }
 
 .ic_b_rename {

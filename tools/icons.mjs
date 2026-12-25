@@ -73,7 +73,7 @@ const classes = {
   b_primary: ["key", "warning"],
   b_print: ["receipt", "muted"],
   b_props: ["layout-list", "muted"],
-  b_relations: ["relation-one-to-many", "muted"],
+  b_relations: ["link", "muted"],
   b_rename: ["writing", "muted"],
   b_report: ["report-analytics", "muted"],
   b_routine_add: ["function", "success"],
