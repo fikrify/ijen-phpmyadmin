@@ -1015,8 +1015,7 @@ div.tools {
   --bs-btn-hover-bg: var(--cx-btn);
   --bs-btn-active-bg: var(--cx-btn);
   --bs-btn-disabled-bg: var(--cx-btn);
-  /* Keep white labels above 4.5:1 even with the hover wash. */
-  --cx-btn: #0067ba;
+  --cx-btn: var(--color-blue);
   --cx-btn-fg: var(--color-on-accent);
   --cx-btn-hover-wash: color-mix(in srgb, #fff 10%, transparent);
   --cx-btn-lit: inset 0 1px 0 color-mix(in srgb, #fff 20%, transparent);
