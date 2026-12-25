@@ -1015,8 +1015,9 @@ div.tools {
   --bs-btn-hover-bg: var(--cx-btn);
   --bs-btn-active-bg: var(--cx-btn);
   --bs-btn-disabled-bg: var(--cx-btn);
-  --cx-btn: var(--color-blue);
-  --cx-btn-fg: #000;
+  /* Keep white labels above 4.5:1 even with the hover wash. */
+  --cx-btn: #0067ba;
+  --cx-btn-fg: var(--color-on-accent);
   --cx-btn-hover-wash: color-mix(in srgb, #fff 10%, transparent);
   --cx-btn-lit: inset 0 1px 0 color-mix(in srgb, #fff 20%, transparent);
   --cx-btn-drop: 0 0 1px color-mix(in srgb, #000 3%, transparent), 0 1px 2px color-mix(in srgb, #000 6%, transparent);
@@ -1046,6 +1047,7 @@ div.tools {
 
 .btn-danger {
   --cx-btn: var(--color-red);
+  --cx-btn-fg: #000;
 
   :root[data-bs-theme="light"] & {
     --cx-btn-fg: #fff;
@@ -1055,6 +1057,7 @@ div.tools {
 
 .btn-success {
   --cx-btn: var(--color-green);
+  --cx-btn-fg: #000;
 }
 
 /* Every other button is a filled field key, as Discard and Agent. */
