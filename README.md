@@ -3,10 +3,10 @@
 A theme for phpMyAdmin 5.2 with a dark and a light mode. A button in the top
 toolbar switches between them, and your browser remembers the choice.
 
-The latest release (`v1.1.0`) does not include the mobile drawer, separate
-page-tab menu, or Browse scroll panels. To use those features now, follow the
-[manual install](#by-hand) from `main`. Browse uses page scrolling on browsers
-that do not support CSS anchor positioning.
+On phones, the database tree opens in a keyboard-accessible drawer, and a
+separate menu holds the page tabs. Browse keeps results and controls in a
+scrollable panel on browsers that support CSS anchor positioning; other
+browsers use page scrolling.
 
 | Dark | Light |
 | --- | --- |
