@@ -597,15 +597,6 @@ hr {
   }
 }
 
-/* js/color-mode.js adds this switch: a sun in dark mode, a moon in light. */
-#color_mode_toggle {
-  @apply cursor-pointer border-0 bg-transparent p-0;
-
-  > .icon {
-    mask-image: url("../img/tabler/sun.svg");
-  }
-}
-
 /* Tabs and the standalone navigation pills share one look: a sunken track
    with a raised thumb on the selected item. */
 .nav-tabs,
@@ -1060,11 +1051,6 @@ div.tools {
 .btn-danger {
   --cx-btn: var(--color-red);
   --cx-btn-fg: #000;
-
-  :root[data-bs-theme="light"] & {
-    --cx-btn-fg: #fff;
-    --cx-btn-hover-wash: color-mix(in srgb, #000 5%, transparent);
-  }
 }
 
 .btn-success {

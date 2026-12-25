@@ -1,12 +1,12 @@
 # Ranu phpMyAdmin
 
-A theme for phpMyAdmin 5.2 with a dark and a light mode. A button in the top
-toolbar switches between them, and your browser remembers the choice.
+Two themes for phpMyAdmin 5.2: **Ranu Light** and **Ranu Dark**. Select either
+with phpMyAdmin's built-in theme picker. Neither requires a JavaScript hook
+or changes to phpMyAdmin's templates.
 
-On phones, the database tree opens in a keyboard-accessible drawer, and a
-separate menu holds the page tabs. Browse keeps results and controls in a
-scrollable panel on browsers that support CSS anchor positioning; other
-browsers use page scrolling.
+On phones, the database tree and page tabs have separate menus. Browse keeps
+results and controls in a scrollable panel on browsers that support CSS anchor
+positioning; other browsers use page scrolling.
 
 | Dark | Light |
 | --- | --- |
@@ -15,6 +15,37 @@ browsers use page scrolling.
 | ![The designer in dark mode](screenshots/designer-dark.webp) | ![The designer in light mode](screenshots/designer-light.webp) |
 
 ## Install
+
+Download the Light or Dark ZIP (or both) from the [latest release](https://github.com/fikrify/ranu-phpmyadmin/releases/latest)
+and extract it into phpMyAdmin's `themes/` directory.
+
+To build from source instead:
+
+```sh
+pnpm install
+pnpm run build
+```
+
+Copy the desired directories from `dist/` into phpMyAdmin's `themes/`
+directory. In either case, keep the `ranu-light` and `ranu-dark` directory
+names so both can be installed side by side.
+
+On the phpMyAdmin home page, choose **Ranu Light** or **Ranu Dark** under
+**Appearance settings → Theme**. To set the server default, use `ranu-light`
+or `ranu-dark` in `config.inc.php`:
+
+```php
+$cfg['ThemeDefault'] = 'ranu-dark';
+```
+
+To update, download or build the new version and replace the installed
+variant directories.
+
+## Legacy toolbar switch
+
+The original **Ranu** theme is still available for installations where you
+can edit phpMyAdmin's header. It includes the toolbar mode switch and the
+keyboard-accessible mobile drawer. The screenshots above show this version.
 
 You need [Git](https://git-scm.com/downloads). The scripts install the latest
 published release into a new or empty `themes/ranu` directory. If that
@@ -86,9 +117,9 @@ $cfg['ThemeDefault'] = 'ranu';
    {% if theme_path ends with '/ranu' %}<script src="{{ theme_path }}/js/color-mode.js?{{ version }}"></script>{% endif %}
    ```
 
-## Update
+### Update the legacy theme
 
-Delete `themes/ranu` and run the install command again to get the latest
+Delete `themes/ranu` and run the legacy install command again to get the latest
 release. If you cloned the theme by hand, run `git pull` in `themes/ranu`
 instead; that follows `main`, which can be ahead of the latest release. Use
 `sudo`, or an administrator's PowerShell, if you needed it to install. Then
@@ -104,15 +135,26 @@ install command, and choose **Ranu** in phpMyAdmin. If `config.inc.php` sets
 
 ## Development
 
-The styles are in `tailwind/` and build into `css/` with Tailwind CSS:
+The styles are in `tailwind/`. `pnpm run build` regenerates the fonts and
+icons, then builds both installable directories under `dist/`.
+`pnpm run build:css` rebuilds both packages using the existing fonts and icons.
+`pnpm run build:legacy` separately rebuilds the toolbar-switch CSS in `css/`.
+Do not edit the generated CSS or `tailwind/base/icons.css` by hand.
 
-```sh
-pnpm install
-pnpm run build:css
-```
+## Submit to phpMyAdmin
 
-`pnpm run build:icons` redraws the icons in `img/` from Tabler Icons. Do not
-edit `css/` or `tailwind/base/icons.css` by hand.
+1. Build both themes with `pnpm run build`. Their `theme.json` versions come
+   from `package.json`; `supports` lists the phpMyAdmin series separately.
+2. Fork [phpmyadmin/themes](https://github.com/phpmyadmin/themes/fork) and
+   copy `dist/ranu-light` and `dist/ranu-dark` to the root of a branch in
+   that fork. Submit only those generated directories, not this repository.
+3. From the fork's root, run `./lint-theme.sh ranu-light` and
+   `./lint-theme.sh ranu-dark`. Commit and push both directories, then
+   [open a pull request](https://github.com/phpmyadmin/themes/compare) against
+   `phpmyadmin/themes:master`. Mention that both palettes install side by side
+   on phpMyAdmin 5.2 and use the native theme picker without a header patch.
+
+See phpMyAdmin's [theme contribution instructions](https://github.com/phpmyadmin/themes#how-to-contribute).
 
 ## License
 

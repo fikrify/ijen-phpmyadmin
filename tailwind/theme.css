@@ -1,7 +1,7 @@
 /*
  * Ranu: a dark and light theme for phpMyAdmin.
  *
- * Build entry for Tailwind CSS: base/ holds Bootstrap (themed over its
+ * Shared Tailwind CSS entry: base/ holds Bootstrap (themed over its
  * precompiled build) and phpMyAdmin's base styles; this file declares the
  * Ranu design tokens as the Tailwind theme and components.css applies them to
  * phpMyAdmin's markup.
@@ -31,7 +31,6 @@
 @import "./base/print.css";
 @import "./components.css";
 @import "./base/loading.css";
-@import "./light.css";
 @import "./responsive.css";
 
 /* Ranu's dark theme, the default; light.css holds the light one. */

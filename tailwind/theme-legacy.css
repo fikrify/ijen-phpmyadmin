@@ -1,0 +1,17 @@
+@import "./theme.css";
+@import "./light.css";
+
+@custom-variant ranu-light (&[data-bs-theme="light"]);
+
+/* js/color-mode.js adds this switch: a sun in dark mode, a moon in light. */
+#color_mode_toggle {
+  @apply cursor-pointer border-0 bg-transparent p-0;
+
+  > .icon {
+    mask-image: url("../img/tabler/sun.svg");
+  }
+
+  :root[data-bs-theme="light"] & > .icon {
+    mask-image: url("../img/tabler/moon.svg");
+  }
+}

@@ -6,8 +6,8 @@
  * (../light.css restates it for light), Inter at 14px with a 1.4 line height,
  * 8px radii, 30px buttons and filled, borderless 30px fields, 28px table
  * rows, and Ranu badges and alerts.
- * Every runtime token lives in ../theme.css; ../components.css styles the
- * components on top of this.
+ * The Ranu tokens live in ../theme.css and ../light.css; ../components.css
+ * styles the components on top of this.
  */
 
 @import "bootstrap/dist/css/bootstrap.css";

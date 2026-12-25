@@ -1,4 +1,4 @@
-/* Designer: a dotted dark board with the tables as raised cards, a floating
+/* Designer: a dotted board with the tables as raised cards, a floating
    tool rail and popover panels, as Ranu's canvas view. */
 .input_tab {
   background: transparent;
@@ -64,10 +64,6 @@
   background-size: 20px 20px;
   background-attachment: local;
   box-shadow: 0 0 0 1px var(--color-line);
-
-  :root[data-bs-theme="light"] & {
-    background-color: var(--color-panel);
-  }
 }
 
 #name-panel ~ #canvas_outer {
