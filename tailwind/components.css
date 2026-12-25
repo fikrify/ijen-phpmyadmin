@@ -585,8 +585,10 @@ hr {
       }
     }
 
-    &:active {
-      scale: 0.97;
+    @media (prefers-reduced-motion: no-preference) {
+      &:active {
+        scale: 0.97;
+      }
     }
 
     > .icon {
@@ -984,9 +986,11 @@ div.tools {
 
   @apply tracking-normal;
 
-  &:active,
-  &.active {
-    scale: 0.97;
+  @media (prefers-reduced-motion: no-preference) {
+    &:active,
+    &.active {
+      scale: 0.97;
+    }
   }
 
   .icon {
@@ -1024,15 +1028,24 @@ div.tools {
   @apply rounded-[10px] font-medium tracking-[-0.1px];
 
   box-shadow: var(--cx-btn-lit), var(--cx-btn-drop);
-  transition: box-shadow 0.14s var(--ease-out), scale 0.14s var(--ease-out);
+  transition: none;
 
-  &:hover {
-    box-shadow: var(--cx-btn-lit), inset 0 0 0 999px var(--cx-btn-hover-wash), var(--cx-btn-drop);
+  @media (hover: hover) and (pointer: fine) {
+    &:hover {
+      box-shadow: var(--cx-btn-lit), inset 0 0 0 999px var(--cx-btn-hover-wash), var(--cx-btn-drop);
+    }
   }
 
   &:active,
   &.active {
     box-shadow: inset 0 2px 2px color-mix(in srgb, #000 16%, transparent);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    &:active:not(:focus-visible) {
+      scale: 0.97;
+      transition: scale 100ms var(--ease-out);
+    }
   }
 
   &:focus-visible {
@@ -1188,8 +1201,10 @@ select[multiple]:not(:disabled) option:checked:not(:disabled) {
     @apply bg-field-hover;
   }
 
-  &:active {
-    scale: 0.97;
+  @media (prefers-reduced-motion: no-preference) {
+    &:active {
+      scale: 0.97;
+    }
   }
 }
 
@@ -1236,7 +1251,7 @@ input:is([type="checkbox"], [type="radio"]):not(.form-switch *) {
   background-position: left center;
   background-repeat: no-repeat;
   background-size: 18px 18px;
-  transition: background-color 0.16s var(--ease-out), background-position 0.16s var(--ease-out);
+  transition: background-color 0.16s var(--ease-out);
 }
 
 .form-switch .form-check-input:checked,
@@ -1313,13 +1328,6 @@ input:is([type="checkbox"], [type="radio"]):not(.form-switch *) {
 
 .card-body > .wrap > .wrapper {
   @apply float-none m-0;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .form-switch .form-check-input,
-  .toggleButton .toggle-container::before {
-    transition: none;
-  }
 }
 
 /* Bootstrap's `.form-check` floats its own control into the label's
@@ -1930,8 +1938,10 @@ textarea.sql {
 
     transition: background-color 0.14s var(--ease-out), color 0.14s var(--ease-out), scale 0.14s var(--ease-out);
 
-    &:active {
-      scale: 0.97;
+    @media (prefers-reduced-motion: no-preference) {
+      &:active {
+        scale: 0.97;
+      }
     }
   }
 }
@@ -1957,8 +1967,10 @@ div.pageselector {
       @apply bg-hover text-fg;
     }
 
-    &:active {
-      scale: 0.97;
+    @media (prefers-reduced-motion: no-preference) {
+      &:active {
+        scale: 0.97;
+      }
     }
   }
 
@@ -3053,9 +3065,15 @@ img[src$="/s_partialtext.png"] {
 }
 
 button.mult_submit {
-  @apply inline-flex h-7 items-center gap-1.5 rounded-md border-0 bg-transparent px-2 text-ui font-medium text-fg-2 hover:bg-hover hover:text-fg active:scale-[0.97];
+  @apply inline-flex h-7 items-center gap-1.5 rounded-md border-0 bg-transparent px-2 text-ui font-medium text-fg-2 hover:bg-hover hover:text-fg;
 
   transition: background-color 0.14s var(--ease-out), scale 0.14s var(--ease-out);
+
+  @media (prefers-reduced-motion: no-preference) {
+    &:active {
+      scale: 0.97;
+    }
+  }
 }
 
 button.mult_submit .icon {
@@ -3181,8 +3199,10 @@ form[name="displayOptionsForm"] > .mb-3:has(> [data-bs-toggle="collapse"]) {
       @apply bg-field-hover text-fg;
     }
 
-    &:active {
-      scale: 0.97;
+    @media (prefers-reduced-motion: no-preference) {
+      &:active {
+        scale: 0.97;
+      }
     }
 
     &:focus-visible {
@@ -3427,8 +3447,10 @@ form[name="displayOptionsForm"] > .mb-3:has(> [data-bs-toggle="collapse"]) {
     @apply bg-hover;
   }
 
-  &:active {
-    scale: 0.97;
+  @media (prefers-reduced-motion: no-preference) {
+    &:active {
+      scale: 0.97;
+    }
   }
 }
 
@@ -3490,25 +3512,6 @@ form[name="displayOptionsForm"] > .mb-3:has(> [data-bs-toggle="collapse"]) {
 
 .dropdown-header {
   @apply px-2 py-1 text-caption font-medium text-fg-3;
-}
-
-/* Popovers grow from the edge they open at. */
-.dropdown-menu {
-  transform-origin: top left;
-}
-
-.dropdown-menu-end,
-#topmenu .dropdown-menu,
-.dropdown-menu[data-popper-placement="bottom-end"] {
-  transform-origin: top right;
-}
-
-.dropdown-menu[data-popper-placement="top-start"] {
-  transform-origin: bottom left;
-}
-
-.dropdown-menu[data-popper-placement="top-end"] {
-  transform-origin: bottom right;
 }
 
 /* Toasts take the colour of their purpose, as the page alerts do: blue
@@ -3701,8 +3704,10 @@ a.ui-button:active,
       @apply bg-hover text-fg;
     }
 
-    &:active {
-      scale: 0.97;
+    @media (prefers-reduced-motion: no-preference) {
+      &:active {
+        scale: 0.97;
+      }
     }
 
     .ui-icon {
@@ -4179,17 +4184,13 @@ form[action*="two-factor"] label.d-block:has(> input[type="radio"]) {
   }
 }
 
-/* Tooltips: a small raised label. phpMyAdmin's jQuery UI tooltips also carry
-   Bootstrap's `.tooltip`, which holds them at opacity 0, and jQuery UI's
-   widget box, whose popover fill and 1em text this outranks. They follow
-   the cursor, so they only fade and settle in from their top-left corner. */
+/* phpMyAdmin's cursor-tracking jQuery UI tooltips also carry Bootstrap's
+   `.tooltip`, which holds them at opacity 0. Keep them visible and instant. */
 .ui-tooltip.tooltip {
   @apply max-w-72 rounded-md border border-line-2 bg-tooltip px-2.5 py-1.5 text-caption/[1.45] font-medium text-on-tooltip shadow-pop;
 
   opacity: 1;
   text-wrap: pretty;
-  transform-origin: top left;
-  animation: cx-pop 120ms var(--ease-out) backwards;
 }
 
 #pma_navigation_tree_content {
@@ -4231,11 +4232,9 @@ body#loginform {
   background: var(--cx-logo) no-repeat 0 0 / contain;
 }
 
-/* Motion: only occasional surfaces move. Modals scale up from 0.96 at the
-   centre, menus and popovers from 0.97 at their trigger's edge; page
-   content, alerts and row hovers appear instantly. jQuery UI dialogs only
-   fade: jQuery UI measures them as they open, and a scale would place them
-   off centre. Reduced motion keeps only the fades. */
+/* Modals scale from the centre and occasional popovers from their anchor.
+   jQuery UI dialogs only fade because scaling changes their measurements.
+   Reduced motion keeps only the fades. */
 
 @keyframes cx-fade {
   from {
@@ -4265,26 +4264,23 @@ body#loginform {
   animation: cx-fade 200ms var(--ease-out) backwards;
 }
 
-.dropdown-menu.show,
-.pma_quick_warp .drop_list:hover ul,
-.popupContent,
+/* Monitor sets the physical left offset in both directions before adding
+   .openedPopup. Start scaling only after it measures the full-size panel. */
+.settingsPopup.openedPopup {
+  --monitor-anchor-x: left;
+
+  transform-origin: var(--monitor-anchor-x) top;
+}
+
+.settingsPopup.openedPopup,
 .cList {
   animation: cx-pop 150ms var(--ease-out) backwards;
 }
 
 @media (prefers-reduced-motion: reduce) {
   .modal.show .modal-dialog,
-  .dropdown-menu.show,
-  .pma_quick_warp .drop_list:hover ul,
-  .popupContent,
-  .cList,
-  .ui-tooltip.tooltip {
+  .settingsPopup.openedPopup,
+  .cList {
     animation-name: cx-fade;
-  }
-
-  .btn:active,
-  .btn.active,
-  button.mult_submit:active {
-    scale: none;
   }
 }

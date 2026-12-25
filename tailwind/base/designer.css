@@ -277,7 +277,10 @@ canvas.designer {
     vertical-align: middle;
     background: currentColor;
     mask: url("../img/tabler/chevron-down.svg") center / contain no-repeat;
-    transition: rotate 0.15s var(--ease-out);
+
+    @media (prefers-reduced-motion: no-preference) {
+      transition: rotate 0.15s var(--ease-out);
+    }
   }
 }
 

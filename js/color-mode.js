@@ -133,8 +133,80 @@
     }).observe(document.body, { childList: true });
   }
 
+  function initQuickWarp() {
+    const tree = document.getElementById('pma_navigation_tree');
+    if (!tree) {
+      return;
+    }
+
+    const hover = window.matchMedia('(hover: hover) and (pointer: fine)');
+    let open = null;
+    const setOpen = function (button) {
+      if (button === open) {
+        return;
+      }
+      open?.setAttribute('aria-expanded', 'false');
+      open = button;
+      open?.setAttribute('aria-expanded', 'true');
+    };
+
+    const bindMenus = function () {
+      if (open && !tree.contains(open)) {
+        setOpen(null);
+      }
+
+      for (const button of tree.querySelectorAll('.pma_quick_warp .drop_list > .drop_button:not([aria-expanded])')) {
+        const menu = button.parentElement;
+        button.setAttribute('aria-controls', button.nextElementSibling.id);
+        button.setAttribute('aria-expanded', 'false');
+
+        button.addEventListener('click', function () {
+          setOpen(open === button ? null : button);
+        });
+
+        menu.addEventListener('pointerenter', function (event) {
+          if (hover.matches && event.pointerType === 'mouse' && !open?.parentElement.contains(document.activeElement)) {
+            setOpen(button);
+          }
+        });
+
+        menu.addEventListener('pointerleave', function (event) {
+          if (event.pointerType === 'mouse' && open === button && !menu.contains(document.activeElement)) {
+            setOpen(null);
+          }
+        });
+
+        menu.addEventListener('focusout', function (event) {
+          if (open === button && !menu.contains(event.relatedTarget)) {
+            setOpen(null);
+          }
+        });
+
+        menu.addEventListener('keydown', function (event) {
+          if (open === button && event.key === 'Escape') {
+            event.preventDefault();
+            event.stopPropagation();
+            button.focus();
+            setOpen(null);
+          }
+        });
+      }
+    };
+
+    bindMenus();
+    // phpMyAdmin replaces the tree's contents when its Reload button runs.
+    new MutationObserver(bindMenus).observe(tree, { childList: true });
+
+    document.addEventListener('click', function (event) {
+      if (open && !open.parentElement.contains(event.target)) {
+        setOpen(null);
+      }
+    });
+  }
+
   document.addEventListener('DOMContentLoaded', function () {
     initMobileNavigation();
+    initQuickWarp();
 
     // Absent on the login page, which has no toolbar.
     const toolbar = document.getElementById('page_nav_icons');

@@ -134,6 +134,7 @@
 
     &.collapsing {
       overflow: hidden !important;
+      transition: none;
     }
 
     &.show {

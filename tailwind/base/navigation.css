@@ -98,8 +98,10 @@
         background: var(--color-field-hover);
       }
 
-      &:active {
-        scale: 0.97;
+      @media (prefers-reduced-motion: no-preference) {
+        &:active {
+          scale: 0.97;
+        }
       }
     }
   }
@@ -484,14 +486,6 @@
     position: static;
   }
 
-  .expander .icon {
-    transition: scale 0.14s var(--ease-out);
-  }
-
-  .expander:active .icon {
-    scale: 0.88;
-  }
-
   @media (hover: hover) {
     li:not(.selected) > .block > .expander:hover .icon {
       background-color: var(--color-fg);
@@ -613,8 +607,10 @@ li.fast_filter {
       background: var(--color-hover);
     }
 
-    &:active {
-      scale: 0.97;
+    @media (prefers-reduced-motion: no-preference) {
+      &:active {
+        scale: 0.97;
+      }
     }
   }
 
@@ -688,12 +684,14 @@ li.fast_filter {
     margin-left: 3px;
     padding: 2px 0;
 
-    &:hover {
-      .drop_button {
+    /* Keep the upstream hover fallback when the optional script isn't loaded. */
+    &:has(> .drop_button[aria-expanded="true"]),
+    &:not(:has(> .drop_button[aria-expanded])):is(:hover, :focus-within) {
+      > .drop_button {
         background: var(--color-hover);
       }
 
-      ul {
+      > ul {
         display: block;
       }
     }
@@ -714,7 +712,6 @@ li.fast_filter {
       right: 0;
       display: none;
       z-index: 802;
-      transform-origin: top left;
     }
 
     li {
